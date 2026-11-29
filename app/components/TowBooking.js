@@ -676,11 +676,11 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
     alt="Local Tow Truck On Demand fleet"
   />
 </div>
-        <div className="eyebrow">{isSpanish ? "SERVICIO EN EL ÁREA METROPOLITANA DE DFW" : "SERVING THE DFW METROPLEX"}</div>
+        <div className="eyebrow">{isSpanish ? "SERVICIO EN EL ÁREA METROPOLITANA DE DFW" : "SERVING THE DALLAS–FORT WORTH METROPLEX"}</div>
 
           <h1>
             <span className="ttodOriginalHeadline">{isSpanish ? t("Need a tow?") : "Towing across the DFW Metroplex"}</span>
-            <span className="ttodDesktopHeadline">{isSpanish ? <>Servicio de grúas<br/>en <em>DFW</em></> : <>Towing Across<br/><em>DFW</em></>}</span>
+            <span className="ttodDesktopHeadline ttodCityHeadline">{isSpanish ? <>Servicio de grúas en<br/><em>Fort Worth, Arlington y Dallas</em></> : <>Towing in<br/><em>Fort Worth, Arlington &amp; Dallas</em></>}</span>
           </h1>
 
           <p className="lede">
