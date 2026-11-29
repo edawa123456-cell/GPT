@@ -887,3 +887,52 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
    text-wrap:balance;
  }
 }
+
+
+/* Draft layout safety: long city names must never push the quote card off-screen. */
+@media (min-width:1100px) {
+ .ttodDesktopRefresh {width:100%;max-width:100%;overflow-x:clip;}
+ .ttodDesktopRefresh .nav {width:100%;max-width:100%;min-width:0;}
+ .ttodDesktopRefresh .ttodDesktopNav {min-width:0;gap:clamp(10px,1.3vw,23px);}
+ .ttodDesktopRefresh .hero {
+   width:100%;max-width:100%;min-width:0;
+   grid-template-columns:minmax(0,1fr) minmax(0,min(42vw,575px));
+   gap:clamp(18px,2.3vw,40px);
+   padding-left:clamp(20px,3vw,45px);padding-right:clamp(20px,3vw,45px);
+ }
+ .ttodDesktopRefresh .heroCopy,
+ .ttodDesktopRefresh .hero .bookingCard {min-width:0;max-width:100%;}
+ .ttodDesktopRefresh .hero h1,
+ .ttodDesktopRefresh .hero .ttodCityHeadline,
+ .ttodDesktopRefresh .hero .ttodCityHeadline em {
+   min-width:0;max-width:100%;overflow-wrap:normal;
+ }
+ .ttodDesktopRefresh .hero .ttodCityHeadline em {
+   font-size:clamp(27px,2.55vw,40px);
+   line-height:1.22;
+   white-space:normal;
+   letter-spacing:-1px;
+ }
+ .ttodDesktopRefresh .ttodCityBreak {display:block;}
+ .ttodDesktopRefresh .hero .trustRow {width:100%;min-width:0;}
+ .ttodDesktopRefresh .hero .trustRow > span {min-width:0;}
+ .ttodDesktopRefresh .hero .trustRow > span > .ttodTrustTextDesktop {white-space:normal;}
+}
+@media (min-width:1100px) and (max-width:1400px) {
+ .ttodDesktopRefresh .nav {padding-left:22px;padding-right:22px;gap:9px;}
+ .ttodDesktopRefresh .brand {font-size:clamp(19px,1.8vw,24px);}
+ .ttodDesktopRefresh .ttodDesktopNav {gap:11px;padding-left:0;}
+ .ttodDesktopRefresh .ttodDesktopNav a {font-size:12px;}
+ .ttodDesktopRefresh .nav .callLink {font-size:12px;padding:10px;}
+ .ttodDesktopRefresh .hero .ttodCityHeadline em {font-size:clamp(27px,2.6vw,35px);}
+ .ttodDesktopRefresh .hero .trustRow > span {padding-left:5px;padding-right:5px;gap:6px;}
+}
+@media (min-width:701px) and (max-width:1099px) {
+ .ttodDesktopRefresh .ttodCityHeadline em {white-space:normal; overflow-wrap:break-word;}
+ .ttodDesktopRefresh .hero {min-width:0;}
+ .ttodDesktopRefresh .heroCopy,.ttodDesktopRefresh .bookingCard {min-width:0;}
+ .ttodDesktopRefresh .ttodCityBreak {display:none;}
+}
+@media (max-width:700px) {
+ .ttodDesktopRefresh .ttodCityBreak {display:none;}
+}
