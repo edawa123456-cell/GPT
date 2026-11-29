@@ -680,7 +680,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
           <h1>
             <span className="ttodOriginalHeadline">{isSpanish ? t("Need a tow?") : "Towing across the DFW Metroplex"}</span>
-            <span className="ttodDesktopHeadline ttodCityHeadline">{isSpanish ? <>Servicio de grúas en<br/><em>Fort Worth, Arlington y Dallas</em></> : <>Towing in<br/><em>Fort Worth, Arlington &amp; Dallas</em></>}</span>
+            <span className="ttodDesktopHeadline ttodCityHeadline">{isSpanish ? <>Servicio de grúas en<br/><em>Fort Worth, Arlington<br className="ttodCityBreak"/> y Dallas</em></> : <>Towing in<br/><em>Fort Worth, Arlington<br className="ttodCityBreak"/> &amp; Dallas</em></>}</span>
           </h1>
 
           <p className="lede">
