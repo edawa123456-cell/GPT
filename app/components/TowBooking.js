@@ -680,7 +680,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
           <h1>
             <span className="ttodOriginalHeadline">{isSpanish ? t("Need a tow?") : "Towing across the DFW Metroplex"}</span>
-            <span className="ttodDesktopHeadline">{isSpanish ? <>Grúas y asistencia<br/>en carretera en <em>DFW</em></> : <>Towing &amp; Roadside<br/>Assistance in <em>DFW</em></>}</span>
+            <span className="ttodDesktopHeadline">{isSpanish ? <>Servicio de grúas<br/>en <em>DFW</em></> : <>Towing Across<br/><em>DFW</em></>}</span>
           </h1>
 
           <p className="lede">
@@ -696,15 +696,6 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
         </div>
 
         <div className="bookingCard" id="booking">
-          <nav className="ttodServiceTabs" aria-label={isSpanish ? "Elegir servicio" : "Choose service"}>
-            <a className="ttodActiveTab" href="#booking" aria-current="page">
-              <span aria-hidden="true">↗</span>{isSpanish ? "Solicitar grúa" : "Tow My Vehicle"}
-            </a>
-            <a href={isSpanish ? "/es/roadside-assistance" : "/roadside-assistance"}>
-              <span aria-hidden="true">✚</span>{isSpanish ? "Asistencia vial" : "Roadside Assistance"}
-            </a>
-          </nav>
-
           {!booked ? (
             <form onSubmit={getQuote}>
 
