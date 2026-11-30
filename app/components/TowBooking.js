@@ -91,6 +91,16 @@ function loadGoogleMaps(apiKey) {
   return googleMapsPromise;
 }
 
+/* Decorative field icons: visual only; real native controls stay accessible. */
+function BookingFieldIcon({ type }) {
+  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": true, className: "ttodFieldIcon" };
+  if (type === 'pin') return <svg {...common}><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>;
+  if (type === 'car') return <svg {...common}><path d="m5 11 1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4l1.5 5M4 11h16v7H4v-7ZM4 14h16M7 18v2M17 18v2"/><path d="M6 14h2M16 14h2"/></svg>;
+  if (type === 'wheel') return <svg {...common}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.5"/></svg>;
+  if (type === 'calendar') return <svg {...common}><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>;
+  return null;
+}
+
 /* ADDRESS AUTOCOMPLETE */
 
 function AddressInput({
@@ -215,26 +225,30 @@ function AddressInput({
     <div className="addressField">
       <label>{label}</label>
 
-      <input
-        value={value}
-        onChange={(e) => {
-          onChange(e.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => {
-          onAddressFocus?.();
-          if (suggestions.length > 0) {
+      <div className="ttodInputShell">
+        <BookingFieldIcon type="pin" />
+        <input
+          aria-label={label}
+          value={value}
+          onChange={(e) => {
+            onChange(e.target.value);
             setOpen(true);
-          }
-        }}
-        onBlur={() => {
-          setTimeout(() => setOpen(false), 150);
-        }}
-        placeholder={placeholder}
-        maxLength={500}
-        required
-        autoComplete="off"
-      />
+          }}
+          onFocus={() => {
+            onAddressFocus?.();
+            if (suggestions.length > 0) {
+              setOpen(true);
+            }
+          }}
+          onBlur={() => {
+            setTimeout(() => setOpen(false), 150);
+          }}
+          placeholder={placeholder}
+          maxLength={500}
+          required
+          autoComplete="off"
+        />
+      </div>
 
       {open && suggestions.length > 0 && (
         <div
@@ -699,7 +713,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
           {!booked ? (
             <form onSubmit={getQuote}>
 
-              <div className="stepTitle">{t("Get your towing price")}</div>
+              <div className="stepTitle"><span className="ttodTitleSlash" aria-hidden="true" />{t("Get your towing price")}</div>
 
               <AddressInput
                 onAddressFocus={requestLocationOnce}
@@ -777,7 +791,8 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
                 <div>
                   <label>{t("Vehicle type")}</label>
-
+                  <div className="ttodSelectShell">
+                    <BookingFieldIcon type="car" />
                   <select
                     required
                     value={vehicle}
@@ -791,11 +806,13 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                     <option value="SUV">{t("SUV")}</option>
                     <option value="Pickup">{isSpanish ? "Camioneta pickup" : "Pickup"}</option>
                   </select>
+                  </div>
                 </div>
 
                 <div>
                   <label>{t("Does it roll?")}</label>
-
+                  <div className="ttodSelectShell">
+                    <BookingFieldIcon type="wheel" />
                   <select
                     value={rolls}
                     onChange={(e) =>
@@ -807,12 +824,14 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                     <option value="Yes">{t("Yes")}</option>
                     <option value="No">{t("No")}</option>
                   </select>
+                  </div>
                 </div>
 
               </div>
 
               <label>{t("When?")}</label>
-
+              <div className="ttodSelectShell">
+                <BookingFieldIcon type="calendar" />
               <select
                 value={timing}
                 onChange={(e) =>
@@ -824,6 +843,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 <option value="ASAP">{t("ASAP")}</option>
                 <option value="Schedule for later">{t("Schedule for later")}</option>
               </select>
+              </div>
 
               {timing ===
                 'Schedule for later' && (
@@ -875,6 +895,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 {loadingRoute
                   ? t("CALCULATING ROUTE...")
                   : t("GET MY PRICE")}
+                <svg className="ttodCtaArrow" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
               </button>
 
               {routeError && (
