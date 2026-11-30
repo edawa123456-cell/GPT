@@ -716,7 +716,6 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
               <div className="stepTitle"><span className="ttodTitleSlash" aria-hidden="true" />{t("Get your towing price")}</div>
 
               <AddressInput
-                onAddressFocus={requestLocationOnce}
                 locationBias={locationBias}
                 t={t}
                 locale={locale}
@@ -764,7 +763,6 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
               </div>
 
               <AddressInput
-                onAddressFocus={requestLocationOnce}
                 locationBias={locationBias}
                 t={t}
                 locale={locale}
