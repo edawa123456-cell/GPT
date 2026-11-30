@@ -1301,63 +1301,79 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
         </div>
       </section>
 
-      <aside id="service-area" className="ttodDesktopInfoStrip" aria-label={isSpanish ? "Información del servicio" : "Service information"}>
-        <div>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M12 22s7-7.4 7-13a7 7 0 1 0-14 0c0 5.6 7 13 7 13Z"/><circle cx="12" cy="9" r="2.3"/></svg>
-          <section><strong>{isSpanish ? "Área de servicio" : "Service Area"}</strong><span>{isSpanish ? "Área metropolitana de DFW · Fort Worth, Arlington, Mansfield, Burleson y alrededores" : "DFW Metroplex · Fort Worth, Arlington, Mansfield, Burleson & nearby areas"}</span></section>
+      <section className="how ttodHow" aria-labelledby="ttod-how-title">
+        <div className="ttodHowHeader">
+          <div>
+            <span className="sectionKicker">{isSpanish ? "CÓMO FUNCIONA" : "HOW TTOD WORKS"}</span>
+            <h2 id="ttod-how-title">{isSpanish ? "Pedir una grúa es sencillo." : "Getting a Tow Is Simple."}</h2>
+            <p>{isSpanish ? "Conoce el precio, envía tu solicitud y paga al recoger el vehículo." : "From an online quote to pickup, without unnecessary steps."}</p>
+          </div>
+          <a className="ttodHowLink" href="#booking">{isSpanish ? "Calcular mi precio" : "Get My Towing Price"} <span aria-hidden="true">→</span></a>
         </div>
-        <div>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/></svg>
-          <section><strong>{isSpanish ? "Horario de servicio" : "Service Hours"}</strong><span>{isSpanish ? "Horario habitual: lunes a sábado, 8 AM–6 PM · Recargo fuera de horario" : "Regular hours: Mon–Sat, 8 AM–6 PM · After-hours surcharge applies"}</span></section>
-        </div>
-        <div>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 10h18M6 15h5"/></svg>
-          <section><strong>{isSpanish ? "Pago al recoger" : "Payment at Pickup"}</strong><span>{isSpanish ? "Efectivo, tarjeta, Zelle o Cash App · Sin pago en línea" : "Cash, Card, Zelle or Cash App · No online payment"}</span></section>
-        </div>
-      </aside>
-
-      <section className="how">
-
-        <div className="sectionKicker">{t("HOW IT WORKS")}</div>
-
-        <h2>{t("Book a tow in three simple steps.")}</h2>
-
-        <div className="steps">
-
+        <div className="steps ttodHowSteps">
           <article>
-            <div className="num">
-              1
+            <div className="ttodStepTop">
+              <span className="num">01</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
             </div>
-
-            <h3>{t("Enter locations")}</h3>
-
-            <p>{t("Start typing and choose the pickup and destination addresses.")}</p>
+            <h3>{isSpanish ? "Conoce tu precio" : "Get Your Price"}</h3>
+            <p>{isSpanish ? "Ingresa la dirección de recogida, el destino y los detalles del vehículo." : "Enter your pickup, destination and vehicle details to see a quote."}</p>
           </article>
-
           <article>
-            <div className="num">
-              2
+            <div className="ttodStepTop">
+              <span className="num">02</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3"/></svg>
             </div>
-
-            <h3>{t("See your price")}</h3>
-
-            <p>{t("We calculate the driving route and apply clear towing rates.")}</p>
+            <h3>{isSpanish ? "Solicita tu grúa" : "Request Your Tow"}</h3>
+            <p>{isSpanish ? "Elige lo antes posible u otro horario y envía tu solicitud en línea." : "Choose ASAP or a future pickup time and send your request online."}</p>
           </article>
-
           <article>
-            <div className="num">
-              3
+            <div className="ttodStepTop">
+              <span className="num">03</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
             </div>
-
-            <h3>{t("Request your tow")}</h3>
-
-            <p>{t("Enter your contact information and submit your tow request.")}</p>
+            <h3>{isSpanish ? "Paga al recoger" : "Pay at Pickup"}</h3>
+            <p>{isSpanish ? "Confirmamos la disponibilidad antes de enviar la grúa. No necesitas pagar en línea." : "We confirm truck availability before dispatch. No online payment required."}</p>
           </article>
-
         </div>
       </section>
 
-    
+      <section id="service-area" className="ttodCoverage sectionWidth" aria-labelledby="ttod-coverage-title">
+        <div className="ttodCoverageMain">
+          <span className="sectionKicker">{isSpanish ? "SERVICIO LOCAL" : "LOCAL TOWING COVERAGE"}</span>
+          <h2 id="ttod-coverage-title">{isSpanish ? "Grúas en el área de Dallas–Fort Worth." : "Towing Across the DFW Metroplex."}</h2>
+          <p>{isSpanish ? "Atendemos solicitudes en Fort Worth, Arlington, Dallas y otras comunidades cercanas. Ingresa tu dirección para obtener una cotización basada en la ruta." : "Request towing in Fort Worth, Arlington, Dallas and nearby communities. Enter your locations for a route-based quote."}</p>
+          <div className="ttodCityChips" aria-label={isSpanish ? "Áreas de servicio" : "Service areas"}>
+            {["Fort Worth","Arlington","Dallas","Mansfield","Burleson","Cleburne"].map(city => <span key={city}>{city}</span>)}
+            <span className="ttodCityMore">{isSpanish ? "Y alrededores" : "& nearby areas"}</span>
+          </div>
+          <a className="ttodCoverageLink" href="#booking">{isSpanish ? "Cotizar mi traslado" : "Get an Instant Quote"} <span aria-hidden="true">→</span></a>
+        </div>
+        <aside className="ttodCoverageDetails" aria-label={isSpanish ? "Detalles del servicio" : "Service details"}>
+          <div className="ttodCoverageDetail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2.5"/></svg>
+            <div>
+              <strong>{isSpanish ? "Horario de servicio" : "Service Hours"}</strong>
+              <p>{isSpanish ? "Lunes a sábado, 8 AM–6 PM · Suplemento fuera de horario y los domingos." : "Monday–Saturday, 8 AM–6 PM · After-hours and Sunday surcharge."}</p>
+            </div>
+          </div>
+          <div className="ttodCoverageDetail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 10h18M7 15h5"/></svg>
+            <div>
+              <strong>{isSpanish ? "Pago al recoger" : "Pay at Pickup"}</strong>
+              <p>{isSpanish ? "Efectivo, tarjeta, Zelle o Cash App. Sin pago en línea." : "Cash, card, Zelle or Cash App. No online payment."}</p>
+            </div>
+          </div>
+          <div className="ttodCoverageDetail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true"><path d="m5 11 1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4l1.5 5M4 11h16v7H4v-7ZM7 18v2M17 18v2"/></svg>
+            <div>
+              <strong>{isSpanish ? "Vehículos" : "Vehicle Types"}</strong>
+              <p>{isSpanish ? "Cotizaciones en línea para sedanes, SUV y pickups." : "Online quotes for sedans, SUVs and pickups."}</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
 <HomeDiscover locale={locale} />
 <SiteFooter locale={locale} />
 
