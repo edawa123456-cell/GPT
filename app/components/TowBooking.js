@@ -1375,6 +1375,20 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
       </section>
 
 <HomeDiscover locale={locale} />
+
+      <section className="ttodActionBand" aria-labelledby="ttod-action-band-title">
+        <div className="ttodActionBandInner">
+          <div>
+            <span className="ttodActionEyebrow">{isSpanish ? "COTIZACIÓN INSTANTÁNEA EN LÍNEA" : "INSTANT ONLINE TOWING QUOTES"}</span>
+            <h2 id="ttod-action-band-title">{isSpanish ? "¿Necesitas una grúa? Conoce tu precio." : "Need a Tow? Know Your Price."}</h2>
+            <p>{isSpanish ? "Solicita tu grúa en línea. Sin pagar por adelantado." : "Request your tow online. No payment required to submit."}</p>
+          </div>
+          <a href="#booking" className="ttodActionBandButton">
+            {isSpanish ? "OBTENER MI PRECIO" : "GET MY PRICE"} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
 <SiteFooter locale={locale} />
 
 
