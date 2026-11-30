@@ -2083,3 +2083,232 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
   }
   .ttodDesktopRefresh .ttodTitleSlash {width:13px;height:30px;}
 }
+
+
+/* SAMEDAY-inspired visual direction for TTOD's DRAFT HOMEPAGE ONLY.
+   Independent visual language: bright white surfaces, true TTOD red and black type.
+   The approved hero and quote form remain unchanged. */
+.ttodDesktopRefresh .ttodHow {
+  background:#ffffff;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  color:#111827;
+  margin-top:48px;
+  margin-bottom:30px;
+  padding-top:28px;
+  padding-bottom:34px;
+}
+.ttodDesktopRefresh .ttodHow .sectionKicker {
+  color:#c90025;
+  border:0;
+  border-left:4px solid #d30728;
+  padding-left:10px;
+}
+.ttodDesktopRefresh .ttodHow h2 {
+  color:#111722;
+  font-weight:900;
+  letter-spacing:-1.4px;
+  font-size:clamp(31px,3vw,43px);
+}
+.ttodDesktopRefresh .ttodHowHeader p {
+  color:#5d6877;
+  font-size:15px;
+}
+.ttodDesktopRefresh .ttodHowLink {
+  color:#d00627;
+  background:transparent;
+  border:1.5px solid #d00627;
+  border-radius:8px;
+  font-weight:800;
+}
+.ttodDesktopRefresh .ttodHowLink:hover {
+  color:#fff;
+  background:#c40524;
+}
+.ttodDesktopRefresh .ttodHowSteps {gap:18px;}
+.ttodDesktopRefresh .ttodHowSteps article {
+  min-height:183px;
+  border-radius:12px;
+  background:#fff;
+  border:1px solid #e3e6eb;
+  border-top:4px solid #d00728;
+  box-shadow:0 12px 24px rgba(14,21,34,.035);
+  padding-top:20px;
+}
+.ttodDesktopRefresh .ttodStepTop .num {
+  color:#d00627;
+  background:#fff0f2;
+  border:1px solid #f6d5da;
+  border-radius:8px;
+}
+.ttodDesktopRefresh .ttodStepTop svg {color:#d00627;}
+.ttodDesktopRefresh .ttodHowSteps h3 {color:#141923;font-weight:850;}
+.ttodDesktopRefresh .ttodHowSteps p {color:#5e6979;}
+.ttodDesktopRefresh .ttodCoverage {
+  border-radius:14px;
+  border-color:#e5e8ed;
+  background:#f8f9fb;
+  box-shadow:none;
+  margin-top:0;
+  margin-bottom:44px;
+}
+.ttodDesktopRefresh .ttodCoverage h2,
+.ttodDesktopRefresh .ttodResources h2 {color:#111720;font-weight:900;}
+.ttodDesktopRefresh .ttodCoverageDetails {
+  background:#fff;
+  border-color:#e2e6ed;
+}
+.ttodDesktopRefresh .ttodCityChips span {
+  background:#fff;
+  border-color:#dce1e8;
+}
+.ttodDesktopRefresh .ttodResources {
+  margin-bottom:48px;
+  padding-top:8px;
+}
+.ttodDesktopRefresh .ttodResources .discoverGrid {gap:18px;}
+.ttodDesktopRefresh .ttodResources .discoverCard {
+  border-radius:12px;
+  border:1px solid #e3e7ed;
+  background:#fff;
+  min-height:192px;
+}
+.ttodDesktopRefresh .ttodResources .discoverCard:hover {border-color:#cb1935;box-shadow:0 12px 28px rgba(14,21,34,.07);}
+.ttodDesktopRefresh .ttodResources .cardIcon,
+.ttodDesktopRefresh .ttodResources .discoverCard:nth-child(2) .cardIcon {
+  background:#fff0f2;color:#d00627;
+}
+.ttodDesktopRefresh .ttodResources .cardTag {color:#b70024;}
+.ttodDesktopRefresh .ttodActionBand {
+  width:calc(100% - 40px);
+  max-width:1490px;
+  margin:0 auto 0;
+  position:relative;
+  overflow:hidden;
+  border-radius:12px 12px 0 0;
+  background:linear-gradient(106deg,#ec1230 0%,#cd0023 80%,#b80020 100%);
+  color:#fff;
+}
+.ttodDesktopRefresh .ttodActionBand::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.18;
+  pointer-events:none;
+  background-image:radial-gradient(circle,rgba(105,0,14,.7) 1.9px,transparent 2px);
+  background-size:26px 26px;
+  mask-image:linear-gradient(90deg,black 0%,black 52%,transparent 78%);
+}
+.ttodDesktopRefresh .ttodActionBandInner {
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:32px;
+  padding:37px clamp(24px,4vw,59px);
+}
+.ttodDesktopRefresh .ttodActionEyebrow {
+  font-family:'DM Sans',sans-serif;
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.7px;
+  color:rgba(255,255,255,.85);
+  margin-bottom:9px;
+}
+.ttodDesktopRefresh .ttodActionBand h2 {
+  font-family:'Outfit','DM Sans',sans-serif;
+  font-weight:900;
+  letter-spacing:-1.2px;
+  font-size:clamp(26px,2.8vw,39px);
+  line-height:1.1;
+  margin:0 0 9px;
+  color:#fff;
+}
+.ttodDesktopRefresh .ttodActionBand p {
+  color:#fff;
+  font-size:15px;
+  line-height:1.45;
+  margin:0;
+}
+.ttodDesktopRefresh .ttodActionBandButton {
+  font-family:'Outfit','DM Sans',sans-serif;
+  flex:none;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:24px;
+  min-width:200px;
+  min-height:57px;
+  padding:13px 25px;
+  border:2px solid #fff;
+  border-radius:8px;
+  background:#fff;
+  color:#bd0022;
+  font-size:14px;
+  font-weight:900;
+  text-decoration:none;
+  box-shadow:0 5px 15px rgba(90,0,18,.1);
+}
+.ttodDesktopRefresh .ttodActionBandButton:hover {
+  color:#fff;
+  background:transparent;
+}
+.ttodDesktopRefresh .siteFooter {
+  margin-top:0;
+  margin-bottom:20px;
+  border:1px solid #e0e4ea;
+  border-top:0;
+  border-radius:0 0 12px 12px;
+  background:#fff;
+  color:#526173;
+  padding-top:44px;
+  box-shadow:0 13px 28px rgba(11,18,32,.035);
+}
+.ttodDesktopRefresh .siteFooter .footerBrand {color:#0c1725;}
+.ttodDesktopRefresh .siteFooter .footerBrand span {color:#cb0025;}
+.ttodDesktopRefresh .siteFooter .footerIntro p {color:#5b6676;}
+.ttodDesktopRefresh .siteFooter .footerArea {color:#9d102d;}
+.ttodDesktopRefresh .siteFooter .footerGrid nav strong {color:#161b23;}
+.ttodDesktopRefresh .siteFooter a {color:#576274;}
+.ttodDesktopRefresh .siteFooter a:hover {color:#c80024;}
+.ttodDesktopRefresh .siteFooter .footerPhone {color:#cf0025;}
+.ttodDesktopRefresh .siteFooter .socialLinks a {
+  color:#344054;
+  border-color:#dce1e8;
+  background:#f9fafb;
+}
+.ttodDesktopRefresh .siteFooter .socialLinks a:hover {color:#b90020;background:#fff1f3;}
+.ttodDesktopRefresh .siteFooter .footerBottom {
+  border-top-color:#e2e7ed;
+  color:#737e8d;
+}
+.ttodDesktopRefresh .siteFooter .footerBottom a {color:#596779;}
+.ttodDesktopRefresh .siteFooter .footerBottom a:hover {color:#c70025;}
+@media(max-width:1099px) {
+  .ttodDesktopRefresh .ttodHow {margin-top:30px;padding:31px 24px;}
+  .ttodDesktopRefresh .ttodHowSteps {gap:12px;}
+  .ttodDesktopRefresh .ttodActionBand {width:calc(100% - 28px);}
+  .ttodDesktopRefresh .ttodActionBandInner {padding:33px 28px;}
+  .ttodDesktopRefresh .siteFooter {margin-top:0;}
+}
+@media(max-width:700px) {
+  .ttodDesktopRefresh .ttodHow {margin:22px auto 21px;padding:23px 10px 25px;}
+  .ttodDesktopRefresh .ttodHow h2 {font-size:31px;}
+  .ttodDesktopRefresh .ttodHowHeader {gap:12px;}
+  .ttodDesktopRefresh .ttodHowSteps {gap:10px;}
+  .ttodDesktopRefresh .ttodHowSteps article {padding:18px;min-height:0;}
+  .ttodDesktopRefresh .ttodCoverage {background:#f8f9fb;}
+  .ttodDesktopRefresh .ttodActionBand {width:calc(100% - 24px);border-radius:12px 12px 0 0;}
+  .ttodDesktopRefresh .ttodActionBandInner {flex-direction:column;align-items:flex-start;gap:19px;padding:28px 21px;}
+  .ttodDesktopRefresh .ttodActionBand h2 {font-size:29px;}
+  .ttodDesktopRefresh .ttodActionBand p {font-size:13px;}
+  .ttodDesktopRefresh .ttodActionBandButton {width:100%;min-height:49px;}
+  .ttodDesktopRefresh .siteFooter {margin-top:0;border-radius:0 0 12px 12px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ttodDesktopRefresh .ttodHowLink,
+  .ttodDesktopRefresh .ttodActionBandButton {transition:none;}
+}
