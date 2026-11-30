@@ -676,16 +676,16 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
     alt="Local Tow Truck On Demand fleet"
   />
 </div>
-        <div className="eyebrow">{isSpanish ? "SERVICIO EN EL ÁREA METROPOLITANA DE DFW" : "SERVING THE DALLAS–FORT WORTH METROPLEX"}</div>
+        <div className="eyebrow">{isSpanish ? "SERVICIO EN EL ÁREA METROPOLITANA DE DFW" : "LOCAL TOWING · DALLAS–FORT WORTH"}</div>
 
           <h1>
             <span className="ttodOriginalHeadline">{isSpanish ? t("Need a tow?") : "Towing across the DFW Metroplex"}</span>
-            <span className="ttodDesktopHeadline ttodConceptHeadline">{isSpanish ? <>Grúas de plataforma<br/>en <em>DFW</em></> : <>Fast Flatbed<br/>Towing Across<br/><em>DFW</em></>}</span>
+            <span className="ttodDesktopHeadline ttodConceptHeadline ttodNeedTowHeadline">{isSpanish ? <>¿Necesitas grúa?<br/><em>Conoce tu precio.</em></> : <>Need a Tow?<br/><em>Know Your Price.</em></>}</span>
           </h1>
 
           <p className="lede">
             <span className="ttodOriginalLede">{isSpanish ? t("Enter your pickup and destination, see your price, and request service online.") : "Get an instant towing price and request service online across the DFW metroplex, including Fort Worth, Arlington, Mansfield and Burleson."}</span>
-            <span className="ttodDesktopLede">{isSpanish ? "Obtén tu precio al instante, solicita la grúa en línea y paga al recoger tu vehículo." : "Get your price instantly, request service online, and pay at pickup."}</span>
+            <span className="ttodDesktopLede">{isSpanish ? "Obtén tu precio al instante, solicita la grúa en línea y paga al recoger tu vehículo." : "Get an instant towing quote online, request service in minutes, and pay at pickup."}</span>
           </p>
 
           <div className="trustRow">
