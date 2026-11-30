@@ -680,17 +680,17 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
           <h1>
             <span className="ttodOriginalHeadline">{isSpanish ? t("Need a tow?") : "Towing across the DFW Metroplex"}</span>
-            <span className="ttodDesktopHeadline ttodCityHeadline">{isSpanish ? <>Servicio de grúas en<br/><em>Fort Worth, Arlington<br className="ttodCityBreak"/> y Dallas</em></> : <>Towing in<br/><em>Fort Worth, Arlington<br className="ttodCityBreak"/> &amp; Dallas</em></>}</span>
+            <span className="ttodDesktopHeadline ttodConceptHeadline">{isSpanish ? <>Grúas de plataforma<br/>en <em>DFW</em></> : <>Fast Flatbed<br/>Towing Across<br/><em>DFW</em></>}</span>
           </h1>
 
           <p className="lede">
             <span className="ttodOriginalLede">{isSpanish ? t("Enter your pickup and destination, see your price, and request service online.") : "Get an instant towing price and request service online across the DFW metroplex, including Fort Worth, Arlington, Mansfield and Burleson."}</span>
-            <span className="ttodDesktopLede">{isSpanish ? "Obtén tu precio al instante, solicita la grúa en línea y paga al recoger tu vehículo." : "Get an instant towing price online, request service in minutes, and pay at pickup."}</span>
+            <span className="ttodDesktopLede">{isSpanish ? "Obtén tu precio al instante, solicita la grúa en línea y paga al recoger tu vehículo." : "Get your price instantly, request service online, and pay at pickup."}</span>
           </p>
 
           <div className="trustRow">
             <span><b aria-hidden="true" className="ttodTrustIcon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.8 2 5.5 13h5.7L9.9 22 19 10.6h-5.7L13.8 2Z"/></svg></b><span className="ttodTrustTextMobile">{t("Upfront pricing")}</span><span className="ttodTrustTextDesktop">{isSpanish ? "Precio al instante" : "Instant Price"}</span></span>
-            <span><b aria-hidden="true" className="ttodTrustIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h1M12 14h1M16 14h1M8 18h1M12 18h1M16 18h1"/></svg></b><span className="ttodTrustTextMobile">{isSpanish ? t("Online booking") : "Pay at pickup"}</span><span className="ttodTrustTextDesktop">{isSpanish ? "Elige horario" : "Choose Time"}</span></span>
+            <span><b aria-hidden="true" className="ttodTrustIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h1M12 14h1M16 14h1M8 18h1M12 18h1M16 18h1"/></svg></b><span className="ttodTrustTextMobile">{isSpanish ? t("Online booking") : "Pay at pickup"}</span><span className="ttodTrustTextDesktop">{isSpanish ? "Reserva en línea" : "Book Online"}</span></span>
             <span><b aria-hidden="true" className="ttodTrustIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></b><span className="ttodTrustTextMobile">{t("Local trucks")}</span><span className="ttodTrustTextDesktop">{isSpanish ? "Paga al recoger" : "Pay at Pickup"}</span></span>
           </div>
         </div>
