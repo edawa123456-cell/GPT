@@ -2544,19 +2544,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
 .ttodDesktopRefresh .ttodHow {
   margin-top:24px;
   margin-bottom:34px;
-  border:1px solid #f0dce1;
+  border:1px solid #e1e5eb;
   border-top:5px solid #d40026;
   border-radius:17px;
   padding-top:35px;
-  background:linear-gradient(120deg,#fff9fa 0%,#fafafb 54%,#fff7f8 100%);
+  background:linear-gradient(120deg,#ffffff 0%,#f7f8fa 54%,#ffffff 100%);
   color:#121b29;
   box-shadow:0 10px 28px rgba(24,29,42,.045);
 }
 .ttodDesktopRefresh .ttodHow::before,
 .ttodDesktopRefresh .ttodHow::after {
-  background:rgba(211,0,38,.035);
+  background:rgba(59,70,85,.035);
 }
-.ttodDesktopRefresh .ttodHow::after {background:rgba(211,0,38,.025);}
+.ttodDesktopRefresh .ttodHow::after {background:rgba(59,70,85,.025);}
 .ttodDesktopRefresh .ttodHow h2 {
   color:#111827;
   letter-spacing:-1.7px;
@@ -2579,9 +2579,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
   box-shadow:none;
 }
 .ttodDesktopRefresh .ttodCoverage {
-  border:1px solid #eadce0;
+  border:1px solid #e1e5eb;
   border-left:5px solid #d30026;
-  background:linear-gradient(112deg,#fff9fa 0%,#f7f8fa 66%,#f7f8fa 100%);
+  background:linear-gradient(112deg,#ffffff 0%,#f7f8fa 66%,#f7f8fa 100%);
   box-shadow:0 6px 20px rgba(31,35,51,.025);
   border-radius:15px;
   margin-bottom:33px;
@@ -2590,23 +2590,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
   color:#c90024;
 }
 .ttodDesktopRefresh .ttodCityChips span {
-  border-color:#e0dee2;
+  border-color:#dfe4ea;
   background:#fff;
 }
 .ttodDesktopRefresh .ttodCityChips .ttodCityMore {
-  background:#ffe8ed;
-  border-color:#f6c3cd;
+  background:#f1f3f6;
+  border-color:#dfe4ea;
   color:#bc0024;
 }
 .ttodDesktopRefresh .ttodCoverageDetails {
-  border-color:#e8e1e4;
+  border-color:#e2e6ec;
   box-shadow:0 6px 16px rgba(25,29,38,.025);
 }
 .ttodDesktopRefresh .ttodResources {
-  border:1px solid #f2e4e7;
+  border:1px solid #e2e6ec;
   border-top:4px solid #d30026;
   border-radius:16px;
-  background:linear-gradient(140deg,#fffafa,#fff 58%,#fff7f8);
+  background:linear-gradient(140deg,#ffffff 0%,#f7f8fa 58%,#ffffff 100%);
   padding:31px clamp(23px,3.4vw,45px) 35px;
   margin-bottom:37px;
 }
@@ -2614,7 +2614,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
   margin-bottom:23px;
 }
 .ttodDesktopRefresh .ttodResources .discoverCard {
-  border:1px solid #e7e2e6;
+  border:1px solid #e2e6ed;
   border-top:3px solid #d50028;
   border-radius:12px;
   background:#fff;
@@ -2622,7 +2622,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
 }
 .ttodDesktopRefresh .ttodResources .cardIcon,
 .ttodDesktopRefresh .ttodResources .discoverCard:nth-child(2) .cardIcon {
-  background:#ffebee;
+  background:#f1f3f6;
   color:#cf0025;
 }
 .ttodDesktopRefresh .ttodResources .cardTag {
@@ -2642,7 +2642,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
   }
   .ttodDesktopRefresh .ttodCoverage {
     border-left-width:4px;
-    background:linear-gradient(125deg,#fff9fa 0%,#f7f8fa 100%);
+    background:linear-gradient(125deg,#ffffff 0%,#f7f8fa 100%);
   }
   .ttodDesktopRefresh .ttodResources {
     padding:25px 18px 27px;
