@@ -2031,3 +2031,55 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
   .ttodDesktopRefresh .siteFooter .footerGrid nav strong {font-size:13px;}
   .ttodDesktopRefresh .siteFooter .footerBottom {align-items:flex-start;gap:13px;}
 }
+
+
+/* Approved heading concept: bold clean type + sculpted red motion-slash.
+   Kept as CSS/HTML so the heading remains selectable, responsive and accessible. */
+.ttodDesktopRefresh .hero .bookingCard .stepTitle {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  font-family:'Outfit','DM Sans',Arial,sans-serif;
+  font-style:normal;
+  font-weight:800;
+  font-size:clamp(23px,2.1vw,30px);
+  line-height:1.14;
+  letter-spacing:-1.05px;
+  word-spacing:normal;
+  color:#0b1220;
+  white-space:normal;
+  margin:0 0 20px;
+}
+.ttodDesktopRefresh .ttodTitleSlash {
+  position:relative;
+  display:block;
+  flex:none;
+  width:18px;
+  height:38px;
+  background:linear-gradient(155deg,#f41432 6%,#df0024 57%,#b90022 100%);
+  border-radius:0;
+  transform:none;
+  clip-path:polygon(54% 0,100% 0,61% 79%,49% 92%,27% 100%,0 100%,34% 20%);
+  box-shadow:none;
+}
+@media(min-width:1100px) and (max-width:1300px) {
+  .ttodDesktopRefresh .hero .bookingCard .stepTitle {
+    font-size:clamp(23px,2.15vw,27px);
+    gap:12px;
+  }
+  .ttodDesktopRefresh .ttodTitleSlash {width:16px;height:35px;}
+}
+@media(max-width:1099px) {
+  .ttodDesktopRefresh .hero .bookingCard .stepTitle {
+    font-size:clamp(21px,4vw,27px);
+    gap:11px;
+  }
+  .ttodDesktopRefresh .ttodTitleSlash {width:15px;height:33px;}
+}
+@media(max-width:420px) {
+  .ttodDesktopRefresh .hero .bookingCard .stepTitle {
+    font-size:22px;
+    letter-spacing:-.8px;
+  }
+  .ttodDesktopRefresh .ttodTitleSlash {width:13px;height:30px;}
+}
