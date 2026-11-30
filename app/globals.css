@@ -2649,3 +2649,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
     margin-bottom:25px;
   }
 }
+
+
+/* Match the booking heading's red slash to the Helpful Resources heading. */
+.ttodDesktopRefresh .hero .bookingCard .ttodTitleSlash {
+  flex:0 0 9px;
+  width:9px;
+  height:31px;
+  border-radius:1px;
+  transform:skewX(-20deg);
+  clip-path:none;
+  background:#e00027;
+  box-shadow:none;
+}
+@media(max-width:700px) {
+  .ttodDesktopRefresh .hero .bookingCard .ttodTitleSlash {
+    height:27px;
+  }
+}
