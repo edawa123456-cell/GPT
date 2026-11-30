@@ -1417,3 +1417,175 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
   .ttodDesktopRefresh .hero .trustRow > span {gap:7px;padding:0 6px;}
   .ttodDesktopRefresh .hero .trustRow > span > .ttodTrustTextDesktop {font-size:11px;}
 }
+
+
+/* Reference-faithful booking presentation on the Need-a-Tow review branch.
+   The quote calculation, address autocomplete, pickup-pin and booking actions are unchanged. */
+.ttodDesktopRefresh .ttodFieldIcon {
+  width:20px;
+  height:20px;
+  flex:0 0 20px;
+  color:#1e2835;
+  pointer-events:none;
+}
+.ttodDesktopRefresh .ttodInputShell,
+.ttodDesktopRefresh .ttodSelectShell {
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:100%;
+  min-width:0;
+}
+.ttodDesktopRefresh .ttodInputShell > .ttodFieldIcon,
+.ttodDesktopRefresh .ttodSelectShell > .ttodFieldIcon {
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:1;
+}
+.ttodDesktopRefresh .ttodInputShell > input,
+.ttodDesktopRefresh .ttodSelectShell > select {
+  padding-left:45px !important;
+  width:100%;
+}
+.ttodDesktopRefresh .hero .bookingCard .stepTitle {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.ttodDesktopRefresh .ttodTitleSlash {
+  display:block;
+  width:8px;
+  height:30px;
+  border-radius:1px;
+  background:#e00020;
+  transform:skew(-22deg);
+  flex:none;
+}
+.ttodDesktopRefresh .hero .primary {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:11px;
+}
+.ttodDesktopRefresh .ttodCtaArrow {width:22px;height:22px;flex:none;}
+@media(min-width:1100px) {
+  .ttodDesktopRefresh .nav {
+    width:calc(100% - 44px);
+    max-width:1540px;
+    min-height:81px;
+    background:#fff;
+    gap:14px;
+    padding:0 30px;
+  }
+  .ttodDesktopRefresh .brand {font-size:clamp(23px,2vw,30px);letter-spacing:-1.2px;}
+  .ttodDesktopRefresh .ttodDesktopNav {
+    margin-left:auto;
+    margin-right:auto;
+    padding:0;
+    display:flex;
+    gap:clamp(12px,1.65vw,27px);
+  }
+  .ttodDesktopRefresh .ttodDesktopNav a {
+    font-family:'Outfit','DM Sans',sans-serif;
+    font-size:14px;
+    font-weight:700;
+    padding:11px 0;
+  }
+  .ttodDesktopRefresh .nav .callLink {
+    border-radius:10px;
+    padding:11px 15px;
+    font-family:'DM Sans',sans-serif;
+    font-weight:700;
+    font-size:13px;
+  }
+  .ttodDesktopRefresh .nav .callLink:last-child {
+    border-radius:10px;
+    padding:12px 17px;
+    box-shadow:none;
+  }
+  .ttodDesktopRefresh .hero .bookingCard label {
+    font-size:0;
+    height:0;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+    position:absolute;
+  }
+  .ttodDesktopRefresh .hero .bookingCard form > .addressField,
+  .ttodDesktopRefresh .hero .bookingCard form > .twoCol {
+    margin-bottom:12px;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input,
+  .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select {
+    height:47px;
+    min-height:47px;
+    padding-top:10px;
+    padding-bottom:10px;
+    background:#fff;
+    border:1px solid #cbd1d9;
+    border-radius:10px;
+    font-size:14px;
+    line-height:1.4;
+    color:#303845;
+  }
+  .ttodDesktopRefresh .hero .bookingCard form > .twoCol {gap:12px;}
+  .ttodDesktopRefresh .hero .bookingCard form > .twoCol > div {min-width:0;}
+  .ttodDesktopRefresh .hero .bookingCard .stepTitle {
+    font-size:28px;
+    font-weight:800;
+    font-style:italic;
+    margin-bottom:16px;
+    letter-spacing:-1.25px;
+    line-height:1.14;
+    white-space:nowrap;
+  }
+  .ttodDesktopRefresh .hero .bookingCard {
+    padding:26px 26px 27px;
+    border:1px solid #e5e8ed;
+    border-top:0;
+    border-radius:22px;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .primary {
+    margin-top:18px;
+    height:53px;
+    min-height:53px;
+    font-size:17px;
+    font-weight:800;
+    font-style:italic;
+    border-radius:10px;
+    background:linear-gradient(105deg,#ed0929,#cf001f);
+  }
+  /* Keep the optional GPS workflow accessible, but don't let it dominate the form. */
+  .ttodDesktopRefresh .hero .bookingCard .addressField + div[style] {
+    margin-top:2px !important;
+    margin-bottom:7px !important;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .addressField + div[style] > button:first-child {
+    font-family:'DM Sans',sans-serif;
+    font-size:11px !important;
+    line-height:1.2 !important;
+    padding:3px 0 !important;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .finePrint {
+    font-family:'DM Sans',sans-serif;
+    font-size:11px;
+    line-height:1.45;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .placesNotice {margin:2px 0 8px;font-size:11px;}
+  .ttodDesktopRefresh .hero .bookingCard .addressSuggestions {z-index:4000;}
+  .ttodDesktopRefresh .hero .bookingCard .addressSuggestion {font-size:13px;}
+}
+@media(min-width:1100px) and (max-width:1300px) {
+  .ttodDesktopRefresh .nav {padding:0 19px;width:100%;}
+  .ttodDesktopRefresh .ttodDesktopNav {gap:11px;}
+  .ttodDesktopRefresh .ttodDesktopNav a {font-size:12px;}
+  .ttodDesktopRefresh .hero .bookingCard {padding:23px 20px;}
+  .ttodDesktopRefresh .hero .bookingCard .stepTitle {font-size:25px;}
+  .ttodDesktopRefresh .ttodTitleSlash {height:26px;}
+}
+@media(max-width:1099px) {
+ .ttodDesktopRefresh .hero .bookingCard .stepTitle {font-size:23px;white-space:normal;}
+ .ttodDesktopRefresh .ttodTitleSlash {height:25px;}
+}
