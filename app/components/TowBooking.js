@@ -676,11 +676,11 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
           <a href={isSpanish ? "/es/about" : "/about"}>{isSpanish ? "Nosotros" : "About"}</a>
         </nav>
         <SiteMenu locale={locale} />
-        <a href={languageHref} hrefLang={isSpanish ? "en" : "es"} className="callLink languageLink">{isSpanish ? "English" : "Español"}</a>
+        <a href={languageHref} hrefLang={isSpanish ? "en" : "es"} className="callLink languageLink"><svg className="ttodHeaderIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18"/></svg>{isSpanish ? "English" : "Español"}</a>
         <a
           className="callLink"
           href="tel:+12108062061"
-        >{t("Call us")}</a>
+        ><svg className="ttodHeaderIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 2.8a2 2 0 0 0-2.4-.4L2.6 3.5A2.5 2.5 0 0 0 1.5 6c.3 4 2.2 8.1 5.4 11.3s7.3 5.1 11.3 5.4a2.5 2.5 0 0 0 2.5-1.1l1.1-1.6a2 2 0 0 0-.4-2.4l-3.6-3.2a2 2 0 0 0-2.3-.2l-1.9 1.1a15 15 0 0 1-5-5l1.1-1.9a2 2 0 0 0-.2-2.3L6.6 2.8Z"/></svg>{t("Call us")}</a>
       </header>
 
       <section className="hero">
