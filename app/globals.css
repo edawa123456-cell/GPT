@@ -1589,3 +1589,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
  .ttodDesktopRefresh .hero .bookingCard .stepTitle {font-size:23px;white-space:normal;}
  .ttodDesktopRefresh .ttodTitleSlash {height:25px;}
 }
+
+
+/* Final booking-card alignment pass to the supplied five-row mockup. */
+@media(min-width:1100px) {
+ .ttodDesktopRefresh .hero .bookingCard form > .twoCol:not(.scheduleRow) {
+   grid-template-columns:minmax(0,1fr);
+   gap:11px;
+ }
+ .ttodDesktopRefresh .hero .bookingCard form > .twoCol > div {width:100%;}
+ .ttodDesktopRefresh .hero .bookingCard form > .twoCol > div > .ttodSelectShell {width:100%;}
+ .ttodDesktopRefresh .hero .bookingCard .primary {margin-top:17px;}
+ .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input::placeholder {
+   color:#647080;opacity:1;
+ }
+ .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input,
+ .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select {
+   font-family:'DM Sans',sans-serif;
+   font-size:14px;
+   font-weight:500;
+ }
+ .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select {cursor:pointer;}
+ .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select:focus-visible,
+ .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input:focus-visible {
+   border-color:#db102a;
+   box-shadow:0 0 0 3px rgba(219,16,42,.12);
+ }
+}
