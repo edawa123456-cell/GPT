@@ -1816,3 +1816,218 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
 @media(min-width:1100px) and (max-width:1250px) {
  .ttodDesktopRefresh .hero {min-height:600px;padding-bottom:26px;}
 }
+
+
+/* Lower-homepage identity refresh — isolated to Need-a-Tow review branch.
+   Charcoal/red styling matches the hero; other informational pages are untouched. */
+.ttodDesktopRefresh .ttodHow,
+.ttodDesktopRefresh .ttodCoverage,
+.ttodDesktopRefresh .ttodResources,
+.ttodDesktopRefresh .siteFooter {font-family:'DM Sans','Segoe UI',sans-serif;}
+.ttodDesktopRefresh .ttodHow h2,
+.ttodDesktopRefresh .ttodHow h3,
+.ttodDesktopRefresh .ttodCoverage h2,
+.ttodDesktopRefresh .ttodResources h2,
+.ttodDesktopRefresh .ttodResources h3,
+.ttodDesktopRefresh .footerGrid nav strong {font-family:'Outfit','DM Sans',sans-serif;}
+.ttodDesktopRefresh .ttodHow {
+  max-width:1490px;
+  width:calc(100% - 40px);
+  margin:42px auto 34px;
+  padding:45px clamp(23px,4vw,58px) 48px;
+  border:1px solid #2b3442;
+  border-radius:22px;
+  background:linear-gradient(132deg,#141d2a 0%,#192532 80%);
+  box-shadow:0 14px 34px rgba(11,18,32,.08);
+  color:#fff;
+}
+.ttodDesktopRefresh .ttodHowHeader {
+  display:flex;align-items:flex-end;justify-content:space-between;gap:25px;
+  margin-bottom:30px;
+}
+.ttodDesktopRefresh .ttodHow .sectionKicker,
+.ttodDesktopRefresh .ttodCoverage .sectionKicker,
+.ttodDesktopRefresh .ttodResources .sectionKicker {
+  color:#e40a29;font-size:11px;letter-spacing:1.7px;font-weight:800;
+}
+.ttodDesktopRefresh .ttodHow .sectionKicker {color:#ff687d;}
+.ttodDesktopRefresh .ttodHow h2 {
+  margin:10px 0 10px;
+  color:#fff;
+  font-size:clamp(27px,2.6vw,40px);
+  line-height:1.08;
+  letter-spacing:-1.3px;
+  font-weight:800;
+}
+.ttodDesktopRefresh .ttodHowHeader p {max-width:600px;margin:0;color:#c4cdd8;font-size:15px;line-height:1.6;}
+.ttodDesktopRefresh .ttodHowLink {
+  flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:10px;
+  padding:12px 19px;border:1px solid #e31b37;border-radius:10px;
+  background:#d40624;color:white;text-decoration:none;font-size:13px;font-weight:800;
+}
+.ttodDesktopRefresh .ttodHowLink:hover {background:#b6041e;}
+.ttodDesktopRefresh .ttodHowSteps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.ttodDesktopRefresh .ttodHowSteps article {
+  background:#202d3b;border:1px solid #3b4757;border-radius:16px;
+  min-width:0;min-height:190px;padding:21px 23px 23px;
+}
+.ttodDesktopRefresh .ttodStepTop {display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.ttodDesktopRefresh .ttodStepTop .num {
+  width:auto;height:auto;border:0;background:transparent;
+  color:#ff5670;font-family:'Outfit','DM Sans',sans-serif;
+  font-size:20px;font-weight:800;letter-spacing:1px;
+}
+.ttodDesktopRefresh .ttodStepTop svg {width:28px;height:28px;color:#fa3756;}
+.ttodDesktopRefresh .ttodHowSteps h3 {
+  margin:22px 0 7px;font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.5px;color:#fff;
+}
+.ttodDesktopRefresh .ttodHowSteps p {font-size:13px;line-height:1.65;color:#bfc9d4;margin:0;max-width:330px;}
+.ttodDesktopRefresh .ttodCoverage {
+  max-width:1490px;width:calc(100% - 40px);
+  margin:0 auto 44px;padding:39px clamp(25px,3.6vw,50px);
+  display:grid;grid-template-columns:minmax(0,1.22fr) minmax(310px,.78fr);
+  gap:clamp(27px,4vw,65px);align-items:start;
+  border:1px solid #e4e8ee;border-radius:20px;background:#fff;
+}
+.ttodDesktopRefresh .ttodCoverage h2 {
+  font-size:clamp(27px,2.3vw,36px);
+  line-height:1.14;letter-spacing:-1.1px;font-weight:800;
+  max-width:650px;margin:12px 0 13px;
+}
+.ttodDesktopRefresh .ttodCoverageMain > p {
+  max-width:630px;font-size:15px;line-height:1.66;color:#606d7e;margin:0 0 24px;
+}
+.ttodDesktopRefresh .ttodCityChips {display:flex;flex-wrap:wrap;gap:9px;max-width:670px;margin-bottom:25px;}
+.ttodDesktopRefresh .ttodCityChips span {
+  display:inline-flex;align-items:center;min-height:34px;
+  padding:7px 13px;border-radius:9px;
+  border:1px solid #dfe3ea;background:#f8f9fb;
+  font-size:12px;color:#273344;font-weight:700;
+}
+.ttodDesktopRefresh .ttodCityChips .ttodCityMore {background:#fff1f3;color:#ba102b;border-color:#f5d8df;}
+.ttodDesktopRefresh .ttodCoverageLink {
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:13px;font-weight:800;text-decoration:none;color:#cf0827;
+}
+.ttodDesktopRefresh .ttodCoverageLink:hover {text-decoration:underline;text-underline-offset:4px;}
+.ttodDesktopRefresh .ttodCoverageDetails {
+  display:grid;gap:0;border:1px solid #e6eaf0;border-radius:16px;
+  padding:6px 23px;background:#fafbfc;
+}
+.ttodDesktopRefresh .ttodCoverageDetail {
+  display:grid;grid-template-columns:29px minmax(0,1fr);gap:15px;
+  padding:19px 0;border-bottom:1px solid #e3e7ed;align-items:start;
+}
+.ttodDesktopRefresh .ttodCoverageDetail:last-child {border-bottom:0;}
+.ttodDesktopRefresh .ttodCoverageDetail > svg {width:25px;height:25px;color:#d70829;margin-top:2px;}
+.ttodDesktopRefresh .ttodCoverageDetail strong {display:block;color:#202a36;font-size:14px;font-weight:800;margin-bottom:4px;}
+.ttodDesktopRefresh .ttodCoverageDetail p {color:#637082;font-size:12px;line-height:1.58;margin:0;}
+.ttodDesktopRefresh .ttodResources {
+  max-width:1490px;width:calc(100% - 40px);
+  margin:0 auto 46px;padding:12px clamp(1px,2vw,24px) 0;
+}
+.ttodDesktopRefresh .ttodResourcesHeader {align-items:end;margin-bottom:22px;}
+.ttodDesktopRefresh .ttodResources h2 {
+  font-size:clamp(26px,2.3vw,35px);font-weight:800;
+  line-height:1.14;letter-spacing:-1.2px;margin:10px 0 8px;
+}
+.ttodDesktopRefresh .ttodResourcesHeader p {color:#637082;font-size:14px;margin:0;}
+.ttodDesktopRefresh .ttodResources .textLink {color:#c80826;text-decoration:none;font-size:13px;font-weight:800;}
+.ttodDesktopRefresh .ttodResources .textLink:hover {text-decoration:underline;text-underline-offset:4px;}
+.ttodDesktopRefresh .ttodResources .discoverGrid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;}
+.ttodDesktopRefresh .ttodResources .discoverCard {
+  min-height:0;padding:23px 24px 24px;
+  background:white;border:1px solid #e2e6ed;border-radius:15px;
+  color:#1b2533;box-shadow:none;
+}
+.ttodDesktopRefresh .ttodResources .discoverCard:hover {transform:translateY(-2px);border-color:#e5a9b1;box-shadow:0 10px 28px rgba(22,27,36,.055);}
+.ttodDesktopRefresh .ttodResources .cardIcon {
+  width:42px;height:42px;margin-bottom:17px;
+  border-radius:11px;color:#ce0927;background:#fff0f2;
+}
+.ttodDesktopRefresh .ttodResources .cardIcon svg {width:22px;height:22px;}
+.ttodDesktopRefresh .ttodResources .discoverCard:nth-child(2) .cardIcon {color:#ce0927;background:#fff0f2;}
+.ttodDesktopRefresh .ttodResources .cardTag {font-size:10px;font-weight:800;letter-spacing:1px;color:#9c2337;}
+.ttodDesktopRefresh .ttodResources .discoverCard h3 {
+  font-size:19px;max-width:none;line-height:1.22;letter-spacing:-.5px;margin:9px 0 7px;
+}
+.ttodDesktopRefresh .ttodResources .discoverCard p {max-width:none;font-size:12px;line-height:1.58;color:#647082;}
+.ttodDesktopRefresh .ttodResources .cardArrow {right:22px;top:21px;color:#c90d29;font-size:20px;}
+.ttodDesktopRefresh .siteFooter {
+  width:calc(100% - 40px);max-width:1490px;
+  margin:0 auto 26px;padding:41px clamp(25px,4vw,56px) 22px;
+  border:1px solid #263444;border-top:4px solid #d70a2a;border-radius:18px;
+  color:#b5becb;background:#151f2c;text-align:left;font-size:12px;
+}
+.ttodDesktopRefresh .siteFooter .footerGrid {
+  grid-template-columns:minmax(230px,1.55fr) repeat(2,minmax(160px,1fr));
+  column-gap:clamp(26px,4vw,70px);padding-bottom:32px;
+}
+.ttodDesktopRefresh .siteFooter .footerBrand {
+  display:inline-flex;flex-direction:row;align-items:baseline;flex-wrap:nowrap;
+  font-family:'Outfit','DM Sans',sans-serif;font-size:24px;font-style:italic;
+  font-weight:900;line-height:1;letter-spacing:-1.2px;color:#fff;
+}
+.ttodDesktopRefresh .siteFooter .footerBrand span {display:inline;color:#ef1837;margin:0;}
+.ttodDesktopRefresh .siteFooter .footerIntro p {color:#b2bdca;font-size:13px;line-height:1.6;max-width:340px;margin:16px 0 12px;}
+.ttodDesktopRefresh .siteFooter .footerArea {color:#f18a9b;font-size:10px;font-weight:800;letter-spacing:1.4px;}
+.ttodDesktopRefresh .siteFooter .footerGrid nav {gap:10px;}
+.ttodDesktopRefresh .siteFooter .footerGrid nav strong {font-size:14px;color:#fff;font-weight:800;margin-bottom:7px;}
+.ttodDesktopRefresh .siteFooter a {color:#c5ced9;}
+.ttodDesktopRefresh .siteFooter a:hover {color:white;text-decoration:underline;text-underline-offset:4px;}
+.ttodDesktopRefresh .siteFooter .footerPhone {color:#fff;font-size:15px;font-weight:800;}
+.ttodDesktopRefresh .siteFooter .socialLinks {margin-top:8px;gap:8px;}
+.ttodDesktopRefresh .siteFooter .socialLinks a {border:1px solid #3e4d60;border-radius:9px;background:#202d3c;padding:9px 12px;color:#e5eaf0;}
+.ttodDesktopRefresh .siteFooter .socialLinks a:hover {background:#293b4e;}
+.ttodDesktopRefresh .siteFooter .footerBottom {border-top:1px solid #354354;padding-top:21px;color:#94a3b6;}
+.ttodDesktopRefresh .siteFooter .footerBottom a {color:#aab7c6;}
+.ttodDesktopRefresh .siteFooter .footerBottom a:hover {color:#fff;}
+@media(max-width:1099px) {
+  .ttodDesktopRefresh .ttodHow,
+  .ttodDesktopRefresh .ttodCoverage,
+  .ttodDesktopRefresh .ttodResources,
+  .ttodDesktopRefresh .siteFooter {width:calc(100% - 28px);}
+  .ttodDesktopRefresh .ttodHow {margin-top:28px;padding:32px 25px;}
+  .ttodDesktopRefresh .ttodHowHeader {align-items:flex-start;}
+  .ttodDesktopRefresh .ttodCoverage {grid-template-columns:minmax(0,1fr);gap:25px;}
+  .ttodDesktopRefresh .ttodCoverageDetails {grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+  .ttodDesktopRefresh .ttodCoverageDetail {display:flex;flex-direction:column;gap:10px;border:0;}
+  .ttodDesktopRefresh .ttodResources .discoverGrid {gap:12px;}
+}
+@media(max-width:700px) {
+  .ttodDesktopRefresh .ttodHow,
+  .ttodDesktopRefresh .ttodCoverage,
+  .ttodDesktopRefresh .ttodResources,
+  .ttodDesktopRefresh .siteFooter {width:calc(100% - 24px);}
+  .ttodDesktopRefresh .ttodHow {margin:25px auto 25px;padding:28px 20px 23px;border-radius:17px;}
+  .ttodDesktopRefresh .ttodHowHeader {flex-direction:column;align-items:flex-start;margin-bottom:21px;gap:15px;}
+  .ttodDesktopRefresh .ttodHow h2 {font-size:30px;}
+  .ttodDesktopRefresh .ttodHowHeader p {font-size:13px;}
+  .ttodDesktopRefresh .ttodHowLink {font-size:12px;padding:10px 13px;}
+  .ttodDesktopRefresh .ttodHowSteps {grid-template-columns:minmax(0,1fr);gap:9px;}
+  .ttodDesktopRefresh .ttodHowSteps article {min-height:0;padding:17px 18px 19px;}
+  .ttodDesktopRefresh .ttodStepTop svg {width:25px;height:25px;}
+  .ttodDesktopRefresh .ttodHowSteps h3 {font-size:18px;margin:12px 0 5px;}
+  .ttodDesktopRefresh .ttodCoverage {margin:0 auto 28px;padding:27px 20px;grid-template-columns:1fr;gap:23px;border-radius:17px;}
+  .ttodDesktopRefresh .ttodCoverage h2 {font-size:28px;}
+  .ttodDesktopRefresh .ttodCoverageMain > p {font-size:13px;margin-bottom:17px;}
+  .ttodDesktopRefresh .ttodCityChips {gap:7px;margin-bottom:17px;}
+  .ttodDesktopRefresh .ttodCityChips span {font-size:11px;min-height:31px;padding:6px 10px;}
+  .ttodDesktopRefresh .ttodCoverageDetails {grid-template-columns:1fr;padding:4px 17px;gap:0;}
+  .ttodDesktopRefresh .ttodCoverageDetail {display:grid;grid-template-columns:25px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid #e3e7ed;}
+  .ttodDesktopRefresh .ttodCoverageDetail:last-child {border:0;}
+  .ttodDesktopRefresh .ttodResources {margin-bottom:29px;padding:0;}
+  .ttodDesktopRefresh .ttodResourcesHeader {flex-direction:column;align-items:flex-start;gap:12px;}
+  .ttodDesktopRefresh .ttodResources h2 {font-size:28px;}
+  .ttodDesktopRefresh .ttodResources .discoverGrid {grid-template-columns:1fr;gap:10px;}
+  .ttodDesktopRefresh .ttodResources .discoverCard {padding:18px 18px 18px;min-height:0;}
+  .ttodDesktopRefresh .ttodResources .cardIcon {margin-bottom:12px;}
+  .ttodDesktopRefresh .ttodResources .discoverCard h3 {font-size:18px;}
+  .ttodDesktopRefresh .siteFooter {padding:28px 21px 20px;border-radius:15px;margin-bottom:12px;}
+  .ttodDesktopRefresh .siteFooter .footerGrid {grid-template-columns:1fr 1fr;gap:26px 15px;padding-bottom:28px;}
+  .ttodDesktopRefresh .siteFooter .footerIntro {grid-column:1/-1;}
+  .ttodDesktopRefresh .siteFooter .footerBrand {font-size:24px;}
+  .ttodDesktopRefresh .siteFooter .footerGrid nav {gap:11px;}
+  .ttodDesktopRefresh .siteFooter .footerGrid nav strong {font-size:13px;}
+  .ttodDesktopRefresh .siteFooter .footerBottom {align-items:flex-start;gap:13px;}
+}
