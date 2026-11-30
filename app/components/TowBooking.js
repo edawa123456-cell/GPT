@@ -1304,36 +1304,37 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
       <section className="how ttodHow" aria-labelledby="ttod-how-title">
         <div className="ttodHowHeader">
           <div>
-            <span className="sectionKicker">{isSpanish ? "CÓMO FUNCIONA" : "HOW TTOD WORKS"}</span>
             <h2 id="ttod-how-title">{isSpanish ? "Pedir una grúa es sencillo." : "Getting a Tow Is Simple."}</h2>
-            <p>{isSpanish ? "Conoce el precio, envía tu solicitud y paga al recoger el vehículo." : "From an online quote to pickup, without unnecessary steps."}</p>
+            <p>{isSpanish ? "Obtén tu precio, solicita tu grúa y paga al recoger el vehículo." : "Get a price, request your tow, and pay at pickup."}</p>
           </div>
-          <a className="ttodHowLink" href="#booking">{isSpanish ? "Calcular mi precio" : "Get My Towing Price"} <span aria-hidden="true">→</span></a>
         </div>
         <div className="steps ttodHowSteps">
           <article>
-            <div className="ttodStepTop">
-              <span className="num">01</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+            <span className="ttodStepIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+            </span>
+            <div className="ttodStepBody">
+              <h3>{isSpanish ? "1. Conoce tu precio" : "1. Get Your Price"}</h3>
+              <p>{isSpanish ? "Ingresa el punto de recogida, el destino y los datos del vehículo." : "Enter your pickup, destination, and vehicle details."}</p>
             </div>
-            <h3>{isSpanish ? "Conoce tu precio" : "Get Your Price"}</h3>
-            <p>{isSpanish ? "Ingresa la dirección de recogida, el destino y los detalles del vehículo." : "Enter your pickup, destination and vehicle details to see a quote."}</p>
           </article>
           <article>
-            <div className="ttodStepTop">
-              <span className="num">02</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3"/></svg>
+            <span className="ttodStepIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h3"/></svg>
+            </span>
+            <div className="ttodStepBody">
+              <h3>{isSpanish ? "2. Solicita tu grúa" : "2. Request Your Tow"}</h3>
+              <p>{isSpanish ? "Elige un horario y envía tu solicitud en línea para confirmar la disponibilidad." : "Choose your time and request service online. We confirm availability."}</p>
             </div>
-            <h3>{isSpanish ? "Solicita tu grúa" : "Request Your Tow"}</h3>
-            <p>{isSpanish ? "Elige lo antes posible u otro horario y envía tu solicitud en línea." : "Choose ASAP or a future pickup time and send your request online."}</p>
           </article>
           <article>
-            <div className="ttodStepTop">
-              <span className="num">03</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+            <span className="ttodStepIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+            </span>
+            <div className="ttodStepBody">
+              <h3>{isSpanish ? "3. Paga al recoger" : "3. Pay at Pickup"}</h3>
+              <p>{isSpanish ? "Paga al recoger el vehículo. No se requiere un pago por adelantado." : "Pay when your vehicle is picked up. No online payment required."}</p>
             </div>
-            <h3>{isSpanish ? "Paga al recoger" : "Pay at Pickup"}</h3>
-            <p>{isSpanish ? "Confirmamos la disponibilidad antes de enviar la grúa. No necesitas pagar en línea." : "We confirm truck availability before dispatch. No online payment required."}</p>
           </article>
         </div>
       </section>
@@ -1380,8 +1381,8 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
         <div className="ttodActionBandInner">
           <div>
             <span className="ttodActionEyebrow">{isSpanish ? "COTIZACIÓN INSTANTÁNEA EN LÍNEA" : "INSTANT ONLINE TOWING QUOTES"}</span>
-            <h2 id="ttod-action-band-title">{isSpanish ? "¿Necesitas una grúa? Conoce tu precio." : "Need a Tow? Know Your Price."}</h2>
-            <p>{isSpanish ? "Solicita tu grúa en línea. Sin pagar por adelantado." : "Request your tow online. No payment required to submit."}</p>
+            <h2 id="ttod-action-band-title">{isSpanish ? "¿Necesitas una grúa? Conoce tu precio." : "Get Your Towing Price Now."}</h2>
+            <p>{isSpanish ? "Solicita tu grúa en línea. Sin pagar por adelantado." : "Get an instant quote and request service online. No payment up front."}</p>
           </div>
           <a href="#booking" className="ttodActionBandButton">
             {isSpanish ? "OBTENER MI PRECIO" : "GET MY PRICE"} <span aria-hidden="true">→</span>
