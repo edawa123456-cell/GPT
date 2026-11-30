@@ -794,6 +794,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                   <div className="ttodSelectShell">
                     <BookingFieldIcon type="car" />
                   <select
+                    aria-label={t("Vehicle type")}
                     required
                     value={vehicle}
                     onChange={(e) =>
@@ -814,6 +815,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                   <div className="ttodSelectShell">
                     <BookingFieldIcon type="wheel" />
                   <select
+                    aria-label={t("Does it roll?")}
                     value={rolls}
                     onChange={(e) =>
                       setRolls(
@@ -833,6 +835,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
               <div className="ttodSelectShell">
                 <BookingFieldIcon type="calendar" />
               <select
+                aria-label={t("When?")}
                 value={timing}
                 onChange={(e) =>
                   setTiming(
