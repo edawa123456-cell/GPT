@@ -1733,3 +1733,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
   .ttodDesktopRefresh .hero .bookingCard .primary {transition:none;}
   .ttodDesktopRefresh .hero .bookingCard .primary:hover:not(:disabled) {transform:none;}
 }
+
+
+/* Final optical alignment from desktop browser review. */
+@media(min-width:1100px) {
+ .ttodDesktopRefresh .hero .trustRow > span {justify-content:flex-start;}
+ .ttodDesktopRefresh .hero .bookingCard .stepTitle {
+   letter-spacing:-.55px;
+   word-spacing:1.8px;
+ }
+}
