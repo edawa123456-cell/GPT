@@ -1850,7 +1850,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
 .ttodDesktopRefresh .ttodResources .sectionKicker {
   color:#e40a29;font-size:11px;letter-spacing:1.7px;font-weight:800;
 }
-.ttodDesktopRefresh .ttodHow .sectionKicker {color:#ff687d;}
+.ttodDesktopRefresh .ttodHow .sectionKicker {color:#fff;border-left:3px solid #db0024;padding-left:11px;}
 .ttodDesktopRefresh .ttodHow h2 {
   margin:10px 0 10px;
   color:#fff;
@@ -1873,11 +1873,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
 }
 .ttodDesktopRefresh .ttodStepTop {display:flex;justify-content:space-between;align-items:center;gap:12px;}
 .ttodDesktopRefresh .ttodStepTop .num {
-  width:auto;height:auto;border:0;background:transparent;
-  color:#ff5670;font-family:'Outfit','DM Sans',sans-serif;
-  font-size:20px;font-weight:800;letter-spacing:1px;
+  width:auto;height:auto;border:0;background:#d50024;border-radius:8px;
+  color:#fff;font-family:'Outfit','DM Sans',sans-serif;
+  font-size:18px;font-weight:800;letter-spacing:.5px;padding:5px 10px;
 }
-.ttodDesktopRefresh .ttodStepTop svg {width:28px;height:28px;color:#fa3756;}
+.ttodDesktopRefresh .ttodStepTop svg {width:28px;height:28px;color:#fff;}
 .ttodDesktopRefresh .ttodHowSteps h3 {
   margin:22px 0 7px;font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.5px;color:#fff;
 }
@@ -1947,7 +1947,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
 }
 .ttodDesktopRefresh .ttodResources .cardIcon svg {width:22px;height:22px;}
 .ttodDesktopRefresh .ttodResources .discoverCard:nth-child(2) .cardIcon {color:#ce0927;background:#fff0f2;}
-.ttodDesktopRefresh .ttodResources .cardTag {font-size:10px;font-weight:800;letter-spacing:1px;color:#9c2337;}
+.ttodDesktopRefresh .ttodResources .cardTag {font-size:10px;font-weight:800;letter-spacing:1px;color:#b50020;}
 .ttodDesktopRefresh .ttodResources .discoverCard h3 {
   font-size:19px;max-width:none;line-height:1.22;letter-spacing:-.5px;margin:9px 0 7px;
 }
@@ -1970,7 +1970,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
 }
 .ttodDesktopRefresh .siteFooter .footerBrand span {display:inline;color:#ef1837;margin:0;}
 .ttodDesktopRefresh .siteFooter .footerIntro p {color:#b2bdca;font-size:13px;line-height:1.6;max-width:340px;margin:16px 0 12px;}
-.ttodDesktopRefresh .siteFooter .footerArea {color:#f18a9b;font-size:10px;font-weight:800;letter-spacing:1.4px;}
+.ttodDesktopRefresh .siteFooter .footerArea {color:#dce3ed;font-size:10px;font-weight:800;letter-spacing:1.4px;}
 .ttodDesktopRefresh .siteFooter .footerGrid nav {gap:10px;}
 .ttodDesktopRefresh .siteFooter .footerGrid nav strong {font-size:14px;color:#fff;font-weight:800;margin-bottom:7px;}
 .ttodDesktopRefresh .siteFooter a {color:#c5ced9;}
