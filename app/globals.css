@@ -1616,3 +1616,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
    box-shadow:0 0 0 3px rgba(219,16,42,.12);
  }
 }
+
+
+/* Match header accents from the chosen reference without removing existing navigation links. */
+.ttodDesktopRefresh .ttodHeaderIcon {width:16px;height:16px;flex:0 0 16px;}
+.ttodDesktopRefresh .nav .callLink {display:inline-flex;align-items:center;justify-content:center;gap:7px;}
+@media(min-width:1100px) {
+ .ttodDesktopRefresh .brand {
+   padding-right:23px;
+   border-right:1px solid #d8dfe7;
+ }
+ .ttodDesktopRefresh .nav .languageLink .ttodHeaderIcon {color:#141a22;}
+ .ttodDesktopRefresh .nav .callLink:last-child .ttodHeaderIcon {fill:#fff;}
+ .ttodDesktopRefresh .nav .callLink:last-child {white-space:nowrap;}
+}
+@media(min-width:1100px) and (max-width:1300px) {
+ .ttodDesktopRefresh .brand {padding-right:12px;}
+ .ttodDesktopRefresh .ttodHeaderIcon {width:14px;height:14px;}
+}
