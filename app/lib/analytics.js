@@ -4,7 +4,8 @@ export const TEST_EXCLUSION_KEY = 'ttod.excludeTracking';
 
 export function isTrackingExcluded() {
   if (typeof window === 'undefined') return true;
-  if (window.location?.pathname === '/tracking-control') return true;
+  const path = window.location?.pathname;
+  if (path === '/tracking-control' || /^\/locate(?:\/|$)/.test(path)) return true;
   try { return window.localStorage?.getItem(TEST_EXCLUSION_KEY) === '1'; }
   catch { return false; }
 }
@@ -12,7 +13,8 @@ export function isTrackingExcluded() {
 // Serialized into the layout. Keep this function self-contained so the check
 // runs before either Google's automatic events or its network script starts.
 export function initializeGoogleTracking() {
-  if (window.location.pathname === '/tracking-control') return;
+  const path = window.location.pathname;
+  if (path === '/tracking-control' || /^\/locate(?:\/|$)/.test(path)) return;
   try { if (window.localStorage.getItem('ttod.excludeTracking') === '1') return; }
   catch { /* Normal customer measurement still works without local storage. */ }
   window.dataLayer = window.dataLayer || [];
