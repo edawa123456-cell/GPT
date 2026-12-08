@@ -107,12 +107,14 @@ function AddressInput({
 }) {
   const [suggestions, setSuggestions] = useState([]);
   const [open, setOpen] = useState(false);
-  const [sessionToken, setSessionToken] = useState(null);
+  const sessionToken = useRef(null);
+  const focused = useRef(false);
 
   const requestId = useRef(0);
   const skipNextSearch = useRef(false);
 
   useEffect(() => {
+    const id = ++requestId.current;
     if (skipNextSearch.current) {
       skipNextSearch.current = false;
       setSuggestions([]);
@@ -127,7 +129,7 @@ function AddressInput({
     }
 
     const timer = setTimeout(async () => {
-      const id = ++requestId.current;
+
 
       try {
         const placesLibrary =
@@ -144,17 +146,18 @@ function AddressInput({
           );
         }
 
-        let token = sessionToken;
+        if (id !== requestId.current) return;
+        let token = sessionToken.current;
 
         if (!token && AutocompleteSessionToken) {
           token = new AutocompleteSessionToken();
-          setSessionToken(token);
+          sessionToken.current = token;
         }
 
         const request = {
           input: value.trim(),
           includedRegionCodes: ['us'],
-          language: "en",
+          language: locale,
           region: "us",
           ...(locationBias ? { locationBias } : {}),
         };
@@ -183,9 +186,10 @@ function AddressInput({
           .filter((item) => item.text);
 
         setSuggestions(items);
-        setOpen(items.length > 0);
+        setOpen(focused.current && items.length > 0);
         onPlacesError('');
       } catch (error) {
+        if (id !== requestId.current) return;
         console.error('Google Places error:', error);
 
         setSuggestions([]);
@@ -197,8 +201,8 @@ function AddressInput({
       }
     }, 300);
 
-    return () => clearTimeout(timer);
-  }, [value, placesReady, sessionToken, onPlacesError, locale, locationBias]);
+    return () => { clearTimeout(timer); requestId.current += 1; };
+  }, [value, placesReady, onPlacesError, locale, locationBias]);
 
   function choose(item) {
     requestId.current += 1;
@@ -206,7 +210,7 @@ function AddressInput({
 
     setSuggestions([]);
     setOpen(false);
-    setSessionToken(null);
+    sessionToken.current = null;
 
     onChange(item.text);
   }
@@ -218,17 +222,21 @@ function AddressInput({
       <input
         value={value}
         onChange={(e) => {
+          requestId.current += 1;
+          setSuggestions([]);
+          setOpen(false);
           onChange(e.target.value);
-          setOpen(true);
         }}
         onFocus={() => {
+          focused.current = true;
           onAddressFocus?.();
           if (suggestions.length > 0) {
             setOpen(true);
           }
         }}
         onBlur={() => {
-          setTimeout(() => setOpen(false), 150);
+          focused.current = false;
+          setTimeout(() => { if (!focused.current) setOpen(false); }, 150);
         }}
         placeholder={placeholder}
         maxLength={500}
@@ -301,6 +309,15 @@ export default function TowBooking({ locale = "en" }) {
   const [pinBusy, setPinBusy] = useState(false);
   const [pinError, setPinError] = useState('');
 
+  const routeVersion = useRef(0);
+  function clearRoute() {
+    routeVersion.current += 1;
+    setRoute(null);
+    setLoadingRoute(false);
+    setRouteError('');
+    setBooked(false);
+  }
+
   function locatePickup() {
     setPinError('');
     if (!navigator.geolocation) {
@@ -313,7 +330,7 @@ export default function TowBooking({ locale = "en" }) {
         setDraftPin({ lat: coords.latitude, lng: coords.longitude });
         setPinAccuracy(Math.round(coords.accuracy));
         setLocationBias({ center: { lat: coords.latitude, lng: coords.longitude }, radius: 30000 });
-        setRoute(null);
+        clearRoute();
         setShowQuote(false);
         setPinBusy(false);
       },
@@ -331,7 +348,7 @@ export default function TowBooking({ locale = "en" }) {
     setPickupPin(draftPin);
     setPickup(`GPS: ${draftPin.lat.toFixed(6)}, ${draftPin.lng.toFixed(6)}`);
     setDraftPin(null);
-    setRoute(null);
+    clearRoute();
     setShowQuote(false);
   }
 
@@ -507,6 +524,7 @@ useEffect(() => {
       return;
     }
 
+    const version = ++routeVersion.current;
     bookingEvent('quote_request');
     setLoadingRoute(true);
 
@@ -533,6 +551,7 @@ useEffect(() => {
       const data =
         await response.json();
 
+      if (version !== routeVersion.current) return;
       if (!response.ok) {
         if (data.errorCode === 'pickup_hours_changed' && typeof data.afterHours === 'boolean') {
           const serverTime = Date.parse(data.evaluatedAt);
@@ -558,12 +577,13 @@ useEffect(() => {
       setShowQuote(true);
       bookingEvent('quote_view');
     } catch (error) {
+      if (version !== routeVersion.current) return;
       bookingEvent('quote_error');
       setRouteError(
         isSpanish ? t(error?.message) === error?.message ? t("Could not calculate route.") : t(error?.message) : error?.message || "Could not calculate route."
       );
     } finally {
-      setLoadingRoute(false);
+      if (version === routeVersion.current) setLoadingRoute(false);
     }
   }
 
@@ -704,7 +724,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                   setPickupPin(null);
                   setDraftPin(null);
                   setPinError('');
-                  setRoute(null);
+                  clearRoute();
                   setShowQuote(false);
                 }}
               />
@@ -732,7 +752,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 {pickupPin && !draftPin && (
                   <p role="status">
                     {isSpanish ? 'Pin de recogida confirmado.' : 'Pickup pin confirmed.'}{' '}
-                    <button type="button" onClick={() => { setDraftPin(pickupPin); setRoute(null); setShowQuote(false); }} style={{ display: 'inline', padding: 0, margin: 0, border: 0, background: 'transparent', color: '#0759cc', fontSize: 'inherit', fontWeight: 400, textDecoration: 'underline', cursor: 'pointer' }}>{isSpanish ? 'Ajustar pin' : 'Adjust pin'}</button>
+                    <button type="button" onClick={() => { setDraftPin(pickupPin); clearRoute(); setShowQuote(false); }} style={{ display: 'inline', padding: 0, margin: 0, border: 0, background: 'transparent', color: '#0759cc', fontSize: 'inherit', fontWeight: 400, textDecoration: 'underline', cursor: 'pointer' }}>{isSpanish ? 'Ajustar pin' : 'Adjust pin'}</button>
                   </p>
                 )}
               </div>
@@ -749,7 +769,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 onPlacesError={setPlacesError}
                 onChange={(value) => {
                   setDropoff(value);
-                  setRoute(null);
+                  clearRoute();
                   setShowQuote(false);
                 }}
               />
@@ -1245,7 +1265,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                   setBooked(false);
                   setRequestSubmitted(false);
                   setShowQuote(false);
-                  setRoute(null);
+                  clearRoute();
 
                   setPickup('');
                   setPickupPin(null);
