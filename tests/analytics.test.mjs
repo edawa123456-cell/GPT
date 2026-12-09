@@ -20,6 +20,15 @@ test('excluded browsers never load Google tags or queue funnel events', () => {
     initializeGoogleTracking();
     assert.deepEqual(scripts, []);
     assert.equal(trackEvent('quote_start'), false);
+    for (const pathname of ['/locate', '/locate/', '/locate/start', '/locate/start/']) {
+      window.location = { pathname, search: '?lang=es' };
+      new Function(`(${initializeGoogleTracking.toString()})()`)();
+      assert.deepEqual(scripts, []);
+      assert.equal(trackEvent('content_scroll'), false);
+      assert.equal(window.dataLayer, undefined);
+    }
+    window.location.pathname = '/es';
+    assert.equal(isTrackingExcluded(), false);
     window.location.pathname = '/';
     // Execute precisely the standalone function that the layout serializes.
     new Function(`(${initializeGoogleTracking.toString()})()`)();
