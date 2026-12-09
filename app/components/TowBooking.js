@@ -642,7 +642,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
   }
 
   return (
-    <main lang={locale}>
+    <main lang={locale} className="ttodDesktopRefresh">
       <a className="skipLink" href="#booking">{isSpanish ? "Ir al formulario" : "Skip to quote form"}</a>
       <header className="nav">
    <a href={isSpanish ? "/es" : "/"} className="brand">
@@ -654,6 +654,13 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
     OnDemand
   </span>
 </a>
+        <nav className="ttodDesktopNav" aria-label={isSpanish ? "Navegación principal" : "Main navigation"}>
+          <a href={isSpanish ? "/es" : "/"} aria-current="page">{isSpanish ? "Inicio" : "Home"}</a>
+          <a href="#booking">{isSpanish ? "Grúas" : "Towing"}</a>
+          <a href={isSpanish ? "/es/roadside-assistance" : "/roadside-assistance"}>{isSpanish ? "Asistencia vial" : "Roadside Assistance"}</a>
+          <a href="#service-area">{isSpanish ? "Áreas de servicio" : "Service Areas"}</a>
+          <a href={isSpanish ? "/es/about" : "/about"}>{isSpanish ? "Nosotros" : "About"}</a>
+        </nav>
         <SiteMenu locale={locale} />
         <a href={languageHref} hrefLang={isSpanish ? "en" : "es"} className="callLink languageLink">{isSpanish ? "English" : "Español"}</a>
         <a
@@ -669,21 +676,26 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
     alt="Local Tow Truck On Demand fleet"
   />
 </div>
-        <div className="eyebrow">{t("SERVING DFW & SURROUNDING AREAS")}</div>
+        <div className="eyebrow">{isSpanish ? "SERVICIO EN EL ÁREA METROPOLITANA DE DFW" : "SERVING THE DALLAS–FORT WORTH METROPLEX"}</div>
 
-          <h1>{isSpanish ? t("Need a tow?") : "Fort Worth & DFW towing"}</h1>
+          <h1>
+            <span className="ttodOriginalHeadline">{isSpanish ? t("Need a tow?") : "Towing across the DFW Metroplex"}</span>
+            <span className="ttodDesktopHeadline ttodConceptHeadline">{isSpanish ? <>Grúas de plataforma<br/>en <em>DFW</em></> : <>Fast Flatbed<br/>Towing Across<br/><em>DFW</em></>}</span>
+          </h1>
 
-          <p className="lede">{isSpanish ? t("Enter your pickup and destination, see your price, and request service online.") : "Flatbed towing in Fort Worth, Arlington and surrounding DFW areas. Enter your pickup and destination to see your price instantly, then request your tow online."}</p>
+          <p className="lede">
+            <span className="ttodOriginalLede">{isSpanish ? t("Enter your pickup and destination, see your price, and request service online.") : "Get an instant towing price and request service online across the DFW metroplex, including Fort Worth, Arlington, Mansfield and Burleson."}</span>
+            <span className="ttodDesktopLede">{isSpanish ? "Obtén tu precio al instante, solicita la grúa en línea y paga al recoger tu vehículo." : "Get your price instantly, request service online, and pay at pickup."}</span>
+          </p>
 
           <div className="trustRow">
-            <span>{t("Upfront pricing")}</span>
-            <span>{isSpanish ? t("Online booking") : "Pay at pickup"}</span>
-            <span>{t("Local trucks")}</span>
+            <span><b aria-hidden="true" className="ttodTrustIcon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.8 2 5.5 13h5.7L9.9 22 19 10.6h-5.7L13.8 2Z"/></svg></b><span className="ttodTrustTextMobile">{t("Upfront pricing")}</span><span className="ttodTrustTextDesktop">{isSpanish ? "Precio al instante" : "Instant Price"}</span></span>
+            <span><b aria-hidden="true" className="ttodTrustIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h1M12 14h1M16 14h1M8 18h1M12 18h1M16 18h1"/></svg></b><span className="ttodTrustTextMobile">{isSpanish ? t("Online booking") : "Pay at pickup"}</span><span className="ttodTrustTextDesktop">{isSpanish ? "Reserva en línea" : "Book Online"}</span></span>
+            <span><b aria-hidden="true" className="ttodTrustIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></b><span className="ttodTrustTextMobile">{t("Local trucks")}</span><span className="ttodTrustTextDesktop">{isSpanish ? "Paga al recoger" : "Pay at Pickup"}</span></span>
           </div>
         </div>
 
         <div className="bookingCard" id="booking">
-
           {!booked ? (
             <form onSubmit={getQuote}>
 
@@ -1266,6 +1278,21 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
         </div>
       </section>
+
+      <aside id="service-area" className="ttodDesktopInfoStrip" aria-label={isSpanish ? "Información del servicio" : "Service information"}>
+        <div>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M12 22s7-7.4 7-13a7 7 0 1 0-14 0c0 5.6 7 13 7 13Z"/><circle cx="12" cy="9" r="2.3"/></svg>
+          <section><strong>{isSpanish ? "Área de servicio" : "Service Area"}</strong><span>{isSpanish ? "Área metropolitana de DFW · Fort Worth, Arlington, Mansfield, Burleson y alrededores" : "DFW Metroplex · Fort Worth, Arlington, Mansfield, Burleson & nearby areas"}</span></section>
+        </div>
+        <div>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 3"/></svg>
+          <section><strong>{isSpanish ? "Horario de servicio" : "Service Hours"}</strong><span>{isSpanish ? "Horario habitual: lunes a sábado, 8 AM–6 PM · Recargo fuera de horario" : "Regular hours: Mon–Sat, 8 AM–6 PM · After-hours surcharge applies"}</span></section>
+        </div>
+        <div>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 10h18M6 15h5"/></svg>
+          <section><strong>{isSpanish ? "Pago al recoger" : "Payment at Pickup"}</strong><span>{isSpanish ? "Efectivo, tarjeta, Zelle o Cash App · Sin pago en línea" : "Cash, Card, Zelle or Cash App · No online payment"}</span></section>
+        </div>
+      </aside>
 
       <section className="how">
 
