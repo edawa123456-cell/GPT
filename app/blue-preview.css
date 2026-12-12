@@ -109,34 +109,22 @@ html,body{background:#F5F8FC;color:#15273E}
   }
 }
 
-/* Heading accent concept #2 — short electric-blue underline.
-   Only on quote form heading; no vertical/slanted accent. */
+/* Clean quote heading: no decorative slash, bar or underline. */
 .ttodDesktopRefresh .hero .bookingCard .stepTitle {
-  position:relative;
   display:block;
-  padding-bottom:13px;
+  padding-bottom:0;
   margin-bottom:23px;
 }
 .ttodDesktopRefresh .hero .bookingCard .ttodTitleSlash {
   display:none;
 }
-.ttodDesktopRefresh .hero .bookingCard .stepTitle::after {
-  content:"";
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:86px;
-  height:4px;
-  border-radius:999px;
-  background:#1769E0;
+.ttodDesktopRefresh .hero .bookingCard .stepTitle::after,
+.ttodDesktopRefresh .hero .bookingCard .stepTitle::before {
+  content:none;
+  display:none;
 }
-@media(max-width:700px){
- .ttodDesktopRefresh .hero .bookingCard .stepTitle {
-   padding-bottom:12px;
-   margin-bottom:21px;
- }
- .ttodDesktopRefresh .hero .bookingCard .stepTitle::after {
-   width:70px;
-   height:4px;
- }
+@media(max-width:700px) {
+  .ttodDesktopRefresh .hero .bookingCard .stepTitle {
+    margin-bottom:21px;
+  }
 }
