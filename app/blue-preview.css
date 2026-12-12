@@ -70,18 +70,18 @@ html,body{background:#F5F8FC;color:#15273E}
  .ttodDesktopRefresh .ttodCoverage{border-left:4px solid #1769E0}
 }
 
-/* Full-site blue clean-up: ensure hero photograph is blue-toned rather than red. */
+/* Neutral dark overlay over the ORIGINAL natural-color fleet photograph.
+   Blue is for UI, not for the photo; no blend tint or grayscale filter. */
 .ttodDesktopRefresh .hero {
   background-image:
-    linear-gradient(90deg,rgba(8,19,39,.88) 0%,rgba(8,25,51,.69) 29%,rgba(8,27,54,.21) 65%,rgba(8,27,54,.07) 100%),
-    linear-gradient(#1769E0,#1769E0),
+    linear-gradient(90deg,rgba(12,14,18,.88) 0%,rgba(12,14,18,.64) 29%,rgba(12,14,18,.18) 65%,rgba(12,14,18,.04) 100%),
     url('/tow-truck-fleet.png');
-  background-size:cover,cover,cover;
-  background-position:center,center,center 54%;
+  background-size:cover,cover;
+  background-position:center,center 54%;
   background-repeat:no-repeat;
-  background-blend-mode:normal,color,normal;
+  background-blend-mode:normal;
 }
-.ttodDesktopRefresh .heroFleet img {filter:grayscale(1) contrast(1.05)}
+.ttodDesktopRefresh .heroFleet img {filter:none}
 .ttodDesktopRefresh .nav .callLink:last-child,
 .ttodDesktopRefresh .nav .callLink:last-child:hover,
 .ttodDesktopRefresh .hero .eyebrow,
@@ -101,11 +101,10 @@ html,body{background:#F5F8FC;color:#15273E}
 @media(max-width:700px){
   .ttodDesktopRefresh .hero {
     background-image:
-      linear-gradient(180deg,rgba(8,20,40,.64),rgba(8,20,40,.87)),
-      linear-gradient(#1769E0,#1769E0),
+      linear-gradient(180deg,rgba(12,14,18,.59),rgba(12,14,18,.84)),
       url('/tow-truck-fleet.png');
     background-size:cover;
     background-position:center;
-    background-blend-mode:normal,color,normal;
+    background-blend-mode:normal;
   }
 }
