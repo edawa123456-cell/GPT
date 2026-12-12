@@ -1,5 +1,6 @@
+import { sendReceipt } from '../../lib/bookingSms.mjs';
 import { BookingValidationError, validateBooking, validationMessage } from '../../lib/bookingValidation';
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 
 export async function POST(request) {
   try {
@@ -191,6 +192,14 @@ to: [process.env.TOW_REQUEST_EMAIL],
         },
         { status: 500 }
       );
+    }
+
+    if (body.smsConsent) {
+      try {
+        after(() => sendReceipt(body));
+      } catch {
+        console.warn('Could not schedule booking SMS');
+      }
     }
 
     return NextResponse.json({
