@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tow Truck On Demand towing hook">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TTOD monogram">
   <rect width="64" height="64" rx="13" fill="#15273E"/>
-  <g fill="none" stroke="#3790FF" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="32" cy="16" r="7.5" stroke-width="6"/>
-    <path d="M32 24v8c0 6-10 8-12 16-2.5 10 8 15.5 17 10 5-3 8-8 8-12" stroke-width="8"/>
-  </g>
+  <path fill="#FFFFFF" d="M11 16h23l-2 8h-7l-7 25H9l7-25H9z"/>
+  <path fill="#3790FF" d="M36 16h23l-2 8h-7l-7 25h-9l7-25h-7z"/>
 </svg>
