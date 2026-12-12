@@ -1,4 +1,5 @@
 import './globals.css';
+import './blue-preview.css';
 import Script from 'next/script';
 import { initializeGoogleTracking } from './lib/analytics';
 import AnalyticsEvents from './components/AnalyticsEvents';
