@@ -128,3 +128,90 @@ html,body{background:#F5F8FC;color:#15273E}
     margin-bottom:21px;
   }
 }
+
+/* Step 2 · professional header polish, BLUE DRAFT ONLY.
+   Approved logo lettering/font/sizing is intentionally left untouched. */
+.ttodDesktopRefresh .nav{
+  background:#fff;
+  border-bottom:1px solid #e7edf4;
+}
+.ttodDesktopRefresh .nav .ttodDesktopNav a{
+  position:relative;
+  color:#27394e;
+  text-decoration:none;
+  transition:color .18s ease;
+  text-underline-offset:5px;
+}
+.ttodDesktopRefresh .nav .ttodDesktopNav a:hover{
+  color:#1769E0;
+}
+.ttodDesktopRefresh .nav .ttodDesktopNav a:focus-visible,
+.ttodDesktopRefresh .nav .callLink:focus-visible,
+.ttodDesktopRefresh .nav .brand:focus-visible{
+  outline:3px solid #79b3ff;
+  outline-offset:4px;
+  border-radius:5px;
+}
+.ttodDesktopRefresh .nav .callLink.languageLink{
+  color:#15273E;
+  background:#fff;
+  border:1px solid #dce5f0;
+  box-shadow:none;
+  transition:background .18s ease,border-color .18s ease;
+}
+.ttodDesktopRefresh .nav .callLink.languageLink:hover{
+  color:#1769E0;
+  background:#f4f8ff;
+  border-color:#bed4f3;
+}
+.ttodDesktopRefresh .nav .callLink:last-child{
+  background:#1769E0;
+  border:1px solid #1769E0;
+  color:white;
+  box-shadow:0 3px 10px rgba(23,105,224,.12);
+  transition:background .18s ease,box-shadow .18s ease;
+}
+.ttodDesktopRefresh .nav .callLink:last-child:hover{
+  background:#0758CE;
+  border-color:#0758CE;
+  box-shadow:0 5px 13px rgba(23,105,224,.19);
+}
+.ttodDesktopRefresh .nav .ttodHeaderIcon{
+  flex:none;
+}
+@media(min-width:1100px){
+  .ttodDesktopRefresh .nav{
+    min-height:84px;
+    gap:clamp(12px,1.7vw,24px);
+    padding-left:clamp(20px,2.3vw,42px);
+    padding-right:clamp(20px,2.3vw,42px);
+  }
+  .ttodDesktopRefresh .nav .ttodDesktopNav{
+    gap:clamp(14px,1.55vw,25px);
+  }
+  .ttodDesktopRefresh .nav .ttodDesktopNav a{
+    font-size:clamp(12px,1vw,14px);
+    font-weight:650;
+    white-space:nowrap;
+  }
+  .ttodDesktopRefresh .nav .callLink{
+    min-height:44px;
+    padding:11px 14px;
+    border-radius:11px;
+    white-space:nowrap;
+  }
+}
+@media(min-width:1100px) and (max-width:1350px){
+  .ttodDesktopRefresh .nav{gap:12px;padding-left:19px;padding-right:19px}
+  .ttodDesktopRefresh .nav .ttodDesktopNav{gap:12px}
+  .ttodDesktopRefresh .nav .callLink{padding:10px 11px;font-size:12px}
+}
+@media(max-width:1099px){
+  .ttodDesktopRefresh .nav .callLink:last-child{
+    box-shadow:none;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .ttodDesktopRefresh .nav .callLink,
+  .ttodDesktopRefresh .nav .ttodDesktopNav a{transition:none}
+}
