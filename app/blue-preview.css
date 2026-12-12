@@ -1,7 +1,7 @@
 /* TTOD BLUE PREVIEW ONLY — no changes to the production site.
    Navy #15273E · Electric Blue #1769E0 · Light Gray #E8EEF5 · White #FFFFFF
    This overrides the saved approved red concept without altering booking logic. */
-:root{--blue:#1769E0;--blue2:#0758CE;--ink:#15273E;--muted:#5F7188;--bg:#F5F8FC;--line:#DCE5F0;--danger:#B32636}
+:root{--blue:#1769E0;--blue2:#0758CE;--ink:#15273E;--muted:#5F7188;--bg:#F5F8FC;--line:#DCE5F0;--danger:#1358A8}
 html,body{background:#F5F8FC;color:#15273E}
 .ttodDesktopRefresh{color:#15273E;background:#F5F8FC}
 .ttodDesktopRefresh .nav,
@@ -68,4 +68,44 @@ html,body{background:#F5F8FC;color:#15273E}
  .ttodDesktopRefresh .ttodHow{border-top:4px solid #1769E0}
  .ttodDesktopRefresh .ttodHowSteps article:not(:last-child)::after{border-top-color:#1769E0;border-right-color:#1769E0}
  .ttodDesktopRefresh .ttodCoverage{border-left:4px solid #1769E0}
+}
+
+/* Full-site blue clean-up: ensure hero photograph is blue-toned rather than red. */
+.ttodDesktopRefresh .hero {
+  background-image:
+    linear-gradient(90deg,rgba(8,19,39,.88) 0%,rgba(8,25,51,.69) 29%,rgba(8,27,54,.21) 65%,rgba(8,27,54,.07) 100%),
+    linear-gradient(#1769E0,#1769E0),
+    url('/tow-truck-fleet.png');
+  background-size:cover,cover,cover;
+  background-position:center,center,center 54%;
+  background-repeat:no-repeat;
+  background-blend-mode:normal,color,normal;
+}
+.ttodDesktopRefresh .heroFleet img {filter:grayscale(1) contrast(1.05)}
+.ttodDesktopRefresh .nav .callLink:last-child,
+.ttodDesktopRefresh .nav .callLink:last-child:hover,
+.ttodDesktopRefresh .hero .eyebrow,
+.ttodDesktopRefresh .ttodServiceTabs a.ttodActiveTab {
+  background:#1769E0;
+  border-color:#1769E0;
+  color:#fff;
+}
+.ttodDesktopRefresh .nav .ttodDesktopNav a[aria-current],
+.ttodDesktopRefresh .nav a[aria-current],
+.ttodDesktopRefresh .hero h1 em,
+.ttodDesktopRefresh .hero .ttodNeedTowHeadline em,
+.ttodDesktopRefresh .ttodDesktopInfoStrip svg {color:#1769E0}
+.ttodDesktopRefresh .nav .ttodDesktopNav a[aria-current] {border-bottom-color:#1769E0}
+.ttodDesktopRefresh .hero .ttodTrustIcon {color:#1769E0}
+.ttodDesktopRefresh .hero .bookingCard {border-top-color:#1769E0}
+@media(max-width:700px){
+  .ttodDesktopRefresh .hero {
+    background-image:
+      linear-gradient(180deg,rgba(8,20,40,.64),rgba(8,20,40,.87)),
+      linear-gradient(#1769E0,#1769E0),
+      url('/tow-truck-fleet.png');
+    background-size:cover;
+    background-position:center;
+    background-blend-mode:normal,color,normal;
+  }
 }
