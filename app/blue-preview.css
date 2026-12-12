@@ -108,3 +108,24 @@ html,body{background:#F5F8FC;color:#15273E}
     background-blend-mode:normal;
   }
 }
+
+/* Heading accent concept #1: straight deep navy bar instead of electric blue slash.
+   Scope restricted to the towing price booking heading on the draft. */
+.ttodDesktopRefresh .hero .bookingCard .ttodTitleSlash {
+  flex:0 0 7px;
+  width:7px;
+  height:35px;
+  background:#15273E;
+  background-image:none;
+  transform:none;
+  clip-path:none;
+  border-radius:2px;
+  box-shadow:none;
+}
+@media(max-width:700px) {
+  .ttodDesktopRefresh .hero .bookingCard .ttodTitleSlash {
+    width:6px;
+    flex-basis:6px;
+    height:29px;
+  }
+}
