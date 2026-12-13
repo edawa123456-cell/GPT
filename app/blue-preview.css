@@ -900,3 +900,287 @@ html,body{background:#F5F8FC;color:#15273E}
   .ttodDesktopRefresh .ttodActionBandButton {transition:none}
   .ttodDesktopRefresh .ttodResources .discoverCard:hover {transform:none}
 }
+
+
+/* Interior-page desktop redesign. Shared blue/white/navy identity with the homepage.
+   Scope strictly to >=1100px so the existing mobile layouts remain untouched. */
+@media (min-width:1100px) {
+  .ttodInteriorPage, .roadsidePage {
+    color:#15273E;
+    background:#F5F8FC;
+    min-height:100vh;
+    font-family:'DM Sans',Arial,sans-serif;
+  }
+  .ttodInteriorPage .nav, .roadsidePage .nav {
+    max-width:1500px;
+    height:90px;
+    padding:0 30px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:#fff;
+    border-bottom:1px solid #e4ebf4;
+  }
+  .ttodInteriorPage .nav .brand, .roadsidePage .nav .brand {
+    display:inline-flex;
+    align-items:baseline;
+    flex-wrap:nowrap;
+    gap:0;
+    flex:none;
+    white-space:nowrap;
+    font-size:26px;
+    font-weight:900;
+    font-style:italic;
+    letter-spacing:-1.55px;
+    line-height:1;
+    color:#15273E;
+  }
+  .ttodInteriorPage .brandTop, .ttodInteriorPage .brandBottom,
+  .roadsidePage .brandTop, .roadsidePage .brandBottom {
+    display:inline;
+    margin:0;
+    font-size:inherit;
+    letter-spacing:inherit;
+    line-height:inherit;
+  }
+  .ttodInteriorPage .brandBottom, .roadsidePage .brandBottom {color:#1769E0;}
+  .ttodInteriorPage .nav .siteMenu, .roadsidePage .nav .siteMenu {display:none;}
+  .ttodInteriorPage .ttodDesktopNav, .roadsidePage .ttodDesktopNav {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(12px,2vw,31px);
+    margin:0 auto;
+    padding-left:16px;
+    white-space:nowrap;
+  }
+  .ttodInteriorPage .ttodDesktopNav a, .roadsidePage .ttodDesktopNav a {
+    color:#27394e;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:800;
+    padding:9px 0;
+    border-bottom:3px solid transparent;
+  }
+  .ttodInteriorPage .ttodDesktopNav a:hover, .roadsidePage .ttodDesktopNav a:hover,
+  .ttodInteriorPage .ttodDesktopNav a[aria-current], .roadsidePage .ttodDesktopNav a[aria-current] {
+    color:#1769E0;
+    border-bottom-color:#1769E0;
+  }
+  .ttodInteriorPage .nav .callLink, .roadsidePage .nav .callLink {
+    flex:none;
+    padding:13px 16px;
+    border:1px solid #dce5f0;
+    background:white;
+    border-radius:11px;
+    color:#15273E;
+    font-size:13px;
+    font-weight:800;
+    text-decoration:none;
+  }
+  .ttodInteriorPage .nav .callLink.languageLink, .roadsidePage .nav .callLink.languageLink {
+    margin-left:0;
+    color:#15273E;
+  }
+  .ttodInteriorPage .nav .callLink.languageLink:hover,
+  .roadsidePage .nav .callLink.languageLink:hover {
+    border-color:#bed4f3;
+    background:#f4f8ff;
+    color:#1769E0;
+  }
+  .ttodInteriorPage .nav .callLink:last-child, .roadsidePage .nav .callLink:last-child {
+    color:#fff;
+    background:#1769E0;
+    border-color:#1769E0;
+    box-shadow:0 3px 10px rgba(23,105,224,.12);
+  }
+  .ttodInteriorPage .nav .callLink:last-child:hover, .roadsidePage .nav .callLink:last-child:hover {background:#0758CE;}
+  .ttodInteriorPage a:focus-visible, .roadsidePage a:focus-visible,
+  .ttodInteriorPage button:focus-visible, .roadsidePage button:focus-visible {
+    outline:3px solid #80b6ff;
+    outline-offset:3px;
+  }
+
+  /* All six informational subpages, English and Spanish. */
+  .ttodInteriorPage .infoLayout {
+    max-width:1490px;
+    grid-template-columns:minmax(0,1fr) 360px;
+    gap:clamp(40px,5vw,85px);
+    padding:44px clamp(35px,4vw,65px) 86px;
+    background:transparent;
+  }
+  .ttodInteriorPage .breadcrumbs {margin:0 0 33px;color:#68798e;font-weight:700;}
+  .ttodInteriorPage .breadcrumbs a:hover {color:#1769E0;}
+  .ttodInteriorPage .infoHero {margin-bottom:33px;}
+  .ttodInteriorPage .infoHero .sectionKicker {color:#1769E0;letter-spacing:1.2px;font-size:11px;font-weight:850;}
+  .ttodInteriorPage .infoHero h1 {
+    color:#15273E;
+    font-family:'Outfit','DM Sans',sans-serif;
+    font-size:clamp(43px,3.9vw,61px);
+    letter-spacing:-2.1px;
+    font-weight:850;
+    line-height:1.09;
+    max-width:850px;
+    margin:17px 0 17px;
+  }
+  .ttodInteriorPage .infoIntro {color:#607287;font-size:17px;line-height:1.7;}
+  .ttodInteriorPage .infoSections {border:1px solid #dce5f0;border-top:4px solid #1769E0;border-radius:17px;overflow:hidden;background:#fff;box-shadow:0 9px 24px rgba(21,39,62,.045);}
+  .ttodInteriorPage .infoSections section {padding:28px 30px;gap:17px;grid-template-columns:37px 1fr;border-bottom:1px solid #e7edf5;}
+  .ttodInteriorPage .infoSections section:last-child {border-bottom:0;}
+  .ttodInteriorPage .infoSectionNumber {color:#1769E0;font-size:12px;font-weight:900;}
+  .ttodInteriorPage .infoSections h2 {color:#15273E;font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;}
+  .ttodInteriorPage .infoSections p {color:#607287;font-size:15px;line-height:1.75;}
+  .ttodInteriorPage .infoAside {padding-top:50px;top:28px;}
+  .ttodInteriorPage .asideCard {padding:31px;border:1px solid #dce5f0;border-top:4px solid #1769E0;border-radius:17px;background:linear-gradient(140deg,#fff,#edf4fc);box-shadow:0 12px 30px rgba(21,39,62,.07);}
+  .ttodInteriorPage .asideIcon {background:#1769E0;color:#fff;border-radius:11px;}
+  .ttodInteriorPage .asideCard h2 {color:#15273E;font-family:'Outfit',sans-serif;font-size:27px;font-weight:850;}
+  .ttodInteriorPage .asideCard p {color:#607287;}
+  .ttodInteriorPage .asideCard .ctaLink {
+    color:#fff;
+    border-radius:11px;
+    background:#1769E0;
+    min-height:50px;
+    margin-top:24px;
+    font-weight:800;
+  }
+  .ttodInteriorPage .asideCard .ctaLink:hover {background:#0758CE;}
+  .ttodInteriorPage .asidePhone {color:#1769E0;font-size:13px;font-weight:850;}
+  .ttodInteriorPage .ratesPanel {border:1px solid #dce5f0;border-top:4px solid #1769E0;border-radius:16px;box-shadow:0 9px 24px rgba(21,39,62,.035);padding:28px;}
+  .ttodInteriorPage .ratesPanel h2 {color:#15273E;font-family:'Outfit',sans-serif;font-weight:850;}
+  .ttodInteriorPage .faqList {background:white;border:1px solid #dce5f0;border-top:4px solid #1769E0;border-radius:15px;padding:0 25px;box-shadow:0 8px 23px rgba(21,39,62,.045);}
+  .ttodInteriorPage .faqList summary {color:#15273E;}
+  .ttodInteriorPage .faqList summary span {color:#1769E0;}
+  .ttodInteriorPage .relatedLinks {margin-top:31px;}
+  .ttodInteriorPage .relatedLinks a {border-color:#dce5f0;color:#15273E;border-radius:10px;}
+  .ttodInteriorPage .relatedLinks a:hover {color:#1769E0;border-color:#1769E0;}
+  .ttodInteriorPage .contactCallout {border-radius:16px;background:linear-gradient(115deg,#15273E,#104386);box-shadow:0 12px 28px rgba(21,39,62,.11);}
+  .ttodInteriorPage .contactCallout a span {color:#83bcff;}
+
+  /* Roadside Assistance uses the same visual language as the towing quote page. */
+  .roadsidePage .roadsideHero {
+    max-width:1500px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,575px);
+    align-items:start;
+    gap:clamp(35px,4vw,65px);
+    padding:42px clamp(30px,4vw,62px) 60px;
+    margin:0 auto 44px;
+    background:linear-gradient(110deg,#f3f7fc 0%,#edf4fc 44%,#fff 100%);
+    border-bottom:1px solid #e1e9f4;
+  }
+  .roadsidePage .roadsideCopy {padding-top:26px;}
+  .roadsidePage .roadsideCopy .eyebrow {
+    display:inline-block;
+    padding:10px 14px;
+    border-radius:8px;
+    color:white;
+    background:#1769E0;
+    letter-spacing:1px;
+    font-size:11px;
+    font-weight:900;
+  }
+  .roadsidePage .roadsideCopy h1 {
+    color:#15273E;
+    font-family:'Outfit','DM Sans',sans-serif;
+    font-size:clamp(43px,3.7vw,58px);
+    font-weight:850;
+    letter-spacing:-1.9px;
+    line-height:1.09;
+    margin:24px 0 17px;
+  }
+  .roadsidePage .roadsideCopy .lede {color:#5F7188;font-size:17px;line-height:1.7;}
+  .roadsidePage .roadsideCopy .trustRow span {
+    background:#fff;
+    border:1px solid #dce5f0;
+    border-radius:10px;
+    color:#15273E;
+    font-weight:800;
+    font-size:12px;
+  }
+  .roadsidePage .roadsideArea {color:#607287;}
+  .roadsidePage .roadsideCard {
+    padding:26px 28px 25px;
+    border:1px solid #dce5f0;
+    border-top:4px solid #1769E0;
+    border-radius:19px;
+    background:#fff;
+    box-shadow:0 17px 38px rgba(21,39,62,.13);
+  }
+  .roadsidePage .roadsideCard .stepTitle {font-family:'Outfit',sans-serif;color:#15273E;font-size:25px;font-weight:850;letter-spacing:-.6px;}
+  .roadsidePage .roadsideCard label {color:#15273E;}
+  .roadsidePage .roadsideCard input:not([type="radio"]),.roadsidePage .roadsideCard select,.roadsidePage .roadsideCard textarea {
+    border:1px solid #dce5f0;
+    border-radius:10px;
+    background:#fbfdff;
+    min-height:43px;
+    padding:11px 13px;
+    font-size:14px;
+  }
+  .roadsidePage .roadsideCard input:focus,.roadsidePage .roadsideCard select:focus,.roadsidePage .roadsideCard textarea:focus {
+    border-color:#1769E0;
+    outline:3px solid #d8e7ff;
+    outline-offset:1px;
+  }
+  .roadsidePage .roadsideServices {gap:11px;}
+  .roadsidePage .roadsideChoice {min-height:108px;background:#f9fbfe;border:1px solid #dce5f0;border-radius:12px;padding:15px;transition:border-color .15s ease,background .15s ease;}
+  .roadsidePage .roadsideChoice.selected {border-color:#1769E0;background:#ecf4ff;box-shadow:inset 0 0 0 1px #1769E0;}
+  .roadsidePage .roadsideChoiceTitle {color:#15273E;}
+  .roadsidePage .roadsideChoicePrice {color:#1769E0;}
+  .roadsidePage .roadsideGps {color:#1769E0;font-weight:750;}
+  .roadsidePage .roadsideCard .primary {min-height:49px;background:linear-gradient(120deg,#1769E0,#0758CE);color:#fff;border-radius:11px;font-weight:850;}
+  .roadsidePage .roadsideCard .primary:hover:not(:disabled) {background:#0758CE;}
+  .roadsidePage .roadsidePriceNotice {border-color:#cbdcf5;background:#eef5ff;}
+  .roadsidePage .roadsideMore {max-width:1430px;padding:28px 36px;margin:0 auto 54px;border:1px solid #dce5f0;border-left:4px solid #1769E0;border-radius:16px;background:white;box-shadow:0 9px 24px rgba(21,39,62,.04);}
+  .roadsidePage .roadsideMore h2 {color:#15273E;font-family:'Outfit',sans-serif;}
+  .roadsidePage .roadsideMore a {color:#1769E0;}
+
+  /* Identical desktop footer structure across all main public pages. */
+  .ttodInteriorPage .siteFooter,.roadsidePage .siteFooter {
+    width:calc(100% - 36px);
+    max-width:1560px;
+    margin:0 auto 24px;
+    padding:49px clamp(34px,4vw,62px) 25px;
+    border:1px solid #1b3454;
+    border-radius:17px;
+    background:linear-gradient(132deg,#15273E 0%,#0D1F38 100%);
+    color:#cedbec;
+    box-shadow:0 12px 28px rgba(14,31,54,.08);
+  }
+  .ttodInteriorPage .siteFooter .footerGrid,.roadsidePage .siteFooter .footerGrid {
+    grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);
+    gap:clamp(35px,5vw,90px);
+    padding-bottom:40px;
+  }
+  .ttodInteriorPage .siteFooter .footerBrand,.roadsidePage .siteFooter .footerBrand {color:#fff;}
+  .ttodInteriorPage .siteFooter .footerBrand span,.roadsidePage .siteFooter .footerBrand span {color:#3790FF;}
+  .ttodInteriorPage .siteFooter .footerIntro p,.roadsidePage .siteFooter .footerIntro p {color:#c7d5e8;}
+  .ttodInteriorPage .siteFooter .footerArea,.roadsidePage .siteFooter .footerArea {color:#8ebdff;}
+  .ttodInteriorPage .siteFooter .footerGrid nav strong,.roadsidePage .siteFooter .footerGrid nav strong {color:#fff;font-size:14px;}
+  .ttodInteriorPage .siteFooter a,.roadsidePage .siteFooter a {color:#d3dfed;text-decoration:none;}
+  .ttodInteriorPage .siteFooter a:hover,.roadsidePage .siteFooter a:hover {color:#fff;text-decoration:underline;}
+  .ttodInteriorPage .siteFooter .footerPhone,.roadsidePage .siteFooter .footerPhone {color:#fff;font-size:15px;font-weight:850;}
+  .ttodInteriorPage .siteFooter .socialLinks a,.roadsidePage .siteFooter .socialLinks a {border:1px solid #3e5674;border-radius:9px;background:#203a59;color:#f0f6ff;}
+  .ttodInteriorPage .siteFooter .footerBottom,.roadsidePage .siteFooter .footerBottom {border-top:1px solid #3b4f6b;color:#aebed2;}
+  .ttodInteriorPage .siteFooter .footerBottom a,.roadsidePage .siteFooter .footerBottom a {color:#c3d1e3;}
+
+  /* Legal text pages keep their existing actual wording; only desktop visual presentation changes. */
+  main.ttodLegalPage {
+    max-width:1100px !important;
+    margin:42px auto 70px !important;
+    padding:48px 65px 62px !important;
+    border:1px solid #dce5f0;
+    border-top:5px solid #1769E0;
+    border-radius:17px;
+    background:#fff;
+    box-shadow:0 10px 28px rgba(21,39,62,.06);
+    font-family:'DM Sans',Arial,sans-serif !important;
+    color:#15273E !important;
+    line-height:1.8 !important;
+  }
+  main.ttodLegalPage > a:first-child {display:inline-flex;margin-bottom:12px;font-weight:800;color:#1769E0 !important;text-decoration:none;}
+  main.ttodLegalPage > a:first-child:hover {text-decoration:underline;}
+  main.ttodLegalPage h1 {font-family:'Outfit',sans-serif;font-size:48px;letter-spacing:-1.8px;line-height:1.12;color:#15273E;margin:16px 0;}
+  main.ttodLegalPage h2 {font-family:'Outfit',sans-serif;font-size:23px;letter-spacing:-.5px;margin:31px 0 9px;color:#15273E;}
+  main.ttodLegalPage p {font-size:15px;line-height:1.8;color:#5F7188;}
+  main.ttodLegalPage a {color:#1769E0;}
+}
