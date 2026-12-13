@@ -1,78 +1,68 @@
-/* TTOD BLUE PREVIEW ONLY — no changes to the production site.
-   Navy #15273E · Electric Blue #1769E0 · Light Gray #E8EEF5 · White #FFFFFF
-   This overrides the saved approved red concept without altering booking logic. */
-:root{--blue:#1769E0;--blue2:#0758CE;--ink:#15273E;--muted:#5F7188;--bg:#F5F8FC;--line:#DCE5F0;--danger:#1358A8}
-html,body{background:#F5F8FC;color:#15273E}
-.ttodDesktopRefresh{color:#15273E;background:#F5F8FC}
-.ttodDesktopRefresh .nav,
+/* Desktop-only approved navy/electric-blue visual layer; mobile uses existing production styles. */
+@media (min-width:1100px){:root{--blue:#1769E0;--blue2:#0758CE;--ink:#15273E;--muted:#5F7188;--bg:#F5F8FC;--line:#DCE5F0;--danger:#1358A8}}
+@media (min-width:1100px){html,body{background:#F5F8FC;color:#15273E}}
+@media (min-width:1100px){.ttodDesktopRefresh{color:#15273E;background:#F5F8FC}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav,
 .ttodDesktopRefresh .ttodNav,
-.ttodDesktopRefresh .siteHeader{border-color:#dce5f0}
-.ttodDesktopRefresh .brandBottom,
-.ttodDesktopRefresh .footerBrand span{color:#1769E0}
-.ttodDesktopRefresh .eyebrow,
+.ttodDesktopRefresh .siteHeader{border-color:#dce5f0}}
+@media (min-width:1100px){.ttodDesktopRefresh .brandBottom,
+.ttodDesktopRefresh .footerBrand span{color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .eyebrow,
 .ttodDesktopRefresh .sectionKicker,
 .ttodDesktopRefresh .ttodCoverage .sectionKicker,
 .ttodDesktopRefresh .ttodResources .cardTag,
 .ttodDesktopRefresh .ttodResources .cardArrow,
 .ttodDesktopRefresh .ttodResources .textLink,
-.ttodDesktopRefresh .ttodCoverageLink{color:#1769E0}
-.ttodDesktopRefresh .hero .bookingCard .ttodTitleSlash,
+.ttodDesktopRefresh .ttodCoverageLink{color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .hero .bookingCard .ttodTitleSlash,
 .ttodDesktopRefresh .ttodResources h2::before,
-.ttodDesktopRefresh .ttodTitleSlash{background:#1769E0}
-.ttodDesktopRefresh .bookingCard,
-.ttodDesktopRefresh .ttodCoverageDetails{border-color:#dce5f0}
-.ttodDesktopRefresh .hero .bookingCard .primary,
+.ttodDesktopRefresh .ttodTitleSlash{background:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .bookingCard,
+.ttodDesktopRefresh .ttodCoverageDetails{border-color:#dce5f0}}
+@media (min-width:1100px){.ttodDesktopRefresh .hero .bookingCard .primary,
 .ttodDesktopRefresh .bookingCard .primary,
 .ttodDesktopRefresh .bookButton,
-.ttodDesktopRefresh button.primary{background:linear-gradient(120deg,#1769E0,#0758CE);border-color:#1769E0;color:#fff}
-.ttodDesktopRefresh .hero .bookingCard .primary:hover,
+.ttodDesktopRefresh button.primary{background:linear-gradient(120deg,#1769E0,#0758CE);border-color:#1769E0;color:#fff}}
+@media (min-width:1100px){.ttodDesktopRefresh .hero .bookingCard .primary:hover,
 .ttodDesktopRefresh .bookingCard .primary:hover,
-.ttodDesktopRefresh .bookButton:hover{background:linear-gradient(120deg,#125AC4,#0747AA)}
-.ttodDesktopRefresh .ttodHow{border:1px solid #d7e2f0;border-top:5px solid #1769E0;background:linear-gradient(117deg,#fff 0%,#eef4fb 53%,#fff 100%);box-shadow:0 10px 28px rgba(21,39,62,.05);color:#15273E}
-.ttodDesktopRefresh .ttodHow::before{background:rgba(23,105,224,.05)}
-.ttodDesktopRefresh .ttodHow::after{background:rgba(21,39,62,.025)}
-.ttodDesktopRefresh .ttodHow h2,
+.ttodDesktopRefresh .bookButton:hover{background:linear-gradient(120deg,#125AC4,#0747AA)}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHow{border:1px solid #d7e2f0;border-top:5px solid #1769E0;background:linear-gradient(117deg,#fff 0%,#eef4fb 53%,#fff 100%);box-shadow:0 10px 28px rgba(21,39,62,.05);color:#15273E}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHow::before{background:rgba(23,105,224,.05)}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHow::after{background:rgba(21,39,62,.025)}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHow h2,
 .ttodDesktopRefresh .ttodCoverage h2,
-.ttodDesktopRefresh .ttodResources h2{color:#15273E}
-.ttodDesktopRefresh .ttodHowHeader p{color:#5F7188}
-.ttodDesktopRefresh .ttodHow .sectionKicker{color:#1769E0;border-left-color:#1769E0}
-.ttodDesktopRefresh .ttodHowSteps article{background:linear-gradient(130deg,#1769E0 0%,#0B55C2 56%,#0D3F91 100%);border-color:#1769E0;box-shadow:0 9px 21px rgba(23,105,224,.16)}
-.ttodDesktopRefresh .ttodHowSteps article:not(:last-child)::after{border-top-color:#1769E0;border-right-color:#1769E0}
-.ttodDesktopRefresh .ttodStepIcon{background:white;color:#1769E0}
-.ttodDesktopRefresh .ttodStepIcon svg{color:#1769E0}
-.ttodDesktopRefresh .ttodStepTop .num{color:#1769E0;background:#eef4fd;border-color:#c9dcf8}
-.ttodDesktopRefresh .ttodStepTop svg{color:#1769E0}
-.ttodDesktopRefresh .ttodHowSteps article h3,
-.ttodDesktopRefresh .ttodHowSteps article p{color:#fff}
-.ttodDesktopRefresh .ttodHowLink{border-color:#1769E0;color:#1769E0}
-.ttodDesktopRefresh .ttodHowLink:hover{background:#1769E0;color:white}
-.ttodDesktopRefresh .ttodCoverage{border-color:#dce5f0;border-left:5px solid #1769E0;background:linear-gradient(120deg,#fff,#edf3fa);box-shadow:0 6px 20px rgba(21,39,62,.035)}
-.ttodDesktopRefresh .ttodCityChips .ttodCityMore{color:#1769E0;background:#e8f0fc;border-color:#cbdcf5}
-.ttodDesktopRefresh .ttodCoverageDetail > svg{color:#1769E0}
-.ttodDesktopRefresh .ttodResources{border-color:#dce5f0;border-top:4px solid #1769E0;background:linear-gradient(138deg,#fff,#f0f5fb 60%,#fff)}
-.ttodDesktopRefresh .ttodResources .discoverCard{border-color:#dfe7f2;border-top:3px solid #1769E0;box-shadow:0 6px 15px rgba(21,39,62,.04)}
-.ttodDesktopRefresh .ttodResources .discoverCard:hover{border-color:#83b2f2;box-shadow:0 12px 28px rgba(21,39,62,.08)}
-.ttodDesktopRefresh .ttodResources .cardIcon,
-.ttodDesktopRefresh .ttodResources .discoverCard:nth-child(2) .cardIcon{color:#1769E0;background:#E8EEF5}
-.ttodDesktopRefresh .ttodActionBand{background:linear-gradient(102deg,#1769E0 0%,#0A54C1 67%,#123A80 100%)}
-.ttodDesktopRefresh .ttodActionBandButton{color:#135AC8;box-shadow:0 5px 15px rgba(5,35,93,.12)}
-.ttodDesktopRefresh .ttodActionBandButton:hover{color:#fff;background:transparent}
-.ttodDesktopRefresh .siteFooter{background:linear-gradient(140deg,#15273E,#0D1F38);border-color:#162C47;color:#D5E2F0}
-.ttodDesktopRefresh .siteFooter .footerBrand span{color:#3790FF}
-.ttodDesktopRefresh .siteFooter .footerIntro p{color:#CFDCEC}
-.ttodDesktopRefresh .siteFooter .footerBottom{border-color:#3B4F6B}
-.ttodDesktopRefresh .siteFooter .footerPhone{color:#fff}
-.ttodDesktopRefresh .siteFooter .socialLinks a:hover{background:#223F65}
-.ttodDesktopRefresh .siteFooter a:hover{color:#fff}
-@media(max-width:700px){
- .ttodDesktopRefresh .ttodHow{border-top:4px solid #1769E0}
- .ttodDesktopRefresh .ttodHowSteps article:not(:last-child)::after{border-top-color:#1769E0;border-right-color:#1769E0}
- .ttodDesktopRefresh .ttodCoverage{border-left:4px solid #1769E0}
-}
-
-/* Neutral dark overlay over the ORIGINAL natural-color fleet photograph.
-   Blue is for UI, not for the photo; no blend tint or grayscale filter. */
-.ttodDesktopRefresh .hero {
+.ttodDesktopRefresh .ttodResources h2{color:#15273E}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHowHeader p{color:#5F7188}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHow .sectionKicker{color:#1769E0;border-left-color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHowSteps article{background:linear-gradient(130deg,#1769E0 0%,#0B55C2 56%,#0D3F91 100%);border-color:#1769E0;box-shadow:0 9px 21px rgba(23,105,224,.16)}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHowSteps article:not(:last-child)::after{border-top-color:#1769E0;border-right-color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodStepIcon{background:white;color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodStepIcon svg{color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodStepTop .num{color:#1769E0;background:#eef4fd;border-color:#c9dcf8}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodStepTop svg{color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHowSteps article h3,
+.ttodDesktopRefresh .ttodHowSteps article p{color:#fff}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHowLink{border-color:#1769E0;color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodHowLink:hover{background:#1769E0;color:white}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodCoverage{border-color:#dce5f0;border-left:5px solid #1769E0;background:linear-gradient(120deg,#fff,#edf3fa);box-shadow:0 6px 20px rgba(21,39,62,.035)}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodCityChips .ttodCityMore{color:#1769E0;background:#e8f0fc;border-color:#cbdcf5}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodCoverageDetail > svg{color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodResources{border-color:#dce5f0;border-top:4px solid #1769E0;background:linear-gradient(138deg,#fff,#f0f5fb 60%,#fff)}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodResources .discoverCard{border-color:#dfe7f2;border-top:3px solid #1769E0;box-shadow:0 6px 15px rgba(21,39,62,.04)}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodResources .discoverCard:hover{border-color:#83b2f2;box-shadow:0 12px 28px rgba(21,39,62,.08)}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodResources .cardIcon,
+.ttodDesktopRefresh .ttodResources .discoverCard:nth-child(2) .cardIcon{color:#1769E0;background:#E8EEF5}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodActionBand{background:linear-gradient(102deg,#1769E0 0%,#0A54C1 67%,#123A80 100%)}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodActionBandButton{color:#135AC8;box-shadow:0 5px 15px rgba(5,35,93,.12)}}
+@media (min-width:1100px){.ttodDesktopRefresh .ttodActionBandButton:hover{color:#fff;background:transparent}}
+@media (min-width:1100px){.ttodDesktopRefresh .siteFooter{background:linear-gradient(140deg,#15273E,#0D1F38);border-color:#162C47;color:#D5E2F0}}
+@media (min-width:1100px){.ttodDesktopRefresh .siteFooter .footerBrand span{color:#3790FF}}
+@media (min-width:1100px){.ttodDesktopRefresh .siteFooter .footerIntro p{color:#CFDCEC}}
+@media (min-width:1100px){.ttodDesktopRefresh .siteFooter .footerBottom{border-color:#3B4F6B}}
+@media (min-width:1100px){.ttodDesktopRefresh .siteFooter .footerPhone{color:#fff}}
+@media (min-width:1100px){.ttodDesktopRefresh .siteFooter .socialLinks a:hover{background:#223F65}}
+@media (min-width:1100px){.ttodDesktopRefresh .siteFooter a:hover{color:#fff}}
+@media (min-width:1100px){.ttodDesktopRefresh .hero{
   background-image:
     linear-gradient(90deg,rgba(12,14,18,.88) 0%,rgba(12,14,18,.64) 29%,rgba(12,14,18,.18) 65%,rgba(12,14,18,.04) 100%),
     url('/tow-truck-fleet.png');
@@ -80,106 +70,86 @@ html,body{background:#F5F8FC;color:#15273E}
   background-position:center,center 54%;
   background-repeat:no-repeat;
   background-blend-mode:normal;
-}
-.ttodDesktopRefresh .heroFleet img {filter:none}
-.ttodDesktopRefresh .nav .callLink:last-child,
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .heroFleet img{filter:none}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .callLink:last-child,
 .ttodDesktopRefresh .nav .callLink:last-child:hover,
 .ttodDesktopRefresh .hero .eyebrow,
-.ttodDesktopRefresh .ttodServiceTabs a.ttodActiveTab {
+.ttodDesktopRefresh .ttodServiceTabs a.ttodActiveTab{
   background:#1769E0;
   border-color:#1769E0;
   color:#fff;
-}
-.ttodDesktopRefresh .nav .ttodDesktopNav a[aria-current],
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .ttodDesktopNav a[aria-current],
 .ttodDesktopRefresh .nav a[aria-current],
 .ttodDesktopRefresh .hero h1 em,
 .ttodDesktopRefresh .hero .ttodNeedTowHeadline em,
-.ttodDesktopRefresh .ttodDesktopInfoStrip svg {color:#1769E0}
-.ttodDesktopRefresh .nav .ttodDesktopNav a[aria-current] {border-bottom-color:#1769E0}
-.ttodDesktopRefresh .hero .ttodTrustIcon {color:#1769E0}
-.ttodDesktopRefresh .hero .bookingCard {border-top-color:#1769E0}
-@media(max-width:700px){
-  .ttodDesktopRefresh .hero {
-    background-image:
-      linear-gradient(180deg,rgba(12,14,18,.59),rgba(12,14,18,.84)),
-      url('/tow-truck-fleet.png');
-    background-size:cover;
-    background-position:center;
-    background-blend-mode:normal;
-  }
-}
-
-/* Clean quote heading: no decorative slash, bar or underline. */
-.ttodDesktopRefresh .hero .bookingCard .stepTitle {
+.ttodDesktopRefresh .ttodDesktopInfoStrip svg{color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .ttodDesktopNav a[aria-current]{border-bottom-color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .hero .ttodTrustIcon{color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .hero .bookingCard{border-top-color:#1769E0}}
+@media (min-width:1100px){.ttodDesktopRefresh .hero .bookingCard .stepTitle{
   display:block;
   padding-bottom:0;
   margin-bottom:23px;
-}
-.ttodDesktopRefresh .hero .bookingCard .ttodTitleSlash {
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .hero .bookingCard .ttodTitleSlash{
   display:none;
-}
-.ttodDesktopRefresh .hero .bookingCard .stepTitle::after,
-.ttodDesktopRefresh .hero .bookingCard .stepTitle::before {
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .hero .bookingCard .stepTitle::after,
+.ttodDesktopRefresh .hero .bookingCard .stepTitle::before{
   content:none;
   display:none;
-}
-@media(max-width:700px) {
-  .ttodDesktopRefresh .hero .bookingCard .stepTitle {
-    margin-bottom:21px;
-  }
-}
-
-/* Step 2 · professional header polish, BLUE DRAFT ONLY.
-   Approved logo lettering/font/sizing is intentionally left untouched. */
-.ttodDesktopRefresh .nav{
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav{
   background:#fff;
   border-bottom:1px solid #e7edf4;
-}
-.ttodDesktopRefresh .nav .ttodDesktopNav a{
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .ttodDesktopNav a{
   position:relative;
   color:#27394e;
   text-decoration:none;
   transition:color .18s ease;
   text-underline-offset:5px;
-}
-.ttodDesktopRefresh .nav .ttodDesktopNav a:hover{
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .ttodDesktopNav a:hover{
   color:#1769E0;
-}
-.ttodDesktopRefresh .nav .ttodDesktopNav a:focus-visible,
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .ttodDesktopNav a:focus-visible,
 .ttodDesktopRefresh .nav .callLink:focus-visible,
 .ttodDesktopRefresh .nav .brand:focus-visible{
   outline:3px solid #79b3ff;
   outline-offset:4px;
   border-radius:5px;
-}
-.ttodDesktopRefresh .nav .callLink.languageLink{
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .callLink.languageLink{
   color:#15273E;
   background:#fff;
   border:1px solid #dce5f0;
   box-shadow:none;
   transition:background .18s ease,border-color .18s ease;
-}
-.ttodDesktopRefresh .nav .callLink.languageLink:hover{
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .callLink.languageLink:hover{
   color:#1769E0;
   background:#f4f8ff;
   border-color:#bed4f3;
-}
-.ttodDesktopRefresh .nav .callLink:last-child{
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .callLink:last-child{
   background:#1769E0;
   border:1px solid #1769E0;
   color:white;
   box-shadow:0 3px 10px rgba(23,105,224,.12);
   transition:background .18s ease,box-shadow .18s ease;
-}
-.ttodDesktopRefresh .nav .callLink:last-child:hover{
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .callLink:last-child:hover{
   background:#0758CE;
   border-color:#0758CE;
   box-shadow:0 5px 13px rgba(23,105,224,.19);
-}
-.ttodDesktopRefresh .nav .ttodHeaderIcon{
+}}
+@media (min-width:1100px){.ttodDesktopRefresh .nav .ttodHeaderIcon{
   flex:none;
-}
-@media(min-width:1100px){
+}}
+@media (min-width:1100px) and (min-width:1100px) {
   .ttodDesktopRefresh .nav{
     min-height:84px;
     gap:clamp(12px,1.7vw,24px);
@@ -201,25 +171,16 @@ html,body{background:#F5F8FC;color:#15273E}
     white-space:nowrap;
   }
 }
-@media(min-width:1100px) and (max-width:1350px){
+@media (min-width:1100px) and (min-width:1100px) and (max-width:1350px) {
   .ttodDesktopRefresh .nav{gap:12px;padding-left:19px;padding-right:19px}
   .ttodDesktopRefresh .nav .ttodDesktopNav{gap:12px}
   .ttodDesktopRefresh .nav .callLink{padding:10px 11px;font-size:12px}
 }
-@media(max-width:1099px){
-  .ttodDesktopRefresh .nav .callLink:last-child{
-    box-shadow:none;
-  }
-}
-@media(prefers-reduced-motion:reduce){
+@media (min-width:1100px) and (prefers-reduced-motion:reduce) {
   .ttodDesktopRefresh .nav .callLink,
   .ttodDesktopRefresh .nav .ttodDesktopNav a{transition:none}
 }
-
-/* Step 3 — DESKTOP-ONLY hero polish.
-   Preserve the natural-color fleet photograph and the working booking form.
-   No mobile/tablet rules or changes to markup. */
-@media (min-width:1100px) {
+@media (min-width:1100px) and (min-width:1100px) {
   .ttodDesktopRefresh .hero {
     width:calc(100% - 36px);
     max-width:1560px;
@@ -331,7 +292,7 @@ html,body{background:#F5F8FC;color:#15273E}
     box-shadow:0 6px 15px rgba(23,105,224,.16);
   }
 }
-@media (min-width:1100px) and (max-width:1280px) {
+@media (min-width:1100px) and (min-width:1100px) and (max-width:1280px) {
   .ttodDesktopRefresh .hero {
     grid-template-columns:minmax(0,1fr) minmax(410px,465px);
     gap:25px;
@@ -343,10 +304,7 @@ html,body{background:#F5F8FC;color:#15273E}
   .ttodDesktopRefresh .hero .bookingCard{padding:24px 23px}
   .ttodDesktopRefresh .hero .trustRow > span{padding-left:7px;padding-right:7px;gap:7px}
 }
-
-/* Step 4: desktop-only refinement of the "Getting a Tow Is Simple" section.
-   Retains three blue step cards and their exact copy; does not affect mobile. */
-@media (min-width:1100px) {
+@media (min-width:1100px) and (min-width:1100px) {
   .ttodDesktopRefresh .ttodHow {
     width:calc(100% - 36px);
     max-width:1560px;
@@ -434,7 +392,7 @@ html,body{background:#F5F8FC;color:#15273E}
     color:#f2f7ff;
   }
 }
-@media (min-width:1100px) and (max-width:1280px) {
+@media (min-width:1100px) and (min-width:1100px) and (max-width:1280px) {
   .ttodDesktopRefresh .ttodHow{padding:34px 26px 39px}
   .ttodDesktopRefresh .ttodHowSteps{gap:22px}
   .ttodDesktopRefresh .ttodHowSteps article{padding:17px 14px;gap:12px}
@@ -442,10 +400,7 @@ html,body{background:#F5F8FC;color:#15273E}
   .ttodDesktopRefresh .ttodStepIcon{width:54px;height:54px;flex-basis:54px}
   .ttodDesktopRefresh .ttodStepIcon svg{width:28px;height:28px}
 }
-
-/* Step 5 — desktop-only service-area and coverage refinement.
-   Retain exact city list, service information, and quote anchor; no mobile changes. */
-@media (min-width:1100px) {
+@media (min-width:1100px) and (min-width:1100px) {
   .ttodDesktopRefresh .ttodCoverage {
     width:calc(100% - 36px);
     max-width:1560px;
@@ -585,7 +540,7 @@ html,body{background:#F5F8FC;color:#15273E}
     color:#617187;
   }
 }
-@media (min-width:1100px) and (max-width:1280px) {
+@media (min-width:1100px) and (min-width:1100px) and (max-width:1280px) {
   .ttodDesktopRefresh .ttodCoverage{
     padding:33px 27px;
     grid-template-columns:minmax(0,1.1fr) minmax(325px,.9fr);
@@ -595,14 +550,11 @@ html,body{background:#F5F8FC;color:#15273E}
   .ttodDesktopRefresh .ttodCoverageDetails{padding:7px 18px}
   .ttodDesktopRefresh .ttodCoverageDetail{gap:12px;padding:17px 0}
 }
-@media (min-width:1100px) and (prefers-reduced-motion:reduce) {
+@media (min-width:1100px) and (min-width:1100px) and (prefers-reduced-motion:reduce) {
   .ttodDesktopRefresh .ttodCoverageLink{transition:none}
 }
-
-/* Desktop final pass — Steps 6–8: resources, closing CTA, footer.
-   All rules are desktop-only. Keep approved logo, words, destinations and mobile intact. */
-@media (min-width:1100px) {
-  /* 6. Resource cards: clearer hierarchy and unified spacing */
+@media (min-width:1100px) and (min-width:1100px) {
+  
   .ttodDesktopRefresh .ttodResources {
     width:calc(100% - 36px);
     max-width:1560px;
@@ -726,7 +678,7 @@ html,body{background:#F5F8FC;color:#15273E}
     font-size:20px;
   }
 
-  /* 7. Closing quote CTA: crisp navy/electric-blue band */
+  
   .ttodDesktopRefresh .ttodActionBand {
     width:calc(100% - 36px);
     max-width:1560px;
@@ -792,8 +744,7 @@ html,body{background:#F5F8FC;color:#15273E}
     outline-offset:4px;
   }
 
-  /* 8. Footer: calm typography, aligned columns and usable links.
-     Preserve existing footer text logo and verified contact number. */
+  
   .ttodDesktopRefresh .siteFooter {
     width:calc(100% - 36px);
     max-width:1560px;
@@ -888,23 +839,19 @@ html,body{background:#F5F8FC;color:#15273E}
     border-radius:3px;
   }
 }
-@media (min-width:1100px) and (max-width:1279px) {
+@media (min-width:1100px) and (min-width:1100px) and (max-width:1279px) {
   .ttodDesktopRefresh .ttodResources {padding:32px 27px 36px}
   .ttodDesktopRefresh .ttodResources .discoverCard {padding:22px 18px;min-height:245px}
   .ttodDesktopRefresh .ttodActionBandInner {padding:35px 28px}
   .ttodDesktopRefresh .siteFooter {padding:40px 28px 22px}
   .ttodDesktopRefresh .siteFooter .footerGrid {gap:32px}
 }
-@media (min-width:1100px) and (prefers-reduced-motion:reduce) {
+@media (min-width:1100px) and (min-width:1100px) and (prefers-reduced-motion:reduce) {
   .ttodDesktopRefresh .ttodResources .discoverCard,
   .ttodDesktopRefresh .ttodActionBandButton {transition:none}
   .ttodDesktopRefresh .ttodResources .discoverCard:hover {transform:none}
 }
-
-
-/* Interior-page desktop redesign. Shared blue/white/navy identity with the homepage.
-   Scope strictly to >=1100px so the existing mobile layouts remain untouched. */
-@media (min-width:1100px) {
+@media (min-width:1100px) and (min-width:1100px) {
   .ttodInteriorPage, .roadsidePage {
     color:#15273E;
     background:#F5F8FC;
@@ -1001,7 +948,7 @@ html,body{background:#F5F8FC;color:#15273E}
     outline-offset:3px;
   }
 
-  /* All six informational subpages, English and Spanish. */
+  
   .ttodInteriorPage .infoLayout {
     max-width:1490px;
     grid-template-columns:minmax(0,1fr) 360px;
@@ -1056,7 +1003,7 @@ html,body{background:#F5F8FC;color:#15273E}
   .ttodInteriorPage .contactCallout {border-radius:16px;background:linear-gradient(115deg,#15273E,#104386);box-shadow:0 12px 28px rgba(21,39,62,.11);}
   .ttodInteriorPage .contactCallout a span {color:#83bcff;}
 
-  /* Roadside Assistance uses the same visual language as the towing quote page. */
+  
   .roadsidePage .roadsideHero {
     max-width:1500px;
     display:grid;
@@ -1134,7 +1081,7 @@ html,body{background:#F5F8FC;color:#15273E}
   .roadsidePage .roadsideMore h2 {color:#15273E;font-family:'Outfit',sans-serif;}
   .roadsidePage .roadsideMore a {color:#1769E0;}
 
-  /* Identical desktop footer structure across all main public pages. */
+  
   .ttodInteriorPage .siteFooter,.roadsidePage .siteFooter {
     width:calc(100% - 36px);
     max-width:1560px;
@@ -1163,7 +1110,7 @@ html,body{background:#F5F8FC;color:#15273E}
   .ttodInteriorPage .siteFooter .footerBottom,.roadsidePage .siteFooter .footerBottom {border-top:1px solid #3b4f6b;color:#aebed2;}
   .ttodInteriorPage .siteFooter .footerBottom a,.roadsidePage .siteFooter .footerBottom a {color:#c3d1e3;}
 
-  /* Legal text pages keep their existing actual wording; only desktop visual presentation changes. */
+  
   main.ttodLegalPage {
     max-width:1100px !important;
     margin:42px auto 70px !important;
