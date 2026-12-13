@@ -809,8 +809,9 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 </div>
 
                 <div>
-                  <label>{t("Does it roll?")}</label>
-                  <div className="ttodSelectShell">
+                  <label className="ttodRollingOutsideLabel">{t("Does it roll?")}</label>
+                  <div className="ttodSelectShell ttodRollingSelectShell">
+                    <span className="ttodRollingInsideLabel" aria-hidden="true">{t("Does it roll?")}</span>
                     <BookingFieldIcon type="wheel" />
                   <select
                     aria-label={t("Does it roll?")}
@@ -821,8 +822,8 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                       )
                     }
                   >
-                    <option value="Yes">{isSpanish ? "Sí — el vehículo puede rodar" : "Yes — vehicle can roll"}</option>
-                    <option value="No">{isSpanish ? "No — el vehículo no puede rodar" : "No — vehicle cannot roll"}</option>
+                    <option value="Yes">{t("Yes")}</option>
+                    <option value="No">{t("No")}</option>
                   </select>
                   </div>
                 </div>
