@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function PrivacyPolicy() {
   return (
-    <main style={{
+    <main className="ttodLegalPage" style={{
       maxWidth: 800,
       margin: "50px auto",
       padding: "24px",
