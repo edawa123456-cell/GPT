@@ -1131,3 +1131,40 @@
   main.ttodLegalPage p {font-size:15px;line-height:1.8;color:#5F7188;}
   main.ttodLegalPage a {color:#1769E0;}
 }
+
+/* Restore pre-redesign mobile layout. Styles here apply only below 1100px.
+   Keep all desktop redesign CSS and all booking/dispatch logic unchanged. */
+@media(max-width:1099px){
+  .ttodDesktopRefresh .ttodDesktopOnly,
+  .ttodDesktopRefresh .ttodDesktopNav,
+  .ttodDesktopRefresh .ttodDesktopInfoStrip,
+  .ttodDesktopRefresh .ttodDesktopHeadline,
+  .ttodDesktopRefresh .ttodDesktopLede,
+  .ttodDesktopRefresh .ttodTrustTextDesktop,
+  .ttodDesktopRefresh .ttodTrustIcon,
+  .ttodDesktopRefresh .ttodHeaderIcon,
+  .ttodDesktopRefresh .ttodTitleSlash,
+  .ttodDesktopRefresh .ttodCtaArrow,
+  .ttodDesktopRefresh .ttodFieldIcon,
+  .ttodDesktopRefresh .ttodHow,
+  .ttodDesktopRefresh .ttodCoverage,
+  .ttodDesktopRefresh .ttodActionBand{display:none!important}
+  .ttodDesktopRefresh .ttodMobileOnly,
+  .ttodDesktopRefresh .ttodOriginalHeadline,
+  .ttodDesktopRefresh .ttodOriginalLede,
+  .ttodDesktopRefresh .ttodTrustTextMobile{display:inline!important}
+  .ttodDesktopRefresh .ttodLegacyMobileHow{display:block}
+  .ttodDesktopRefresh .ttodInputShell,
+  .ttodDesktopRefresh .ttodSelectShell{display:block;position:relative}
+  .ttodDesktopRefresh .ttodInputShell > input,
+  .ttodDesktopRefresh .ttodSelectShell > select{padding-left:14px!important}
+  .ttodDesktopRefresh .hero .trustRow > span{display:inline-block}
+  .ttodDesktopRefresh .hero .trustRow > span > .ttodTrustTextMobile{display:inline!important}
+  .ttodDesktopRefresh .nav .callLink{font-size:13px}
+  .ttodDesktopRefresh .discover .cardIcon svg{width:28px;height:28px}
+  .ttodDesktopRefresh .discover .cardIcon{font-size:22px}
+}
+@media(min-width:1100px){
+  .ttodDesktopRefresh .ttodMobileOnly,
+  .ttodDesktopRefresh .ttodLegacyMobileHow{display:none!important}
+}
