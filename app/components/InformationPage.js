@@ -6,10 +6,17 @@ export default function InformationPage({ slug, locale = 'en' }) {
   const page = pages[slug][locale];
   const es = locale === 'es';
   return (
-    <main lang={locale}>
+    <main className="ttodInteriorPage" lang={locale}>
       <a className="skipLink" href="#info-content">{es ? "Ir al contenido" : "Skip to content"}</a>
       <header className="nav infoNav">
         <a href={sitePath('', locale)} className="brand"><span className="brandTop">TowTruck</span><span className="brandBottom">OnDemand</span></a>
+        <nav className="ttodDesktopNav" aria-label={es ? "Navegación principal" : "Main navigation"}>
+          <a href={sitePath('', locale)}>{es ? 'Inicio' : 'Home'}</a>
+          <a href={sitePath('', locale) + '#booking'}>{es ? 'Grúas' : 'Towing'}</a>
+          <a href={es ? '/es/roadside-assistance' : '/roadside-assistance'}>{es ? 'Asistencia vial' : 'Roadside Assistance'}</a>
+          <a href={sitePath('', locale) + '#service-area'}>{es ? 'Áreas de servicio' : 'Service Areas'}</a>
+          <a href={sitePath('about', locale)} aria-current={slug === 'about' ? 'page' : undefined}>{es ? 'Nosotros' : 'About'}</a>
+        </nav>
         <SiteMenu locale={locale} />
         <a href={sitePath(slug, es ? 'en' : 'es')} hrefLang={es ? 'en' : 'es'} className="callLink languageLink">{es ? 'English' : 'Español'}</a>
         <a className="callLink" href={PHONE_HREF}>{es ? 'Llámanos' : 'Call us'}</a>
