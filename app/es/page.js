@@ -1,4 +1,4 @@
-import TowBooking from "../components/TowBooking";
+import TowBooking from "../components/ResponsiveTowBooking";
 
 export const metadata = {
   title: "Servicio de grúa en DFW | TowTruckOnDemand",
