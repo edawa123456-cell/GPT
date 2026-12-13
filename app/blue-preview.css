@@ -1183,3 +1183,27 @@
     will-change:auto;
   }
 }
+
+/* Desktop booking review: compact two-line rolling control, simple Yes / No options.
+   The question remains readable inside its field after a selection. Mobile unchanged. */
+@media (min-width:1100px) {
+  .ttodDesktopRefresh .hero .bookingCard .ttodRollingOutsideLabel {visibility:hidden;}
+  .ttodDesktopRefresh .hero .bookingCard .ttodRollingSelectShell {position:relative;}
+  .ttodDesktopRefresh .hero .bookingCard .ttodRollingSelectShell .ttodRollingInsideLabel {
+    position:absolute;
+    z-index:2;
+    top:8px;
+    left:45px;
+    font:700 10px/1.25 'DM Sans',sans-serif;
+    letter-spacing:.12px;
+    color:#607287;
+    pointer-events:none;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .ttodRollingSelectShell > select {
+    height:54px;
+    min-height:54px;
+    padding-top:19px !important;
+    padding-bottom:5px !important;
+    font-weight:750;
+  }
+}
