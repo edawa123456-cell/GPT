@@ -1,4 +1,4 @@
-import TowBooking from "./components/TowBooking";
+import TowBooking from "./components/ResponsiveTowBooking";
 import { SITE_URL } from './lib/siteContent';
 
 export const metadata = {
