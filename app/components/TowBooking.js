@@ -690,15 +690,15 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
     alt="Local Tow Truck On Demand fleet"
   />
 </div>
-        <div className="eyebrow">{isSpanish ? "SERVICIO EN EL ÁREA METROPOLITANA DE DFW" : "LOCAL TOWING · DALLAS–FORT WORTH"}</div>
+        <div className="eyebrow"><span className="ttodMobileOnly">{t("SERVING DFW & SURROUNDING AREAS")}</span><span className="ttodDesktopOnly">{isSpanish ? "SERVICIO EN EL ÁREA METROPOLITANA DE DFW" : "LOCAL TOWING · DALLAS–FORT WORTH"}</span></div>
 
           <h1>
-            <span className="ttodOriginalHeadline">{isSpanish ? t("Need a tow?") : "Towing across the DFW Metroplex"}</span>
+            <span className="ttodOriginalHeadline">{isSpanish ? t("Need a tow?") : "Fort Worth & DFW towing"}</span>
             <span className="ttodDesktopHeadline ttodConceptHeadline ttodNeedTowHeadline">{isSpanish ? <>¿Necesitas grúa?<br/><em>Conoce tu precio.</em></> : <>Need a Tow?<br/><em>Know Your Price.</em></>}</span>
           </h1>
 
           <p className="lede">
-            <span className="ttodOriginalLede">{isSpanish ? t("Enter your pickup and destination, see your price, and request service online.") : "Get an instant towing price and request service online across the DFW metroplex, including Fort Worth, Arlington, Mansfield and Burleson."}</span>
+            <span className="ttodOriginalLede">{isSpanish ? t("Enter your pickup and destination, see your price, and request service online.") : "Flatbed towing in Fort Worth, Arlington and surrounding DFW areas. Enter your pickup and destination to see your price instantly, then request your tow online."}</span>
             <span className="ttodDesktopLede">{isSpanish ? "Obtén tu precio al instante, solicita la grúa en línea y paga al recoger tu vehículo." : "Get an instant towing quote online, request service in minutes, and pay at pickup."}</span>
           </p>
 
@@ -1297,6 +1297,47 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
             </div>
           )}
+
+        </div>
+      </section>
+
+      <section className="how ttodLegacyMobileHow">
+
+        <div className="sectionKicker">{t("HOW IT WORKS")}</div>
+
+        <h2>{t("Book a tow in three simple steps.")}</h2>
+
+        <div className="steps">
+
+          <article>
+            <div className="num">
+              1
+            </div>
+
+            <h3>{t("Enter locations")}</h3>
+
+            <p>{t("Start typing and choose the pickup and destination addresses.")}</p>
+          </article>
+
+          <article>
+            <div className="num">
+              2
+            </div>
+
+            <h3>{t("See your price")}</h3>
+
+            <p>{t("We calculate the driving route and apply clear towing rates.")}</p>
+          </article>
+
+          <article>
+            <div className="num">
+              3
+            </div>
+
+            <h3>{t("Request your tow")}</h3>
+
+            <p>{t("Enter your contact information and submit your tow request.")}</p>
+          </article>
 
         </div>
       </section>
