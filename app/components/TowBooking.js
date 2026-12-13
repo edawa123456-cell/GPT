@@ -821,8 +821,8 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                       )
                     }
                   >
-                    <option value="Yes">{t("Yes")}</option>
-                    <option value="No">{t("No")}</option>
+                    <option value="Yes">{isSpanish ? "Sí — el vehículo puede rodar" : "Yes — vehicle can roll"}</option>
+                    <option value="No">{isSpanish ? "No — el vehículo no puede rodar" : "No — vehicle cannot roll"}</option>
                   </select>
                   </div>
                 </div>
