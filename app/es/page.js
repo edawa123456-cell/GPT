@@ -1,3 +1,4 @@
+import { mobileFirstRender } from '../lib/mobileFirstRender';
 import TowBooking from "../components/ResponsiveTowBooking";
 
 export const metadata = {
@@ -7,6 +8,6 @@ export const metadata = {
   alternates: { canonical: "https://www.towtruckondemand.com/es", languages: { en: "https://www.towtruckondemand.com/", es: "https://www.towtruckondemand.com/es" } },
 };
 
-export default function SpanishHome() {
-  return <TowBooking locale="es" />;
+export default async function SpanishHome() {
+  return <TowBooking locale="es" initialMobile={await mobileFirstRender()} />;
 }

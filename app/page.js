@@ -1,3 +1,4 @@
+import { mobileFirstRender } from './lib/mobileFirstRender';
 import TowBooking from "./components/ResponsiveTowBooking";
 import { SITE_URL } from './lib/siteContent';
 
@@ -8,4 +9,4 @@ export const metadata = {
   openGraph: { title: 'Fort Worth & DFW towing. See your price online.', description: 'Flatbed towing for Fort Worth, Arlington and surrounding DFW areas. Get your price, request a tow and pay at pickup.', url: SITE_URL + '/', locale: 'en_US', images: [{ url: '/tow-truck-fleet.png', alt: 'TowTruckOnDemand fleet' }] },
 };
 
-export default function Home() { return <TowBooking locale="en" />; }
+export default async function Home() { return <TowBooking locale="en" initialMobile={await mobileFirstRender()} />; }
