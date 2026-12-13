@@ -658,7 +658,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
         <a href={languageHref} hrefLang={isSpanish ? "en" : "es"} className="callLink languageLink">{isSpanish ? "English" : "Español"}</a>
         <a
           className="callLink"
-          href="tel:+12108062061"
+          href="tel:+16824753276"
         >{t("Call us")}</a>
       </header>
 
