@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <main
+    <main className="ttodLegalPage"
       style={{
         maxWidth: 800,
         margin: "50px auto",

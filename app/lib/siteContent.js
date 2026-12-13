@@ -1,8 +1,8 @@
 import { HOOKUP_FEE, PER_MILE, MINIMUM_CHARGE, AFTER_HOURS_SURCHARGE, NON_ROLLING_SURCHARGE } from './bookingPrice';
 
 export const SITE_URL = 'https://www.towtruckondemand.com';
-export const PHONE = '(210) 806-2061';
-export const PHONE_HREF = 'tel:+12108062061';
+export const PHONE = '(682) 475-3276';
+export const PHONE_HREF = 'tel:+16824753276';
 // Add only owner-confirmed TowTruckOnDemand profile URLs. Empty means no dead social links.
 export const SOCIAL_LINKS = [{ name: 'Facebook', url: 'https://www.facebook.com/TowTruckOnDemand' }, { name: 'Instagram', url: 'https://www.instagram.com/towtruckondemand/' }];
 export const PAGE_SLUGS = ['services', 'pricing', 'faq', 'towing-guide', 'about', 'contact'];
@@ -90,11 +90,11 @@ export const pages = {
     ], related: ['services', 'contact'] },
   },
   contact: {
-    en: { nav: 'Contact', title: 'Contact TowTruckOnDemand', description: 'Call TowTruckOnDemand at (210) 806-2061 about a tow request, scheduled pickup or vehicle details. Get a quote online for DFW and nearby areas.', kicker: 'LET’S GET THE DETAILS RIGHT.', heading: 'Have a question about your pickup?', intro: 'Call us about access, vehicle condition, availability or a change to an existing request. For a new trip, you can start with an online quote.', contact: true, sections: [
+    en: { nav: 'Contact', title: 'Contact TowTruckOnDemand', description: 'Call TowTruckOnDemand at (682) 475-3276 about a tow request, scheduled pickup or vehicle details. Get a quote online for DFW and nearby areas.', kicker: 'LET’S GET THE DETAILS RIGHT.', heading: 'Have a question about your pickup?', intro: 'Call us about access, vehicle condition, availability or a change to an existing request. For a new trip, you can start with an online quote.', contact: true, sections: [
       { title: 'Changing an existing request', text: 'Have your name, phone number, pickup location and requested date or time ready. Confirm changes with us before expecting a revised pickup.' },
       { title: 'About the time you choose', text: 'All scheduled pickup times are Central Time. Business-hour pricing applies Monday–Saturday, 8:00 AM–6:00 PM. Sunday and outside those hours add $60. Sending a request does not guarantee availability or immediate dispatch.' },
     ], related: ['faq', 'services'] },
-    es: { nav: 'Contacto', title: 'Contacta a TowTruckOnDemand', description: 'Llama al (210) 806-2061 para consultar una solicitud, una recogida programada o detalles del vehículo. Cotiza en línea en DFW y alrededores.', kicker: 'ACLAREMOS LOS DETALLES.', heading: '¿Tienes una pregunta sobre tu recogida?', intro: 'Llámanos para consultar acceso, condición del vehículo, disponibilidad o cambios a una solicitud. Para un traslado nuevo puedes empezar con una cotización en línea.', contact: true, sections: [
+    es: { nav: 'Contacto', title: 'Contacta a TowTruckOnDemand', description: 'Llama al (682) 475-3276 para consultar una solicitud, una recogida programada o detalles del vehículo. Cotiza en línea en DFW y alrededores.', kicker: 'ACLAREMOS LOS DETALLES.', heading: '¿Tienes una pregunta sobre tu recogida?', intro: 'Llámanos para consultar acceso, condición del vehículo, disponibilidad o cambios a una solicitud. Para un traslado nuevo puedes empezar con una cotización en línea.', contact: true, sections: [
       { title: 'Cambios a una solicitud existente', text: 'Ten a mano tu nombre, teléfono, lugar de recogida y fecha u hora solicitada. Confirma los cambios con nosotros antes de esperar una recogida diferente.' },
       { title: 'Sobre el horario que seleccionas', text: 'Todos los horarios son de la zona central. Las tarifas habituales aplican de lunes a sábado, de 8:00 a. m. a 6:00 p. m. Los domingos y fuera de horario se agregan $60. Una solicitud no garantiza disponibilidad ni despacho inmediato.' },
     ], related: ['faq', 'services'] },

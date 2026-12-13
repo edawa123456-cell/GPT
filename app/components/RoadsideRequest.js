@@ -171,6 +171,13 @@ export default function RoadsideRequest({ locale = 'en' }) {
         <a href={es ? '/es' : '/'} className="brand" aria-label="Tow Truck On Demand home">
           <span className="brandTop">TowTruck</span><span className="brandBottom">OnDemand</span>
         </a>
+        <nav className="ttodDesktopNav" aria-label={es ? "Navegación principal" : "Main navigation"}>
+          <a href={es ? '/es' : '/'}>{es ? 'Inicio' : 'Home'}</a>
+          <a href={es ? '/es#booking' : '/#booking'}>{es ? 'Grúas' : 'Towing'}</a>
+          <a href={es ? '/es/roadside-assistance' : '/roadside-assistance'} aria-current="page">{es ? 'Asistencia vial' : 'Roadside Assistance'}</a>
+          <a href={es ? '/es#service-area' : '/#service-area'}>{es ? 'Áreas de servicio' : 'Service Areas'}</a>
+          <a href={es ? '/es/about' : '/about'}>{es ? 'Nosotros' : 'About'}</a>
+        </nav>
         <SiteMenu locale={locale} />
         <a className="callLink languageLink" href={es ? '/roadside-assistance' : '/es/roadside-assistance'}>{es ? 'English' : 'Español'}</a>
         <a className="callLink" href={PHONE_HREF}>{t.call}</a>
