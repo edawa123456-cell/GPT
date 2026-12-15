@@ -24,7 +24,7 @@ export async function POST(request) {
     const validPin = originCoordinates !== null;
     const apiKey = process.env.GOOGLE_MAPS_API_KEY;
     if (!apiKey) {
-      return NextResponse.json({ error: 'Google Maps API key is not configured.' }, { status: 500 });
+      return NextResponse.json({ error: 'Unable to calculate route distance.' }, { status: 500 });
     }
 
     try {
@@ -56,8 +56,8 @@ export async function POST(request) {
           { status: 400 }
         );
       }
-    } catch (error) {
-      console.error('Pickup location verification failed:', error.message);
+    } catch {
+      console.error('Pickup location verification failed.');
       return NextResponse.json(
         { error: 'Unable to verify your pickup location right now. Please try again or call us.' },
         { status: 502 }
@@ -84,7 +84,7 @@ export async function POST(request) {
 
     if (!response.ok || !data.routes?.length) {
       return NextResponse.json(
-        { error: data?.error?.message || 'Could not calculate the driving route.' },
+        { error: 'Could not calculate route.' },
         { status: 400 }
       );
     }

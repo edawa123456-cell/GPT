@@ -1,12 +1,13 @@
+import { attemptId } from '../app/lib/bookingAttempt.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { tow } from './booking-modules.mjs';
+import { centralNow, isAfterHoursCentral, readBookingTiming } from '../app/lib/bookingTiming.js';
+import { calculateTowPrice, reviewTowPrice } from '../app/lib/bookingPrice.js';
+
+const { POST } = tow;
 const source = path => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
-const moduleUrl = text => `data:text/javascript;base64,${Buffer.from(text).toString('base64')}`;
-const timingUrl = moduleUrl(await source('app/lib/bookingTiming.js'));
-const { centralNow, isAfterHoursCentral, readBookingTiming } = await import(timingUrl);
-const { calculateTowPrice, reviewTowPrice } = await import(moduleUrl(await source('app/lib/bookingPrice.js')));
-const validationUrl = moduleUrl((await source('app/lib/bookingValidation.js')).replace("'./bookingTiming'", JSON.stringify(timingUrl)));
 const options = { billedMiles: 10, vehicle: 'Sedan', rolls: 'Yes' };
 const hoursAt = now => { const time = centralNow(new Date(now)); return isAfterHoursCentral(time.date, time.time); };
 
@@ -36,12 +37,13 @@ test('scheduled pickup uses its selected time regardless of current submission h
   }
 });
 
-const component = await source('app/components/TowBooking.js');
-const submitSource = component.slice(component.indexOf('  async function submitTowRequest(e) {'), component.indexOf('\n  return (\n    <main'));
+const component = await source('app/components/useTowBooking.js');
+const submitSource = component.slice(component.indexOf('  async function submitTowRequest(e) {'), component.indexOf('\n  function changePickup('));
 const messageSource = component.slice(component.indexOf('  function priceChangeMessage(total) {'), component.indexOf('\n  const [route, setRoute]'));
 function clientHarness({ quote = 150, freshAfterHours = true, spanish = false, response } = {}) {
   const state = { calls: 0, error: '', submitted: false, afterHours: false, sending: false, events: [], adsEvents: [] };
   const env = {
+    attempt: { current: {} }, attemptId,
     isTrackingExcluded: () => false,
     window: { gtag: (...args) => state.adsEvents.push(args) },
     timing: 'ASAP', route: { billedMiles: 10 }, vehicle: 'Sedan', rolls: 'Yes', quote,
@@ -97,10 +99,6 @@ test('server boundary conflict updates displayed price and clock without sending
 
 const RealDate = Date;
 const fixedNow = '2026-10-22T23:01:00Z';
-const routeUrl = moduleUrl((await source('app/api/send-tow-request/route.js'))
-  .replace("'../../lib/bookingValidation'", JSON.stringify(validationUrl))
-  .replace('import { NextResponse } from "next/server";', 'const NextResponse = { json: (body, init) => Response.json(body, init) };'));
-const { POST } = await import(routeUrl);
 const valid = { customerName: 'Test Customer', customerPhone: '2108062061', vehicleDetails: 'Toyota Camry', pickup: 'Fort Worth, TX', destination: 'Dallas, TX', vehicleType: 'Sedan', rolls: 'Yes', timing: 'ASAP', when: 'ASAP', total: 150, miles: 10 };
 const request = payload => new Request('https://test.invalid', { method: 'POST', body: JSON.stringify(payload) });
 test('server rejects timing mismatch before Resend, then emails the accepted price and matching hours', async () => {

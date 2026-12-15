@@ -1,4 +1,3 @@
-import { mobileFirstRender } from '../../lib/mobileFirstRender';
 import RoadsideRequest from '../../components/RoadsideRequest';
 import { SITE_URL } from '../../lib/siteContent';
 
@@ -8,6 +7,6 @@ export const metadata = {
   alternates: { canonical: SITE_URL + '/es/roadside-assistance', languages: { en: SITE_URL + '/roadside-assistance', es: SITE_URL + '/es/roadside-assistance' } },
 };
 
-export default async function RoadsideAssistanceSpanishPage() {
-  return <RoadsideRequest locale="es" initialMobile={await mobileFirstRender()} />;
+export default function RoadsideAssistanceSpanishPage() {
+  return <RoadsideRequest locale="es" />;
 }

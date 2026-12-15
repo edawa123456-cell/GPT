@@ -1,0 +1,1239 @@
+/* Desktop layout, loaded after the shared and mobile defaults. Keep all rules inside the desktop boundary. */
+@media (min-width: 1100px) {
+  .ttodDesktopNav, .ttodOriginalEyebrow { display: none; }
+  .ttodDesktopRefresh {
+    --ttod-red: #135cc2;
+    --ttod-red-dark: #114da2;
+    --ttod-ink: #161b23;
+    background: #fff;
+  }
+  .ttodDesktopRefresh .brand {
+    display: inline-flex;
+    gap: 0;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    align-items: baseline;
+    font-size: 26px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    color: var(--ttod-ink);
+  }
+  .ttodDesktopRefresh .brandTop, .ttodDesktopRefresh .brandBottom {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+    letter-spacing: inherit;
+    line-height: inherit;
+  }
+  .ttodDesktopRefresh .brandBottom { color: var(--ttod-red); }
+  .ttodDesktopRefresh .nav .siteMenu { display: none; }
+  .ttodDesktopRefresh .ttodDesktopNav {
+    justify-content: center;
+    align-items: center;
+    gap: clamp(12px,2vw,31px);
+    margin: 0 auto;
+    padding-left: 16px;
+    white-space: nowrap;
+  }
+  .ttodDesktopRefresh .ttodDesktopNav a {
+    color: var(--ttod-ink);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+  }
+  .ttodDesktopRefresh .ttodDesktopNav a:hover, .ttodDesktopRefresh .ttodDesktopNav a[aria-current] {
+    color: var(--ttod-red);
+    border-bottom-color: var(--ttod-red);
+  }
+  .ttodDesktopRefresh .nav .callLink:last-child {
+    background: var(--ttod-red);
+    color: #fff;
+    border-color: var(--ttod-red);
+  }
+  .ttodDesktopRefresh .nav .callLink:last-child:hover { background: var(--ttod-red-dark); }
+  .ttodDesktopRefresh .hero {
+    border-radius: 0;
+    overflow: visible;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: start;
+    background-size: cover;
+    box-shadow: none;
+  }
+  .ttodDesktopRefresh .heroCopy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    color: #fff;
+  }
+  .ttodDesktopRefresh .heroFleet { display: none; }
+  .ttodDesktopRefresh .heroCopy::after { content: none; }
+  .ttodDesktopRefresh .hero .eyebrow { max-width: 100%; color: #fff; background: var(--ttod-red); }
+  .ttodDesktopRefresh .hero h1 { color: #fff; font-size: clamp(40px,3.4vw,55px); }
+  .ttodDesktopRefresh .hero .lede { color: #f5f5f5; }
+  .ttodDesktopRefresh .hero .bookingCard { align-self: start; min-width: 0; background: #fff; }
+  .ttodDesktopRefresh .hero .stepTitle { color: var(--ttod-ink); }
+  .ttodDesktopRefresh .hero .bookingCard .twoCol { gap: 12px; }
+  .ttodDesktopRefresh .hero .bookingCard .primary { padding: 12px; }
+  .ttodDesktopRefresh .hero .bookingCard .primary:hover:not(:disabled) { background: var(--ttod-red-dark); }
+  .ttodDesktopRefresh .hero .bookingCard .bookButton { background: var(--ttod-ink); }
+  .ttodDesktopRefresh .hero .bookingCard .finePrint { margin-top: 10px; }
+  .ttodDesktopRefresh .hero .bookingCard input:focus, .ttodDesktopRefresh .hero .bookingCard select:focus {
+    border-color: #4d82cc;
+    box-shadow: 0 0 0 3px rgba(19,92,194,.13);
+  }
+  .ttodDesktopRefresh .hero .quoteBox { border-color: #d5dfed; background: #fff8f9; }
+  .ttodDesktopRefresh .hero .quotePrice { color: var(--ttod-ink); }
+  .ttodDesktopRefresh .how { max-width: 1440px; border-color: #e6e8ee; }
+  .ttodDesktopRefresh .how .sectionKicker { color: var(--ttod-red); }
+  .ttodDesktopRefresh .how .num { background: var(--ttod-red); }
+  @media (max-width:1250px) {
+    .ttodDesktopRefresh .nav { padding: 0 22px; gap: 10px; }
+    .ttodDesktopRefresh .brand { font-size: 23px; }
+    .ttodDesktopRefresh .ttodDesktopNav { gap: 13px; padding-left: 4px; }
+    .ttodDesktopRefresh .ttodDesktopNav a { font-size: 12px; }
+    .ttodDesktopRefresh .hero { padding: 25px 22px; }
+    .ttodDesktopRefresh .hero .bookingCard { padding: 22px; }
+  }
+  .ttodDesktopHeadline, .ttodDesktopLede { display: none; }
+  .ttodTrustIcon { display: none; }
+  .ttodDesktopRefresh .nav { padding-left: 3.3vw; padding-right: 3.3vw; }
+  .ttodDesktopRefresh .ttodOriginalHeadline, .ttodDesktopRefresh .ttodOriginalLede { display: none; }
+  .ttodDesktopRefresh .ttodDesktopHeadline, .ttodDesktopRefresh .ttodDesktopLede { display: inline; }
+  .ttodDesktopRefresh .hero h1 { font-size: clamp(43px,3.7vw,64px); }
+  .ttodDesktopRefresh .hero h1 em { font-style: inherit; }
+  .ttodDesktopRefresh .hero .trustRow { flex-wrap: nowrap; }
+  .ttodDesktopRefresh .hero .trustRow > span {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: #fff;
+  }
+  .ttodDesktopRefresh .ttodTrustIcon {
+    margin-bottom: 9px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .ttodDesktopRefresh .hero .bookingCard { position: relative; z-index: 2; margin-bottom: -56px; }
+  .ttodDesktopRefresh .hero .stepTitle { font-size: 26px; letter-spacing: -.9px; margin: 0 0 14px; }
+  @media (max-width:1350px) {
+    .ttodDesktopRefresh .hero { grid-template-columns: minmax(0,1fr) minmax(0,525px); gap: 23px; }
+    .ttodDesktopRefresh .hero h1 { font-size: 43px; }
+    .ttodDesktopRefresh .hero .lede { font-size: 16px; }
+    .ttodDesktopRefresh .ttodDesktopNav { gap: 12px; }
+    .ttodDesktopRefresh .hero .trustRow > span { font-size: 11px; }
+  }
+  .ttodDesktopRefresh .hero .trustRow > span > span {
+    display: inline;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    box-shadow: none;
+  }
+  .ttodDesktopRefresh .hero .trustRow .ttodTrustTextMobile { display: none; }
+  .ttodDesktopRefresh .hero .trustRow .ttodTrustTextDesktop { display: inline; }
+  .ttodDesktopRefresh .hero .bookingCard button[style*="#0759cc"] { color: #135cc2 !important; }
+  .ttodDesktopRefresh .hero .eyebrow { box-shadow: 0 6px 16px rgba(10,12,18,.15); }
+  .ttodDesktopRefresh .hero h1 { font-size: clamp(51px,4.55vw,77px); }
+  .ttodDesktopRefresh .hero h1 em { display: inline-block; position: relative; line-height: 1.05; }
+  .ttodDesktopRefresh .hero h1 em::after {
+    content: "";
+    display: block;
+    width: 87px;
+    height: 5px;
+    margin: 13px 0 0 4px;
+    background: linear-gradient(90deg,#196adb,#5195f4);
+    border-radius: 5px;
+  }
+  .ttodDesktopRefresh .hero .trustRow { margin-bottom: 0; }
+  .ttodDesktopRefresh .hero .trustRow > span {
+    flex-direction: row;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .ttodDesktopRefresh .ttodTrustIcon {
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.88);
+    color: #1861c8;
+    font-size: 0;
+  }
+  .ttodDesktopRefresh .ttodTrustIcon svg { display: block; overflow: visible; }
+  .ttodDesktopRefresh .heroCopy::before {
+    display: block;
+    position: absolute;
+    width: 72%;
+    height: 35px;
+    bottom: -25px;
+    left: -12%;
+    border-top: 4px solid #1867d6;
+    border-radius: 75% 90% 0 0;
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+  @media (max-width:1350px) {
+    .ttodDesktopRefresh .hero h1 { font-size: clamp(46px,4.25vw,59px); }
+    .ttodDesktopRefresh .ttodTrustIcon { border-radius: 12px; }
+  }
+  .ttodDesktopRefresh .heroCopy::before { content: none; }
+  .ttodDesktopRefresh .hero::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    bottom: -8px;
+    width: 49%;
+    height: 20px;
+    border-top: 4px solid #1867d6;
+    border-radius: 70% 100% 0 0;
+    transform: rotate(-1deg);
+    pointer-events: none;
+  }
+  .ttodDesktopRefresh .hero h1 { font-size: clamp(46px,3.85vw,65px); }
+  .ttodDesktopRefresh .hero h1 em { font-size: 1em; margin-top: 3px; text-shadow: none; color: #2070e0; }
+  .ttodDesktopRefresh .hero h1 em::after, .ttodDesktopRefresh .hero::after { content: none; display: none; }
+  .ttodDesktopRefresh .hero .lede { text-shadow: 0 1px 4px rgba(0,0,0,.2); }
+  .ttodDesktopRefresh .ttodTrustIcon { background: #fff; }
+  @media (max-width:1350px) {
+    .ttodDesktopRefresh .hero h1 { font-size: clamp(41px,3.55vw,49px); }
+    .ttodDesktopRefresh .hero .trustRow > span { padding: 2px 8px; gap: 7px; }
+    .ttodDesktopRefresh .ttodTrustIcon { width: 38px; height: 38px; }
+    .ttodDesktopRefresh .ttodTrustIcon svg { width: 22px; height: 22px; }
+    .ttodDesktopRefresh .hero .trustRow > span > .ttodTrustTextDesktop { font-size: 10px; }
+  }
+  .ttodDesktopRefresh { width: 100%; max-width: 100%; overflow-x: clip; }
+  .ttodDesktopRefresh .nav { min-width: 0; }
+  .ttodDesktopRefresh .ttodDesktopNav { min-width: 0; gap: clamp(10px,1.3vw,23px); }
+  .ttodDesktopRefresh .hero {
+    min-width: 0;
+    padding-left: clamp(20px,3vw,45px);
+    padding-right: clamp(20px,3vw,45px);
+  }
+  .ttodDesktopRefresh .heroCopy, .ttodDesktopRefresh .hero .bookingCard { min-width: 0; max-width: 100%; }
+  .ttodDesktopRefresh .hero h1 { min-width: 0; overflow-wrap: normal; }
+  .ttodDesktopRefresh .hero .trustRow { min-width: 0; }
+  .ttodDesktopRefresh .hero .trustRow > span > .ttodTrustTextDesktop { white-space: normal; }
+  @media (max-width:1400px) {
+    .ttodDesktopRefresh .nav { padding-left: 22px; padding-right: 22px; gap: 9px; }
+    .ttodDesktopRefresh .brand { font-size: clamp(19px,1.8vw,24px); }
+    .ttodDesktopRefresh .ttodDesktopNav { gap: 11px; padding-left: 0; }
+    .ttodDesktopRefresh .nav .callLink { font-size: 12px; padding: 10px; }
+    .ttodDesktopRefresh .hero .trustRow > span { padding-left: 5px; padding-right: 5px; gap: 6px; }
+  }
+  .ttodDesktopRefresh { font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+  .ttodDesktopRefresh .brand, .ttodDesktopRefresh .brandTop, .ttodDesktopRefresh .brandBottom {
+    font-family: Arial,Helvetica,sans-serif;
+  }
+  .ttodDesktopRefresh h1, .ttodDesktopRefresh h2, .ttodDesktopRefresh h3 {
+    font-family: 'Barlow Condensed','Arial Narrow','DM Sans',sans-serif;
+  }
+  .ttodDesktopRefresh .stepTitle, .ttodDesktopRefresh .ttodDesktopNav, .ttodDesktopRefresh .siteMenu, .ttodDesktopRefresh .bookingCard label, .ttodDesktopRefresh .hero .trustRow {
+    font-family: 'Barlow','DM Sans','Segoe UI',sans-serif;
+  }
+  .ttodDesktopRefresh .bookingCard input, .ttodDesktopRefresh .bookingCard select, .ttodDesktopRefresh .bookingCard button, .ttodDesktopRefresh .bookingCard .finePrint {
+    font-family: 'DM Sans','Segoe UI',sans-serif;
+  }
+  .ttodDesktopRefresh .hero h1 { font-weight: 800; letter-spacing: -1.5px; line-height: 1.13; }
+  .ttodDesktopRefresh .hero .eyebrow { font-family: 'Barlow','DM Sans',sans-serif; }
+  .ttodDesktopRefresh .ttodDesktopNav a { letter-spacing: -.14px; }
+  .ttodDesktopRefresh .hero .bookingCard label { font-weight: 700; letter-spacing: -.1px; }
+  .ttodDesktopRefresh .hero .bookingCard .primary { letter-spacing: .25px; }
+  .ttodDesktopRefresh .hero .ttodDesktopHeadline { letter-spacing: -.25px; }
+  .ttodDesktopRefresh .hero .lede, .ttodDesktopRefresh .bookingCard input, .ttodDesktopRefresh .bookingCard select {
+    font-family: 'DM Sans','Segoe UI',sans-serif;
+  }
+  .ttodDesktopRefresh { font-family: 'DM Sans','Segoe UI',sans-serif; }
+  .ttodDesktopRefresh h1, .ttodDesktopRefresh h2, .ttodDesktopRefresh h3, .ttodDesktopRefresh .stepTitle, .ttodDesktopRefresh .ttodDesktopNav, .ttodDesktopRefresh .siteMenu, .ttodDesktopRefresh .bookingCard label, .ttodDesktopRefresh .hero .trustRow, .ttodDesktopRefresh .hero .eyebrow {
+    font-family: 'Outfit','DM Sans',sans-serif;
+  }
+  .ttodDesktopRefresh .hero .ttodDesktopHeadline {
+    font-family: 'Outfit','DM Sans',sans-serif;
+    font-weight: 800;
+    font-style: normal;
+  }
+  .ttodDesktopRefresh .ttodDesktopNav a, .ttodDesktopRefresh .hero .bookingCard label {
+    font-family: 'Outfit','DM Sans',sans-serif;
+    font-weight: 700;
+  }
+  @media (max-width:1400px) {
+    .ttodDesktopRefresh .ttodDesktopNav a { font-size: 12px; }
+  }
+  .ttodDesktopRefresh .hero .eyebrow { font-style: italic; }
+  .ttodDesktopRefresh .hero h1 { text-wrap: initial; }
+  .ttodDesktopRefresh .hero .ttodConceptHeadline {
+    display: block;
+    max-width: 100%;
+    font-family: 'Outfit','DM Sans',sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: clamp(41px,3.75vw,63px);
+    line-height: 1.08;
+    letter-spacing: -1.65px;
+    color: white;
+  }
+  .ttodDesktopRefresh .hero .ttodConceptHeadline em {
+    display: block;
+    font-family: inherit;
+    font-style: inherit;
+    font-weight: 900;
+    font-size: 1.15em;
+    line-height: 1.08;
+    margin-top: 4px;
+    letter-spacing: -1px;
+    color: #2373e3;
+    text-shadow: 0 2px 10px rgba(0,0,0,.12);
+  }
+  .ttodDesktopRefresh .hero .ttodConceptHeadline em::after { display: none; }
+  .ttodDesktopRefresh .hero .lede { font-weight: 500; margin-top: 3px; }
+  @media (max-width:1400px) {
+    .ttodDesktopRefresh .hero .ttodConceptHeadline { font-size: clamp(37px,3.65vw,50px); }
+    .ttodDesktopRefresh .hero .lede { font-size: 16px; }
+    .ttodDesktopRefresh .hero .trustRow > span > .ttodTrustTextDesktop { font-size: 11px; }
+  }
+  .ttodDesktopRefresh .hero .ttodNeedTowHeadline {
+    display: block;
+    font-family: 'Outfit','DM Sans',sans-serif;
+    font-size: clamp(46px,4.35vw,73px);
+    font-weight: 900;
+    font-style: italic;
+    max-width: 100%;
+  }
+  .ttodDesktopRefresh .hero .ttodNeedTowHeadline em {
+    display: block;
+    font: inherit;
+    font-size: clamp(42px,4.05vw,70px);
+    font-weight: 900;
+    color: #2373e3;
+    white-space: normal;
+  }
+  .ttodDesktopRefresh .hero .ttodNeedTowHeadline em::after { display: none; }
+  @media (max-width:1450px) {
+    .ttodDesktopRefresh .hero .ttodNeedTowHeadline { font-size: clamp(45px,4.1vw,61px); }
+    .ttodDesktopRefresh .hero .ttodNeedTowHeadline em { font-size: clamp(40px,3.7vw,56px); }
+  }
+  .ttodDesktopRefresh .nav { margin: 0 auto; height: 82px; }
+  .ttodDesktopRefresh .hero {
+    max-width: 1540px;
+    width: calc(100% - 44px);
+    margin: 0 auto;
+    padding: 52px 35px 50px;
+    grid-template-columns: minmax(0,1fr) minmax(0,490px);
+    gap: 40px;
+    background-position: center 54%;
+  }
+  .ttodDesktopRefresh .heroCopy { min-width: 0; justify-content: flex-start; padding: 8px 0 8px; }
+  .ttodDesktopRefresh .hero .eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 10px 16px;
+    border-radius: 100px;
+    letter-spacing: .3px;
+    line-height: 1.3;
+  }
+  .ttodDesktopRefresh .hero h1 { margin: 33px 0 14px; max-width: 100%; }
+  .ttodDesktopRefresh .hero .ttodNeedTowHeadline {
+    font-size: clamp(53px,4.25vw,74px);
+    letter-spacing: -1.9px;
+    line-height: 1.06;
+  }
+  .ttodDesktopRefresh .hero .ttodNeedTowHeadline em {
+    font-size: clamp(51px,4.15vw,72px);
+    letter-spacing: -1.9px;
+    margin-top: 7px;
+    line-height: 1.09;
+  }
+  .ttodDesktopRefresh .hero .lede { font-size: 18px; margin: 0; }
+  .ttodDesktopRefresh .hero .bookingCard { width: 100%; max-width: 490px; margin: 0; }
+  .ttodDesktopRefresh .hero .bookingCard label { margin: 9px 0 4px; font-size: 12px; }
+  .ttodDesktopRefresh .hero .bookingCard input:not([type='checkbox']), .ttodDesktopRefresh .hero .bookingCard select {
+    min-height: 41px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    font-size: 14px;
+  }
+  @media (max-width:1540px) {
+    .ttodDesktopRefresh .nav { max-width: 100%; }
+    .ttodDesktopRefresh .hero {
+      width: calc(100% - 24px);
+      grid-template-columns: minmax(0,1fr) minmax(0,min(37vw,490px));
+      padding: 45px 34px 42px;
+      gap: 30px;
+    }
+    .ttodDesktopRefresh .hero .ttodNeedTowHeadline { font-size: clamp(42px,4.4vw,67px); }
+    .ttodDesktopRefresh .hero .ttodNeedTowHeadline em { font-size: clamp(40px,4.25vw,65px); }
+    .ttodDesktopRefresh .hero .bookingCard { max-width: 100%; }
+  }
+  @media (max-width:1250px) {
+    .ttodDesktopRefresh .hero {
+      grid-template-columns: minmax(0,1fr) minmax(0,435px);
+      padding-left: 24px;
+      padding-right: 24px;
+      gap: 23px;
+    }
+    .ttodDesktopRefresh .hero .ttodNeedTowHeadline { font-size: 45px; }
+    .ttodDesktopRefresh .hero .ttodNeedTowHeadline em { font-size: 43px; }
+    .ttodDesktopRefresh .hero .trustRow > span { gap: 7px; padding: 0 6px; }
+    .ttodDesktopRefresh .hero .trustRow > span > .ttodTrustTextDesktop { font-size: 11px; }
+  }
+  .ttodDesktopRefresh .ttodFieldIcon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    color: #1e2835;
+    pointer-events: none;
+  }
+  .ttodDesktopRefresh .ttodInputShell, .ttodDesktopRefresh .ttodSelectShell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .ttodDesktopRefresh .ttodInputShell > .ttodFieldIcon, .ttodDesktopRefresh .ttodSelectShell > .ttodFieldIcon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+  }
+  .ttodDesktopRefresh .ttodInputShell > input, .ttodDesktopRefresh .ttodSelectShell > select {
+    padding-left: 45px !important;
+    width: 100%;
+  }
+  .ttodDesktopRefresh .hero .primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+  }
+  .ttodDesktopRefresh .ttodCtaArrow { width: 22px; height: 22px; flex: none; }
+  .ttodDesktopRefresh .nav {
+    width: calc(100% - 44px);
+    max-width: 1540px;
+    min-height: 81px;
+    background: #fff;
+    gap: 14px;
+    padding: 0 30px;
+  }
+  .ttodDesktopRefresh .brand { font-size: clamp(23px,2vw,30px); letter-spacing: -1.2px; }
+  .ttodDesktopRefresh .ttodDesktopNav {
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0;
+    display: flex;
+    gap: clamp(12px,1.65vw,27px);
+  }
+  .ttodDesktopRefresh .ttodDesktopNav a {
+    font-family: 'Outfit','DM Sans',sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 0;
+  }
+  .ttodDesktopRefresh .nav .callLink {
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-family: 'DM Sans',sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .ttodDesktopRefresh .nav .callLink:last-child {
+    border-radius: 10px;
+    padding: 12px 17px;
+    box-shadow: none;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .twoCol > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+  .ttodDesktopRefresh .hero .bookingCard form > .addressField, .ttodDesktopRefresh .hero .bookingCard form > .twoCol {
+    margin-bottom: 12px;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input, .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select {
+    height: 47px;
+    min-height: 47px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background: #fff;
+    border: 1px solid #cbd1d9;
+    border-radius: 10px;
+    line-height: 1.4;
+    color: #303845;
+  }
+  .ttodDesktopRefresh .hero .bookingCard form > .twoCol { gap: 12px; }
+  .ttodDesktopRefresh .hero .bookingCard {
+    padding: 26px 26px 27px;
+    border: 1px solid #e5e8ed;
+    border-top: 0;
+    border-radius: 22px;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .primary {
+    height: 53px;
+    min-height: 53px;
+    font-size: 17px;
+    font-weight: 800;
+    font-style: italic;
+    border-radius: 10px;
+    background: linear-gradient(105deg,#176adf,#0c58c3);
+  }
+  .ttodDesktopRefresh .hero .bookingCard .addressField + div[style] {
+    margin-top: 2px !important;
+    margin-bottom: 7px !important;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .addressField + div[style] > button:first-child {
+    font-family: 'DM Sans',sans-serif;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    padding: 3px 0 !important;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .finePrint {
+    font-family: 'DM Sans',sans-serif;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .placesNotice { margin: 2px 0 8px; font-size: 11px; }
+  .ttodDesktopRefresh .hero .bookingCard .addressSuggestions { z-index: 4000; }
+  .ttodDesktopRefresh .hero .bookingCard .addressSuggestion { font-size: 13px; }
+  @media (max-width:1300px) {
+    .ttodDesktopRefresh .nav { padding: 0 19px; width: 100%; }
+    .ttodDesktopRefresh .ttodDesktopNav { gap: 11px; }
+    .ttodDesktopRefresh .ttodDesktopNav a { font-size: 12px; }
+    .ttodDesktopRefresh .hero .bookingCard { padding: 23px 20px; }
+    .ttodDesktopRefresh .hero .bookingCard .stepTitle { font-size: 25px; }
+  }
+  .ttodDesktopRefresh .hero .bookingCard form > .twoCol:not(.scheduleRow) {
+    grid-template-columns: minmax(0,1fr);
+    gap: 11px;
+  }
+  .ttodDesktopRefresh .hero .bookingCard form > .twoCol > div { width: 100%; }
+  .ttodDesktopRefresh .hero .bookingCard form > .twoCol > div > .ttodSelectShell { width: 100%; }
+  .ttodDesktopRefresh .hero .bookingCard .primary { margin-top: 17px; }
+  .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input::placeholder {
+    color: #647080;
+    opacity: 1;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input, .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select {
+    font-family: 'DM Sans',sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select { cursor: pointer; }
+  .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select:focus-visible, .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input:focus-visible {
+    border-color: #1c67cf;
+    box-shadow: 0 0 0 3px rgba(28,103,207,.12);
+  }
+  .ttodDesktopRefresh .ttodHeaderIcon { width: 16px; height: 16px; flex: 0 0 16px; }
+  .ttodDesktopRefresh .nav .callLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .ttodDesktopRefresh .brand { padding-right: 23px; border-right: 1px solid #d8dfe7; }
+  .ttodDesktopRefresh .nav .languageLink .ttodHeaderIcon { color: #141a22; }
+  .ttodDesktopRefresh .nav .callLink:last-child .ttodHeaderIcon { fill: #fff; }
+  .ttodDesktopRefresh .nav .callLink:last-child { white-space: nowrap; }
+  @media (max-width:1300px) {
+    .ttodDesktopRefresh .brand { padding-right: 12px; }
+    .ttodDesktopRefresh .ttodHeaderIcon { width: 14px; height: 14px; }
+  }
+  .ttodDesktopRefresh .hero {
+    background-image: linear-gradient(90deg,rgba(8,14,23,.90) 0%,rgba(8,14,23,.73) 27%,rgba(8,14,23,.22) 60%,rgba(8,14,23,.04) 100%), url('/tow-truck-fleet.png');
+  }
+  .ttodDesktopRefresh .hero h1 { margin-bottom: 19px; }
+  .ttodDesktopRefresh .hero .lede { max-width: 600px; line-height: 1.58; letter-spacing: -.08px; }
+  .ttodDesktopRefresh .hero .trustRow {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 0;
+  }
+  .ttodDesktopRefresh .hero .trustRow > span {
+    flex: none;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 5px 16px;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    border-right: 1px solid rgba(255,255,255,.42);
+  }
+  .ttodDesktopRefresh .hero .trustRow > span:first-child { padding-left: 0; }
+  .ttodDesktopRefresh .hero .trustRow > span:last-child { border-right: 0; padding-right: 0; }
+  .ttodDesktopRefresh .ttodTrustIcon { flex: 0 0 46px; margin: 0; box-shadow: 0 4px 12px rgba(0,0,0,.17); }
+  .ttodDesktopRefresh .hero .trustRow > span > .ttodTrustTextDesktop {
+    font-family: 'Outfit','DM Sans',sans-serif;
+    letter-spacing: -.15px;
+  }
+  .ttodDesktopRefresh .hero .bookingCard { box-shadow: 0 20px 42px rgba(0,0,0,.20); border-color: #edf0f3; }
+  .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input, .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select {
+    border-color: #cdd5df;
+    transition: border-color .16s ease,box-shadow .16s ease;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input:hover, .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select:hover {
+    border-color: #9faebe;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .primary {
+    box-shadow: 0 5px 12px rgba(11,77,169,.12);
+    transition: filter .16s ease,transform .16s ease;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .primary:hover:not(:disabled) {
+    filter: brightness(.96);
+    transform: translateY(-1px);
+  }
+  .ttodDesktopRefresh .hero .bookingCard .finePrint {
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+    color: #7b8797;
+  }
+  @media (max-width:1340px) {
+    .ttodDesktopRefresh .hero .trustRow > span { padding: 5px 8px; }
+    .ttodDesktopRefresh .ttodTrustIcon svg { width: 23px; height: 23px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .ttodDesktopRefresh .hero .bookingCard .primary { transition: none; }
+    .ttodDesktopRefresh .hero .bookingCard .primary:hover:not(:disabled) { transform: none; }
+  }
+  .ttodDesktopRefresh .hero .trustRow > span { justify-content: flex-start; }
+  .ttodDesktopRefresh .heroCopy {
+    min-height: 0;
+    height: auto;
+    align-self: start;
+    padding-top: 8px;
+    padding-bottom: 0;
+  }
+  .ttodDesktopRefresh .hero .trustRow {
+    margin-top: 26px;
+    padding-top: 0;
+    padding-bottom: 0;
+    width: min(100%,630px);
+    max-width: 100%;
+    align-items: center;
+  }
+  .ttodDesktopRefresh .hero .trustRow > span {
+    min-height: 52px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+    gap: 9px;
+  }
+  .ttodDesktopRefresh .ttodTrustIcon { width: 42px; height: 42px; flex-basis: 42px; border-radius: 11px; }
+  .ttodDesktopRefresh .ttodTrustIcon svg { width: 23px; height: 23px; }
+  .ttodDesktopRefresh .hero .trustRow > span > .ttodTrustTextDesktop {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .ttodDesktopRefresh .hero .bookingCard .stepTitle { font-size: 25px; margin-bottom: 17px; }
+  @media (max-width:1340px) {
+    .ttodDesktopRefresh .hero .trustRow { width: 100%; }
+    .ttodDesktopRefresh .hero .trustRow > span { gap: 7px; padding-left: 7px; padding-right: 7px; }
+    .ttodDesktopRefresh .ttodTrustIcon { width: 38px; height: 38px; flex-basis: 38px; }
+    .ttodDesktopRefresh .hero .trustRow > span > .ttodTrustTextDesktop { font-size: 11px; }
+    .ttodDesktopRefresh .hero .bookingCard .stepTitle { font-size: 23px; }
+  }
+  .ttodDesktopRefresh .hero { min-height: 625px; padding-bottom: 30px; }
+  @media (max-width:1250px) {
+    .ttodDesktopRefresh .hero { min-height: 600px; padding-bottom: 26px; }
+  }
+  .ttodDesktopRefresh .ttodHow, .ttodDesktopRefresh .ttodCoverage, .ttodDesktopRefresh .ttodResources, .ttodDesktopRefresh .siteFooter {
+    font-family: 'DM Sans','Segoe UI',sans-serif;
+  }
+  .ttodDesktopRefresh .ttodHow h2, .ttodDesktopRefresh .ttodHow h3, .ttodDesktopRefresh .ttodCoverage h2, .ttodDesktopRefresh .ttodResources h2, .ttodDesktopRefresh .ttodResources h3, .ttodDesktopRefresh .footerGrid nav strong {
+    font-family: 'Outfit','DM Sans',sans-serif;
+  }
+  .ttodDesktopRefresh .ttodHow { padding: 45px clamp(23px,4vw,58px) 48px; }
+  .ttodDesktopRefresh .ttodHowHeader {
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+  }
+  .ttodDesktopRefresh .ttodHow .sectionKicker, .ttodDesktopRefresh .ttodCoverage .sectionKicker, .ttodDesktopRefresh .ttodResources .sectionKicker {
+    color: #1767d7;
+    font-size: 11px;
+    letter-spacing: 1.7px;
+    font-weight: 800;
+  }
+  .ttodDesktopRefresh .ttodHow h2 { font-size: clamp(27px,2.6vw,40px); }
+  .ttodDesktopRefresh .ttodHowSteps article { padding: 21px 23px 23px; }
+  .ttodDesktopRefresh .ttodHowSteps h3 { font-size: 21px; }
+  .ttodDesktopRefresh .ttodHowSteps p { font-size: 13px; }
+  .ttodDesktopRefresh .ttodCoverage {
+    max-width: 1490px;
+    width: calc(100% - 40px);
+    margin: 0 auto 44px;
+    padding: 39px clamp(25px,3.6vw,50px);
+    display: grid;
+    grid-template-columns: minmax(0,1.22fr) minmax(310px,.78fr);
+    gap: clamp(27px,4vw,65px);
+    align-items: start;
+  }
+  .ttodDesktopRefresh .ttodCoverage h2 {
+    font-size: clamp(27px,2.3vw,36px);
+    line-height: 1.14;
+    letter-spacing: -1.1px;
+    font-weight: 800;
+    max-width: 650px;
+    margin: 12px 0 13px;
+  }
+  .ttodDesktopRefresh .ttodCoverageMain > p {
+    max-width: 630px;
+    font-size: 15px;
+    line-height: 1.66;
+    color: #606d7e;
+    margin: 0 0 24px;
+  }
+  .ttodDesktopRefresh .ttodCityChips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    max-width: 670px;
+    margin-bottom: 25px;
+  }
+  .ttodDesktopRefresh .ttodCityChips span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 7px 13px;
+    border-radius: 9px;
+    border: 1px solid #dfe3ea;
+    font-size: 12px;
+    color: #273344;
+    font-weight: 700;
+  }
+  .ttodDesktopRefresh .ttodCoverageLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #145dc3;
+  }
+  .ttodDesktopRefresh .ttodCoverageLink:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ttodDesktopRefresh .ttodCoverageDetails {
+    display: grid;
+    gap: 0;
+    border: 1px solid #e6eaf0;
+    border-radius: 16px;
+    padding: 6px 23px;
+  }
+  .ttodDesktopRefresh .ttodCoverageDetail {
+    display: grid;
+    grid-template-columns: 29px minmax(0,1fr);
+    gap: 15px;
+    padding: 19px 0;
+    border-bottom: 1px solid #e3e7ed;
+    align-items: start;
+  }
+  .ttodDesktopRefresh .ttodCoverageDetail:last-child { border-bottom: 0; }
+  .ttodDesktopRefresh .ttodCoverageDetail > svg {
+    width: 25px;
+    height: 25px;
+    color: #1460cb;
+    margin-top: 2px;
+  }
+  .ttodDesktopRefresh .ttodCoverageDetail strong {
+    display: block;
+    color: #202a36;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .ttodDesktopRefresh .ttodCoverageDetail p {
+    color: #637082;
+    font-size: 12px;
+    line-height: 1.58;
+    margin: 0;
+  }
+  .ttodDesktopRefresh .ttodResources {
+    max-width: 1490px;
+    width: calc(100% - 40px);
+    margin: 0 auto 46px;
+    padding: 12px clamp(1px,2vw,24px) 0;
+  }
+  .ttodDesktopRefresh .ttodResourcesHeader { align-items: end; }
+  .ttodDesktopRefresh .ttodResources h2 {
+    font-size: clamp(26px,2.3vw,35px);
+    font-weight: 800;
+    line-height: 1.14;
+    margin: 10px 0 8px;
+  }
+  .ttodDesktopRefresh .ttodResourcesHeader p { color: #637082; font-size: 14px; margin: 0; }
+  .ttodDesktopRefresh .ttodResources .textLink {
+    color: #145abc;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .ttodDesktopRefresh .ttodResources .textLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .ttodDesktopRefresh .ttodResources .discoverGrid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .ttodDesktopRefresh .ttodResources .discoverCard { padding: 23px 24px 24px; color: #1b2533; }
+  .ttodDesktopRefresh .ttodResources .discoverCard:hover { transform: translateY(-2px); }
+  .ttodDesktopRefresh .ttodResources .cardIcon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 17px;
+    border-radius: 11px;
+    color: #155dc2;
+    background: #f1f6fe;
+  }
+  .ttodDesktopRefresh .ttodResources .cardIcon svg { width: 22px; height: 22px; }
+  .ttodDesktopRefresh .ttodResources .discoverCard:nth-child(2) .cardIcon {
+    color: #155dc2;
+    background: #f1f6fe;
+  }
+  .ttodDesktopRefresh .ttodResources .cardTag { font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+  .ttodDesktopRefresh .ttodResources .discoverCard h3 {
+    font-size: 19px;
+    max-width: none;
+    line-height: 1.22;
+    letter-spacing: -.5px;
+    margin: 9px 0 7px;
+  }
+  .ttodDesktopRefresh .ttodResources .discoverCard p {
+    max-width: none;
+    font-size: 12px;
+    line-height: 1.58;
+    color: #647082;
+  }
+  .ttodDesktopRefresh .ttodResources .cardArrow { right: 22px; top: 21px; color: #185dbe; font-size: 20px; }
+  .ttodDesktopRefresh .siteFooter {
+    width: calc(100% - 40px);
+    max-width: 1490px;
+    margin: 0 auto 26px;
+    padding: 41px clamp(25px,4vw,56px) 22px;
+    text-align: left;
+    font-size: 12px;
+  }
+  .ttodDesktopRefresh .siteFooter .footerGrid {
+    grid-template-columns: minmax(230px,1.55fr) repeat(2,minmax(160px,1fr));
+    column-gap: clamp(26px,4vw,70px);
+    padding-bottom: 32px;
+  }
+  .ttodDesktopRefresh .siteFooter .footerBrand {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: nowrap;
+    font-family: 'Outfit','DM Sans',sans-serif;
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -1.2px;
+  }
+  .ttodDesktopRefresh .siteFooter .footerBrand span { display: inline; margin: 0; }
+  .ttodDesktopRefresh .siteFooter .footerIntro p {
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 340px;
+    margin: 16px 0 12px;
+  }
+  .ttodDesktopRefresh .siteFooter .footerArea { font-size: 10px; font-weight: 800; letter-spacing: 1.4px; }
+  .ttodDesktopRefresh .siteFooter .footerGrid nav { gap: 10px; }
+  .ttodDesktopRefresh .siteFooter .footerGrid nav strong {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 7px;
+  }
+  .ttodDesktopRefresh .siteFooter a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ttodDesktopRefresh .siteFooter .footerPhone { font-size: 15px; font-weight: 800; }
+  .ttodDesktopRefresh .siteFooter .socialLinks { margin-top: 8px; gap: 8px; }
+  .ttodDesktopRefresh .siteFooter .socialLinks a {
+    border: 1px solid #3e4d60;
+    border-radius: 9px;
+    padding: 9px 12px;
+  }
+  .ttodDesktopRefresh .siteFooter .footerBottom { border-top: 1px solid #354354; padding-top: 21px; }
+  .ttodDesktopRefresh .hero .bookingCard .stepTitle {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-family: 'Outfit','DM Sans',Arial,sans-serif;
+    font-style: normal;
+    font-weight: 800;
+    font-size: clamp(23px,2.1vw,30px);
+    line-height: 1.14;
+    letter-spacing: -1.05px;
+    word-spacing: normal;
+    color: #0b1220;
+    white-space: normal;
+    margin: 0 0 20px;
+  }
+  .ttodDesktopRefresh .ttodTitleSlash {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 18px;
+    height: 38px;
+    background: linear-gradient(155deg,#2174e7 6%,#0d5fd2 57%,#0b4fae 100%);
+    border-radius: 0;
+    transform: none;
+    clip-path: polygon(54% 0,100% 0,61% 79%,49% 92%,27% 100%,0 100%,34% 20%);
+    box-shadow: none;
+  }
+  @media (max-width:1300px) {
+    .ttodDesktopRefresh .hero .bookingCard .stepTitle { font-size: clamp(23px,2.15vw,27px); gap: 12px; }
+    .ttodDesktopRefresh .ttodTitleSlash { width: 16px; height: 35px; }
+  }
+  .ttodDesktopRefresh .ttodHow { padding-bottom: 34px; }
+  .ttodDesktopRefresh .ttodHow .sectionKicker {
+    color: #0c56bd;
+    border: 0;
+    border-left: 4px solid #135ec7;
+    padding-left: 10px;
+  }
+  .ttodDesktopRefresh .ttodHow h2 { font-size: clamp(31px,3vw,43px); }
+  .ttodDesktopRefresh .ttodHowHeader p { font-size: 15px; }
+  .ttodDesktopRefresh .ttodHowSteps { gap: 18px; }
+  .ttodDesktopRefresh .ttodHowSteps article { padding-top: 20px; }
+  .ttodDesktopRefresh .ttodCoverage { border-color: #e5e8ed; margin-top: 0; }
+  .ttodDesktopRefresh .ttodCoverage h2, .ttodDesktopRefresh .ttodResources h2 {
+    color: #111720;
+    font-weight: 900;
+  }
+  .ttodDesktopRefresh .ttodCoverageDetails { background: #fff; }
+  .ttodDesktopRefresh .ttodResources { padding-top: 8px; }
+  .ttodDesktopRefresh .ttodResources .discoverGrid { gap: 18px; }
+  .ttodDesktopRefresh .ttodResources .discoverCard { min-height: 192px; }
+  .ttodDesktopRefresh .ttodResources .discoverCard:hover {
+    border-color: #2465c0;
+    box-shadow: 0 12px 28px rgba(14,21,34,.07);
+  }
+  .ttodDesktopRefresh .ttodActionBand {
+    width: calc(100% - 40px);
+    max-width: 1490px;
+    margin: 0 auto 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px 12px 0 0;
+    color: #fff;
+  }
+  .ttodDesktopRefresh .ttodActionBand::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: .18;
+    pointer-events: none;
+    background-image: radial-gradient(circle,rgba(6,45,99,.7) 1.9px,transparent 2px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(90deg,black 0%,black 52%,transparent 78%);
+  }
+  .ttodDesktopRefresh .ttodActionBandInner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 37px clamp(24px,4vw,59px);
+  }
+  .ttodDesktopRefresh .ttodActionEyebrow {
+    font-family: 'DM Sans',sans-serif;
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    color: rgba(255,255,255,.85);
+    margin-bottom: 9px;
+  }
+  .ttodDesktopRefresh .ttodActionBand h2 {
+    font-family: 'Outfit','DM Sans',sans-serif;
+    font-weight: 900;
+    letter-spacing: -1.2px;
+    font-size: clamp(26px,2.8vw,39px);
+    line-height: 1.1;
+    margin: 0 0 9px;
+    color: #fff;
+  }
+  .ttodDesktopRefresh .ttodActionBand p { color: #fff; font-size: 15px; line-height: 1.45; margin: 0; }
+  .ttodDesktopRefresh .ttodActionBandButton {
+    font-family: 'Outfit','DM Sans',sans-serif;
+    flex: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    min-width: 200px;
+    min-height: 57px;
+    padding: 13px 25px;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    background: #fff;
+    color: #0b51b2;
+    font-size: 14px;
+    font-weight: 900;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(5,38,85,.1);
+  }
+  .ttodDesktopRefresh .ttodActionBandButton:hover { color: #fff; background: transparent; }
+  .ttodDesktopRefresh .siteFooter {
+    margin-top: 0;
+    margin-bottom: 20px;
+    border: 1px solid #e0e4ea;
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    padding-top: 44px;
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .ttodDesktopRefresh .ttodActionBandButton { transition: none; }
+  }
+  .ttodDesktopRefresh .ttodHow {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: calc(100% - 40px);
+    max-width: 1490px;
+    margin: 0 auto 43px;
+    padding: 39px clamp(28px,4.3vw,70px) 42px;
+  }
+  .ttodDesktopRefresh .ttodHow::before, .ttodDesktopRefresh .ttodHow::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    top: -65px;
+    width: 90px;
+    height: calc(100% + 140px);
+    transform: skewX(-27deg);
+  }
+  .ttodDesktopRefresh .ttodHow::before { left: 3.5%; }
+  .ttodDesktopRefresh .ttodHow::after { right: 5%; }
+  .ttodDesktopRefresh .ttodHowHeader { display: block; text-align: center; margin: 0 auto 29px; }
+  .ttodDesktopRefresh .ttodHowHeader > div { margin: 0 auto; }
+  .ttodDesktopRefresh .ttodHow h2 {
+    display: block;
+    margin: 0 0 8px;
+    font-family: 'Outfit','DM Sans',sans-serif;
+    font-size: clamp(31px,3.25vw,49px);
+    font-style: italic;
+    font-weight: 900;
+    line-height: 1.12;
+  }
+  .ttodDesktopRefresh .ttodHowHeader p {
+    max-width: none;
+    margin: 0 auto;
+    font-size: clamp(14px,1.17vw,17px);
+    line-height: 1.48;
+  }
+  .ttodDesktopRefresh .ttodHowSteps {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: clamp(26px,3.8vw,58px);
+    align-items: stretch;
+    margin: 0;
+  }
+  .ttodDesktopRefresh .ttodHowSteps article {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: clamp(13px,1.4vw,21px);
+    min-width: 0;
+    min-height: 118px;
+    padding: 17px clamp(14px,1.7vw,24px);
+    border: 1.5px solid rgba(255,255,255,.96);
+    border-top: 1.5px solid rgba(255,255,255,.96);
+    border-radius: 12px;
+    color: #fff;
+  }
+  .ttodDesktopRefresh .ttodHowSteps article:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: calc(-1 * (clamp(26px,3.8vw,58px) / 2) - 6px);
+    width: 12px;
+    height: 12px;
+    border-top: 3px solid #fff;
+    border-right: 3px solid #fff;
+    transform: translateY(-50%) rotate(45deg);
+    pointer-events: none;
+  }
+  .ttodDesktopRefresh .ttodStepIcon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 clamp(57px,5vw,76px);
+    width: clamp(57px,5vw,76px);
+    height: clamp(57px,5vw,76px);
+    border-radius: 12px;
+    color: #0c59c4;
+  }
+  .ttodDesktopRefresh .ttodStepIcon svg {
+    width: clamp(31px,2.8vw,43px);
+    height: clamp(31px,2.8vw,43px);
+    color: #0c59c4;
+  }
+  .ttodDesktopRefresh .ttodStepBody { flex: 1; min-width: 0; }
+  .ttodDesktopRefresh .ttodHowSteps h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-family: 'Outfit','DM Sans',sans-serif;
+    font-style: italic;
+    font-size: clamp(16px,1.52vw,22px);
+    font-weight: 850;
+    line-height: 1.18;
+    letter-spacing: -.65px;
+  }
+  .ttodDesktopRefresh .ttodHowSteps p {
+    margin: 0;
+    max-width: none;
+    color: #fff;
+    font-size: clamp(11px,.93vw,13px);
+    font-weight: 500;
+    line-height: 1.43;
+  }
+  .ttodDesktopRefresh .ttodResources h2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-style: italic;
+    letter-spacing: -1.1px;
+  }
+  .ttodDesktopRefresh .ttodResources h2::before {
+    content: "";
+    display: block;
+    flex: 0 0 9px;
+    width: 9px;
+    height: 31px;
+    border-radius: 1px;
+    transform: skewX(-20deg);
+    background: #0d60d3;
+  }
+  .ttodDesktopRefresh .ttodActionBand {
+    background: linear-gradient(102deg,#0e65df 0%,#0d5ac7 69%,#0b50b1 100%);
+  }
+  .ttodDesktopRefresh .ttodActionBand h2 { font-style: italic; }
+  .ttodDesktopRefresh .siteFooter {
+    background: linear-gradient(140deg,#101b29,#121d2c);
+    border-color: #1f2937;
+    color: #cdd5df;
+    box-shadow: none;
+  }
+  .ttodDesktopRefresh .siteFooter .footerBrand { color: #fff; }
+  .ttodDesktopRefresh .siteFooter .footerBrand span { color: #2071e2; }
+  .ttodDesktopRefresh .siteFooter .footerIntro p { color: #d1d8e3; }
+  .ttodDesktopRefresh .siteFooter .footerArea { color: #fff; }
+  .ttodDesktopRefresh .siteFooter .footerGrid nav strong { color: #fff; }
+  .ttodDesktopRefresh .siteFooter a { color: #d8e0e9; }
+  .ttodDesktopRefresh .siteFooter a:hover { color: #fff; }
+  .ttodDesktopRefresh .siteFooter .footerPhone { color: #fff; }
+  .ttodDesktopRefresh .siteFooter .socialLinks a {
+    color: #edf1f6;
+    border-color: #536074;
+    background: transparent;
+  }
+  .ttodDesktopRefresh .siteFooter .socialLinks a:hover { color: #fff; background: #2a3648; }
+  .ttodDesktopRefresh .siteFooter .footerBottom { color: #c1cad8; border-top-color: #647084; }
+  .ttodDesktopRefresh .siteFooter .footerBottom a { color: #c1cad8; }
+  .ttodDesktopRefresh .siteFooter .footerBottom a:hover { color: #fff; }
+  @media (max-width:1175px) {
+    .ttodDesktopRefresh .ttodHow { padding: 34px 27px 37px; }
+    .ttodDesktopRefresh .ttodHowSteps { gap: 27px; }
+    .ttodDesktopRefresh .ttodHowSteps article { gap: 10px; padding: 14px 11px; }
+    .ttodDesktopRefresh .ttodHowSteps article:not(:last-child)::after {
+      right: -20px;
+      width: 10px;
+      height: 10px;
+    }
+    .ttodDesktopRefresh .ttodStepIcon { width: 53px; height: 53px; flex-basis: 53px; }
+    .ttodDesktopRefresh .ttodStepIcon svg { width: 29px; height: 29px; }
+    .ttodDesktopRefresh .ttodHowSteps h3 { font-size: 16px; }
+    .ttodDesktopRefresh .ttodHowSteps p { font-size: 11px; }
+  }
+  .ttodDesktopRefresh .ttodHow {
+    margin-top: 24px;
+    margin-bottom: 34px;
+    border: 1px solid #e1e5eb;
+    border-top: 5px solid #0d5ac7;
+    border-radius: 17px;
+    padding-top: 35px;
+    background: linear-gradient(120deg,#ffffff 0%,#f7f8fa 54%,#ffffff 100%);
+    color: #121b29;
+    box-shadow: 0 10px 28px rgba(24,29,42,.045);
+  }
+  .ttodDesktopRefresh .ttodHow::before, .ttodDesktopRefresh .ttodHow::after {
+    background: rgba(59,70,85,.035);
+  }
+  .ttodDesktopRefresh .ttodHow::after { background: rgba(59,70,85,.025); }
+  .ttodDesktopRefresh .ttodHow h2 { color: #111827; letter-spacing: -1.7px; }
+  .ttodDesktopRefresh .ttodHowHeader p { color: #526071; font-weight: 500; }
+  .ttodDesktopRefresh .ttodHowSteps article {
+    background: linear-gradient(135deg,#1361cf 0%,#0c55bb 58%,#0b4fae 100%);
+    border-color: #0c54b9;
+    box-shadow: 0 9px 17px rgba(10,73,161,.12);
+  }
+  .ttodDesktopRefresh .ttodHowSteps article:not(:last-child)::after {
+    border-top-color: #0c59c4;
+    border-right-color: #0c59c4;
+  }
+  .ttodDesktopRefresh .ttodStepIcon { background: #fff; box-shadow: none; }
+  .ttodDesktopRefresh .ttodCoverage {
+    border: 1px solid #e1e5eb;
+    border-left: 5px solid #0d5ac6;
+    background: linear-gradient(112deg,#ffffff 0%,#f7f8fa 66%,#f7f8fa 100%);
+    box-shadow: 0 6px 20px rgba(31,35,51,.025);
+    border-radius: 15px;
+    margin-bottom: 33px;
+  }
+  .ttodDesktopRefresh .ttodCoverage .sectionKicker { color: #0c56bd; }
+  .ttodDesktopRefresh .ttodCityChips span { border-color: #dfe4ea; background: #fff; }
+  .ttodDesktopRefresh .ttodCityChips .ttodCityMore {
+    background: #f1f3f6;
+    border-color: #dfe4ea;
+    color: #0b50b1;
+  }
+  .ttodDesktopRefresh .ttodCoverageDetails {
+    border-color: #e2e6ec;
+    box-shadow: 0 6px 16px rgba(25,29,38,.025);
+  }
+  .ttodDesktopRefresh .ttodResources {
+    border: 1px solid #e2e6ec;
+    border-top: 4px solid #0d5ac6;
+    border-radius: 16px;
+    background: linear-gradient(140deg,#ffffff 0%,#f7f8fa 58%,#ffffff 100%);
+    padding: 31px clamp(23px,3.4vw,45px) 35px;
+    margin-bottom: 37px;
+  }
+  .ttodDesktopRefresh .ttodResourcesHeader { margin-bottom: 23px; }
+  .ttodDesktopRefresh .ttodResources .discoverCard {
+    border: 1px solid #e2e6ed;
+    border-top: 3px solid #0d5bc8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 13px rgba(24,30,42,.035);
+  }
+  .ttodDesktopRefresh .ttodResources .cardIcon, .ttodDesktopRefresh .ttodResources .discoverCard:nth-child(2) .cardIcon {
+    background: #f1f3f6;
+    color: #0c58c3;
+  }
+  .ttodDesktopRefresh .ttodResources .cardTag { color: #0a4aa3; }
+  .ttodDesktopRefresh .hero .bookingCard .ttodTitleSlash {
+    flex: 0 0 9px;
+    width: 9px;
+    height: 31px;
+    border-radius: 1px;
+    transform: skewX(-20deg);
+    clip-path: none;
+    background: #0d60d3;
+    box-shadow: none;
+  }
+}

@@ -2,14 +2,15 @@ import SiteMenu from './SiteMenu';
 import SiteFooter from './SiteFooter';
 import { pages, sitePath, PHONE, PHONE_HREF, rateRows } from '../lib/siteContent';
 
-export default function InformationPage({ slug, locale = 'en' }) {
+export default function InformationPage({ slug, locale = 'en', children }) {
   const page = pages[slug][locale];
   const es = locale === 'es';
   return (
-    <main lang={locale}>
+    <main className="ttodInteriorPage" lang={locale}>
       <a className="skipLink" href="#info-content">{es ? "Ir al contenido" : "Skip to content"}</a>
       <header className="nav infoNav">
         <a href={sitePath('', locale)} className="brand"><span className="brandTop">TowTruck</span><span className="brandBottom">OnDemand</span></a>
+        {children}
         <SiteMenu locale={locale} />
         <a href={sitePath(slug, es ? 'en' : 'es')} hrefLang={es ? 'en' : 'es'} className="callLink languageLink">{es ? 'English' : 'Español'}</a>
         <a className="callLink" href={PHONE_HREF}>{es ? 'Llámanos' : 'Call us'}</a>

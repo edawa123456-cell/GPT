@@ -1,6 +1,8 @@
-import { readBookingTiming } from './bookingTiming';
+import { ClockChangeError, readBookingTiming } from './bookingTiming';
 
 const messages = {
+  skippedTime: ['Clocks move forward that day. Choose a time before 2 AM or from 3 AM onward (Central Time).', 'Ese día se adelanta el reloj. Elige una hora antes de las 2 a. m. o a partir de las 3 a. m. (hora del centro).'],
+  repeatedTime: ['That hour occurs twice. Choose the first or second pickup time.', 'Esa hora se repite. Elige la primera o la segunda hora de recogida.'],
   body: ['Please check your booking details and try again.', 'Revisa los datos de tu solicitud e inténtalo de nuevo.'],
   pickup: ['Enter a pickup address or confirm a GPS pickup pin.', 'Ingresa una dirección de recogida o confirma un pin de GPS.'],
   destination: ['Enter a drop-off address.', 'Ingresa una dirección de destino.'],
@@ -80,7 +82,8 @@ export function validateBooking(body, { requireContact = true, now = new Date() 
     requestedTiming = readBookingTiming(body, now);
     if (requestedTiming.kind === 'unknown') throw new Error('Missing timing');
     if (body.timing === 'ASAP' && requestedTiming.kind !== 'asap') throw new Error('Conflicting timing');
-  } catch {
+  } catch (error) {
+    if (error instanceof ClockChangeError) throw new BookingValidationError('timing', error.message);
     throw new BookingValidationError('timing');
   }
   if (body.smsConsent != null && typeof body.smsConsent !== 'boolean') throw new BookingValidationError('smsConsent');

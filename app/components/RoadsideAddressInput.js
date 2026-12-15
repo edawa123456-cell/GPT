@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import AddressSuggestions from './AddressSuggestions';
+import useAddressSuggestions from './useAddressSuggestions';
+import { useEffect, useState } from 'react';
 
 let placesPromise;
 function ensureGooglePlaces() {
@@ -47,12 +49,6 @@ function ensureGooglePlaces() {
 export default function RoadsideAddressInput({ value, onChange, locale = 'en', placeholder, id }) {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
-  const [suggestions, setSuggestions] = useState([]);
-  const [open, setOpen] = useState(false);
-  const session = useRef(null);
-  const requestId = useRef(0);
-  const ignoreNextChange = useRef(false);
-
   useEffect(() => {
     let active = true;
     ensureGooglePlaces().then(() => { if (active) setReady(true); })
@@ -62,91 +58,27 @@ export default function RoadsideAddressInput({ value, onChange, locale = 'en', p
     return () => { active = false; };
   }, [locale]);
 
-  useEffect(() => {
-    if (ignoreNextChange.current) {
-      ignoreNextChange.current = false;
-      return;
-    }
-    if (!ready || value.trim().length < 3) {
-      requestId.current++;
-      setSuggestions([]);
-      setOpen(false);
-      return;
-    }
-    const request = ++requestId.current;
-    const timer = setTimeout(async () => {
-      try {
-        const places = await window.google.maps.importLibrary('places');
-        const { AutocompleteSuggestion, AutocompleteSessionToken } = places;
-        if (!AutocompleteSuggestion) throw new Error('Suggestions unavailable');
-        if (!session.current && AutocompleteSessionToken) session.current = new AutocompleteSessionToken();
-        const result = await AutocompleteSuggestion.fetchAutocompleteSuggestions({
-          input: value.trim(),
-          includedRegionCodes: ['us'],
-          region: 'us',
-          language: locale === 'es' ? 'es' : 'en',
-          locationBias: { center: { lat: 32.76, lng: -97.33 }, radius: 50000 },
-          ...(session.current ? { sessionToken: session.current } : {}),
-        });
-        if (request !== requestId.current) return;
-        const matches = (result.suggestions || [])
-          .map(item => item.placePrediction)
-          .filter(Boolean)
-          .slice(0, 6)
-          .map(p => p.text?.toString?.() || '')
-          .filter(Boolean);
-        setSuggestions(matches);
-        setOpen(matches.length > 0);
-        setError('');
-      } catch {
-        if (request !== requestId.current) return;
-        setSuggestions([]);
-        setOpen(false);
-        setError(locale === 'es'
-          ? 'No pudimos obtener sugerencias. Escribe la dirección completa.'
-          : 'Could not fetch suggestions. Enter the full address.');
-      }
-    }, 300);
-    return () => clearTimeout(timer);
-  }, [value, ready, locale]);
-
-  function selectAddress(address) {
-    requestId.current++;
-    ignoreNextChange.current = true;
-    setSuggestions([]);
-    setOpen(false);
-    session.current = null;
-    onChange(address);
-  }
+  const { inputProps, listProps, onFieldBlur } = useAddressSuggestions({
+    id,
+    value, ready, onChange, onError: setError,
+    locationBias: { center: { lat: 32.76, lng: -97.33 }, radius: 50000 },
+    errorText: locale === 'es'
+      ? 'No pudimos obtener sugerencias. Escribe la dirección completa.'
+      : 'Could not fetch suggestions. Enter the full address.',
+  });
 
   return (
-    <div className="addressField roadsideAddressField">
+    <div className="addressField roadsideAddressField" onBlur={onFieldBlur}>
       <input
         id={id}
         value={value}
-        onChange={event => { onChange(event.target.value); setOpen(true); }}
-        onFocus={() => { if (suggestions.length) setOpen(true); }}
-        onBlur={() => { setTimeout(() => setOpen(false), 180); }}
+        {...inputProps}
         placeholder={placeholder}
         maxLength={300}
         required
         autoComplete="off"
-        aria-autocomplete="list"
-        aria-expanded={open && suggestions.length > 0}
-        aria-controls={id + '-suggestions'}
       />
-      {open && suggestions.length > 0 && (
-        <div id={id + '-suggestions'} className="addressSuggestions" role="listbox">
-          {suggestions.map((address, index) => (
-            <button type="button" key={address + index} role="option" aria-selected="false"
-              className="addressSuggestion" onMouseDown={event => event.preventDefault()}
-              onClick={() => selectAddress(address)}>
-              {address}
-            </button>
-          ))}
-          <div className="googleAttribution">Powered by Google</div>
-        </div>
-      )}
+      <AddressSuggestions {...listProps} />
       {error && <p className="roadsideAddressHint">{error}</p>}
     </div>
   );

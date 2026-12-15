@@ -1,3 +1,5 @@
+import { escapeHtml, subjectName } from '../../lib/dispatchText.mjs';
+import { dispatchOnce } from '../../lib/dispatchOnce.mjs';
 import { roadsideHours } from '../../lib/roadsideHours';
 import { roadsideMiles } from '../../lib/roadsideDistance';
 import { NextResponse } from 'next/server';
@@ -11,10 +13,6 @@ const SERVICES = {
 };
 
 const clean = (value, max = 200) => typeof value === 'string' ? value.trim().slice(0, max) : '';
-const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
-  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-}[char]));
-
 export async function POST(request) {
   try {
     const hours = roadsideHours();
@@ -52,53 +50,55 @@ export async function POST(request) {
       return NextResponse.json({ error: 'Request notifications are temporarily unavailable.' }, { status: 503 });
     }
 
-    const miles = await roadsideMiles(location, coords);
-    const quote = roadsideQuote(service, data.vehicleType, miles);
-    if (quote?.outsideServiceArea) return NextResponse.json({ error: 'outside_service_area' }, { status: 422 });
-    if (!quote) return NextResponse.json({ error: 'Route unavailable' }, { status: 503 });
-    if (data.quotedTotal !== quote.total) return NextResponse.json({ error: 'Refresh quote' }, { status: 409 });
-    const price = quote.total;
-    const fields = [
-      ['Base price', '$' + base], ['Travel fee', '$' + quote.travel],
-      ['Service', SERVICES[service]],
-      ...(vehicleOptions(service) ? [['Vehicle type', vehicleOptions(service).find(v => v.id === data.vehicleType).en]] : []),
-      ['Quoted roadside service price', '$' + price],
-      ['Fuel included', service === 'fuel_delivery' ? '1 gallon of gas included in $75' : 'Not applicable'],
-      ['Customer name', name],
-      ['Phone', phone],
-      ['Location', location],
-      ['Driving distance from the Burleson dispatch base (one way)', miles === null ? 'Unavailable — confirm with dispatch' : miles.toFixed(1) + ' mi'],
-      ['Vehicle', vehicle],
-      ['Details', notes || 'Not provided'],
-      ['Site language', locale === 'es' ? 'Spanish' : 'English'],
-      ['Dispatch', afterHoursRequest ? 'AFTER-HOURS REQUEST — FOLLOW UP WHEN SERVICE RESUMES; DO NOT DISPATCH BEFORE CONFIRMATION' : 'REQUEST ONLY — confirm availability before sending a driver'],
-    ];
+    return await dispatchOnce(request, 'roadside', data, async retryHeaders => {
+      const miles = await roadsideMiles(location, coords);
+      const quote = roadsideQuote(service, data.vehicleType, miles);
+      if (quote?.outsideServiceArea) return NextResponse.json({ error: 'outside_service_area' }, { status: 422 });
+      if (!quote) return NextResponse.json({ error: 'Route unavailable' }, { status: 503 });
+      if (data.quotedTotal !== quote.total) return NextResponse.json({ error: 'Refresh quote' }, { status: 409 });
+      const price = quote.total;
+      const fields = [
+        ['Base price', '$' + base], ['Travel fee', '$' + quote.travel],
+        ['Service', SERVICES[service]],
+        ...(vehicleOptions(service) ? [['Vehicle type', vehicleOptions(service).find(v => v.id === data.vehicleType).en]] : []),
+        ['Quoted roadside service price', '$' + price],
+        ['Fuel included', service === 'fuel_delivery' ? '1 gallon of gas included in $75' : 'Not applicable'],
+        ['Customer name', name],
+        ['Phone', phone],
+        ['Location', location],
+        ['Driving distance from the Burleson dispatch base (one way)', miles === null ? 'Unavailable — confirm with dispatch' : miles.toFixed(1) + ' mi'],
+        ['Vehicle', vehicle],
+        ['Details', notes || 'Not provided'],
+        ['Site language', locale === 'es' ? 'Spanish' : 'English'],
+        ['Dispatch', afterHoursRequest ? 'AFTER-HOURS REQUEST — FOLLOW UP WHEN SERVICE RESUMES; DO NOT DISPATCH BEFORE CONFIRMATION' : 'REQUEST ONLY — confirm availability before sending a driver'],
+      ];
 
-    const html = '<div style="font-family:Arial,sans-serif;max-width:650px;margin:auto">' +
-      '<h1>New Roadside Assistance Request</h1>' +
-      '<p style="padding:12px;background:#fff4df"><strong>SERVICE PRICE: $' + price + '. ' + (afterHoursRequest ? 'AFTER-HOURS REQUEST — FOLLOW UP WHEN SERVICE RESUMES. ' : '') + 'CONFIRM AVAILABILITY BEFORE DISPATCH.</strong></p>' +
-      fields.map(([label, value]) => '<p><strong>' + escapeHtml(label) + ':</strong> ' + escapeHtml(value) + '</p>').join('') +
-      (mapLink ? '<p><a href="' + mapLink + '">Open customer GPS location in Google Maps</a></p>' : '') +
-      '</div>';
+      const html = '<div style="font-family:Arial,sans-serif;max-width:650px;margin:auto">' +
+        '<h1>New Roadside Assistance Request</h1>' +
+        '<p style="padding:12px;background:#fff4df"><strong>SERVICE PRICE: $' + price + '. ' + (afterHoursRequest ? 'AFTER-HOURS REQUEST — FOLLOW UP WHEN SERVICE RESUMES. ' : '') + 'CONFIRM AVAILABILITY BEFORE DISPATCH.</strong></p>' +
+        fields.map(([label, value]) => '<p><strong>' + escapeHtml(label) + ':</strong> ' + escapeHtml(value) + '</p>').join('') +
+        (mapLink ? '<p><a href="' + mapLink + '">Open customer GPS location in Google Maps</a></p>' : '') +
+        '</div>';
 
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: 'TowTruckOnDemand <notifications@towtruckondemand.com>',
-        to: [process.env.TOW_REQUEST_EMAIL],
-        subject: (afterHoursRequest ? '[AFTER HOURS] ' : '') + '[ROADSIDE $' + price + '] ' + SERVICES[service] + ' — ' + name.replace(/[\r\n]/g, ' '),
-        html,
-      }),
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { ...retryHeaders, Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: 'TowTruckOnDemand <notifications@towtruckondemand.com>',
+          to: [process.env.TOW_REQUEST_EMAIL],
+          subject: (afterHoursRequest ? '[AFTER HOURS] ' : '') + '[ROADSIDE $' + price + '] ' + SERVICES[service] + ' — ' + subjectName(name),
+          html,
+        }),
+      });
+
+      if (!response.ok) {
+        console.error('Roadside request email failed:', response.status);
+        return NextResponse.json({ error: 'Unable to deliver roadside request.' }, { status: 502 });
+      }
+      return NextResponse.json({ success: true, afterHoursRequest });
     });
-
-    if (!response.ok) {
-      console.error('Roadside request email failed:', response.status);
-      return NextResponse.json({ error: 'Unable to deliver roadside request.' }, { status: 502 });
-    }
-    return NextResponse.json({ success: true, afterHoursRequest });
-  } catch (error) {
-    console.error('Roadside request error:', error);
+  } catch {
+    console.error('Roadside request processing failed.');
     return NextResponse.json({ error: 'Unable to process roadside request.' }, { status: 500 });
   }
 }

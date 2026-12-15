@@ -1,6 +1,8 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import useBookingFocus from './useBookingFocus';
+import useTowBooking from './useTowBooking';
 import TowBooking from './TowBooking';
 import LegacyMobileTowBooking from './LegacyMobileTowBooking';
 
@@ -11,11 +13,35 @@ const subscribe = (onChange) => {
 };
 const getSnapshot = () => window.matchMedia('(max-width: 1099px)').matches;
 
-/* Use untouched pre-redesign homepage on phones/tablets.
-   Retain the approved new homepage on desktop. Only one booking form mounts. */
-export default function ResponsiveTowBooking({ initialMobile = false, ...props }) {
-  // Match the server's device-specific first render during hydration.
-  // React can then switch if the user's viewport changes.
+export default function ResponsiveTowBooking({ initialMobile = false, locale = 'en' }) {
+  // Match the server during hydration, then follow the actual viewport.
   const mobile = useSyncExternalStore(subscribe, getSnapshot, () => initialMobile);
-  return mobile ? <LegacyMobileTowBooking {...props} /> : <TowBooking {...props} />;
+  // Keep the booking and in-flight requests alive while only the view remounts.
+  const booking = useTowBooking(locale);
+  const View = mobile ? LegacyMobileTowBooking : TowBooking;
+  const { t, requestSubmitted, booked, showQuote, quote } = booking;
+  const stage = requestSubmitted ? 'receipt' : booking.sendingRequest ? 'sending'
+    : booked ? 'checkout' : booking.loadingRoute ? 'calculating'
+    : showQuote && quote != null ? 'quoted' : 'initial';
+  const focusProps = useBookingFocus(stage, {
+    first: '#tow-pickup', quoted: '.quoteArea .bookButton', retryQuote: 'button[type="submit"]',
+  });
+  // Keep one live region mounted across layout switches. Checkout already
+  // announces time-based price changes with its required reconfirmation alert.
+  let announcement = '';
+  if (requestSubmitted) {
+    announcement = t('Tow request received') + '. ' +
+      t('We’ll contact you to confirm availability and pickup time before dispatch.');
+  } else if (!booked && showQuote && quote != null) {
+    announcement = t('Your tow price') + ': $' + quote;
+  }
+
+  return (
+    <>
+      <View locale={locale} booking={booking} focusProps={focusProps} />
+      <div className="srOnly" role="status" aria-live="polite" aria-atomic="true" lang={locale}>
+        {announcement}
+      </div>
+    </>
+  );
 }

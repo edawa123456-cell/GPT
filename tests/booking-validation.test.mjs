@@ -1,12 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { validation, tow, distance } from './booking-modules.mjs';
+import { pendingReceipts, receipts } from './booking-stubs.mjs';
 
-// Import the real shared modules without depending on Next's extension resolver.
-const moduleUrl = (source) => `data:text/javascript;base64,${Buffer.from(source).toString('base64')}`;
-const timingUrl = moduleUrl(await readFile(new URL('../app/lib/bookingTiming.js', import.meta.url), 'utf8'));
-const validationUrl = moduleUrl((await readFile(new URL('../app/lib/bookingValidation.js', import.meta.url), 'utf8')).replace("'./bookingTiming'", JSON.stringify(timingUrl)));
-const { validateBooking, validateLocations, normalizePhone, validationMessage } = await import(validationUrl);
+const { validateBooking, validateLocations, normalizePhone, validationMessage } = validation;
 const now = new Date('2026-10-22T18:00:00Z');
 const valid = () => ({
   customerName: ' Test Customer ', customerPhone: '(210) 806-2061',
@@ -16,6 +13,39 @@ const valid = () => ({
 });
 const validate = (body, options = {}) => validateBooking(body, { now, ...options });
 const errorFor = (body, field) => assert.throws(() => validate(body), (error) => error.field === field);
+
+test('Chicago spring transition rejects only the skipped hour, including legacy dates', () => {
+  const trip = { ...valid(), timing: 'scheduled', scheduledDate: '2027-03-14' };
+  for (const scheduledTime of ['01:59', '03:00']) {
+    assert.equal(validate({ ...trip, scheduledTime }).requestedTiming.afterHours, true);
+  }
+  for (const scheduledTime of ['02:00', '02:30', '02:59']) {
+    assert.throws(() => validate({ ...trip, scheduledTime }), { code: 'skippedTime' });
+  }
+  assert.throws(() => validate({ ...valid(), timing: undefined, when: '2027-03-14 02:10' }), { code: 'skippedTime' });
+  assert.equal(validate({ ...trip, scheduledDate: '2027-03-15', scheduledTime: '02:30' }).requestedTiming.kind, 'scheduled');
+});
+
+test('fall pickup must identify an occurrence and be future in absolute time', () => {
+  const trip = { ...valid(), timing: 'scheduled', scheduledDate: '2027-11-07', scheduledTime: '01:30' };
+  for (const occurrence of [undefined, 'unknown']) {
+    assert.throws(() => validate({ ...trip, occurrence }), { code: 'repeatedTime' });
+  }
+  const first = { ...trip, occurrence: 'first' };
+  const second = { ...trip, occurrence: 'second' };
+  for (const [body, zone] of [[first, /CDT/], [second, /CST/]]) {
+    const { requestedTiming } = validate(body);
+    assert.match(requestedTiming.label, zone);
+    assert.match(requestedTiming.subject, zone);
+    assert.equal(requestedTiming.afterHours, true);
+  }
+  for (const stamp of ['2027-11-07T06:45Z', '2027-11-07T07:05Z']) {
+    const now = new Date(stamp);
+    assert.throws(() => validate(first, { now }), { field: 'timing' });
+    assert.equal(validate(second, { now }).requestedTiming.kind, 'scheduled');
+  }
+  assert.throws(() => validate(second, { now: new Date('2027-11-07T07:30Z') }), { field: 'timing' });
+});
 
 test('valid ASAP request trims fields and leaves SMS optional', () => {
   const { booking, requestedTiming } = validate(valid());
@@ -85,16 +115,10 @@ test('locations accept address OR pin; error messages exist in English and Spani
   assert.match(validationMessage({ code: 'customerPhone' }, 'en'), /phone/);
 });
 
-async function routeHandler(path) {
-  const source = (await readFile(new URL(`../${path}`, import.meta.url), 'utf8'))
-    .replace("'../../lib/bookingValidation'", JSON.stringify(validationUrl))
-    .replace(/import \{ NextResponse \} from ['"]next\/server['"];?/, 'const NextResponse = { json: (body, init) => Response.json(body, init) };');
-  return (await import(moduleUrl(source))).POST;
-}
 const request = (body) => new Request('https://test.invalid', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 test('booking endpoint blocks invalid requests before any real or mocked email call', async () => {
-  const post = await routeHandler('app/api/send-tow-request/route.js');
+  const post = tow.POST;
   const originalFetch = global.fetch;
   const oldKey = process.env.RESEND_API_KEY, oldTo = process.env.TOW_REQUEST_EMAIL;
   let calls = 0, email;
@@ -112,6 +136,13 @@ test('booking endpoint blocks invalid requests before any real or mocked email c
     assert.equal(calls, 1); assert.match(email.html, /\+12108062061/); assert.match(email.subject, /^\[ASAP\]/);
     assert.equal((await post(request({ ...valid(), pickup: '', pickupCoordinates: { lat: 29.48, lng: -98.63 }, timing: 'Schedule for later', when: undefined, scheduledDate: '2099-10-23', scheduledTime: '14:30', rolls: 'No', nonRolling: true }))).status, 200);
     assert.match(email.subject, /^\[SCHEDULED/); assert.match(email.html, /2:30 PM Central Time/); assert.match(email.html, /Non-Rolling:<\/strong>\s*Yes/); assert.match(email.html, /maps\/search/);
+    assert.equal(pendingReceipts.length, 0);
+    assert.equal((await post(request({ ...valid(), smsConsent: true }))).status, 200);
+    assert.equal(pendingReceipts.length, 1);
+    assert.equal(receipts.length, 0);
+    await pendingReceipts.shift()();
+    assert.equal(receipts.length, 1);
+    assert.equal(receipts[0].customerPhone, '+12108062061');
   } finally {
     global.fetch = originalFetch;
     if (oldKey === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = oldKey;
@@ -120,7 +151,7 @@ test('booking endpoint blocks invalid requests before any real or mocked email c
 });
 
 test('route-distance endpoint rejects bad locations before Google is called', async () => {
-  const post = await routeHandler('app/api/route-distance/route.js');
+  const post = distance.POST;
   const originalFetch = global.fetch;
   let calls = 0; global.fetch = async () => { calls++; throw new Error('Unexpected Google call'); };
   try {

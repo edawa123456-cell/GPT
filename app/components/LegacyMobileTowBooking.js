@@ -1,99 +1,19 @@
 'use client';
 
+import AddressSuggestions from './AddressSuggestions';
+import useAddressSuggestions from './useAddressSuggestions';
+import RepeatedPickupTime from './RepeatedPickupTime';
 import SiteMenu from './SiteMenu';
-import { trackEvent, isTrackingExcluded } from '../lib/analytics';
 import SiteFooter from './SiteFooter';
 import HomeDiscover from './LegacyMobileHomeDiscover';
-import { centralNow, isAfterHoursCentral } from '../lib/bookingTiming';
-import { calculateTowPrice, reviewTowPrice, HOOKUP_FEE, PER_MILE, MINIMUM_CHARGE, VEHICLE_SURCHARGE, NON_ROLLING_SURCHARGE, AFTER_HOURS_SURCHARGE } from '../lib/bookingPrice';
-import { BookingValidationError, validateBooking, validationMessage } from '../lib/bookingValidation';
+import { HOOKUP_FEE, PER_MILE, MINIMUM_CHARGE, VEHICLE_SURCHARGE, NON_ROLLING_SURCHARGE, AFTER_HOURS_SURCHARGE } from '../lib/bookingPrice';
 import PickupPinMap from './PickupPinMap';
-import { SPANISH } from './spanish';
-import { useEffect, useMemo, useRef, useState } from 'react';
-const REFERRAL_PARTNERS = {
-  'jo-towing': 'Jo Towing',
-  'xpress-towing': 'Xpress Towing',
-  'j-jasmine-towing': 'J-Jasmine Towing',
-  'jasmine-towing': 'Jasmine Towing',
-};
-/* GOOGLE MAPS LOADER */
-
-let googleMapsPromise = null;
-
-function loadGoogleMaps(apiKey) {
-  if (typeof window === 'undefined') {
-    return Promise.reject(new Error('Google Maps requires a browser.'));
-  }
-
-  if (!apiKey) {
-    return Promise.reject(
-      new Error('Google Maps browser key is missing.')
-    );
-  }
-
-  if (window.google?.maps?.importLibrary) {
-    return Promise.resolve(window.google);
-  }
-
-  if (googleMapsPromise) {
-    return googleMapsPromise;
-  }
-
-  googleMapsPromise = new Promise((resolve, reject) => {
-    const callbackName = '__towTruckGoogleMapsReady';
-
-    window[callbackName] = () => {
-      if (window.google?.maps?.importLibrary) {
-        resolve(window.google);
-      } else {
-        googleMapsPromise = null;
-
-        reject(
-          new Error(
-            'Google Maps loaded, but the Maps JavaScript API is unavailable.'
-          )
-        );
-      }
-
-      delete window[callbackName];
-    };
-
-    const oldScript = document.getElementById('google-maps-script');
-
-    if (oldScript) {
-      oldScript.remove();
-    }
-
-    const script = document.createElement('script');
-
-    script.id = 'google-maps-script';
-
-    script.src =
-      `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}` +
-      `&v=weekly&loading=async&libraries=places&callback=${callbackName}`;
-
-    script.async = true;
-
-    script.onerror = () => {
-      googleMapsPromise = null;
-      delete window[callbackName];
-
-      reject(
-        new Error(
-          'Google Maps JavaScript failed to load. Check the browser API key.'
-        )
-      );
-    };
-
-    document.head.appendChild(script);
-  });
-
-  return googleMapsPromise;
-}
+import { centralNow } from '../lib/bookingTiming';
 
 /* ADDRESS AUTOCOMPLETE */
 
 function AddressInput({
+  id,
   label,
   placeholder,
   value,
@@ -101,545 +21,51 @@ function AddressInput({
   placesReady,
   onPlacesError,
   t = (text) => text,
-  locale = "en",
   locationBias,
   onAddressFocus,
 }) {
-  const [suggestions, setSuggestions] = useState([]);
-  const [open, setOpen] = useState(false);
-  const [sessionToken, setSessionToken] = useState(null);
-
-  const requestId = useRef(0);
-  const skipNextSearch = useRef(false);
-
-  useEffect(() => {
-    if (skipNextSearch.current) {
-      skipNextSearch.current = false;
-      setSuggestions([]);
-      setOpen(false);
-      return;
-    }
-
-    if (!placesReady || value.trim().length < 3) {
-      setSuggestions([]);
-      setOpen(false);
-      return;
-    }
-
-    const timer = setTimeout(async () => {
-      const id = ++requestId.current;
-
-      try {
-        const placesLibrary =
-          await window.google.maps.importLibrary('places');
-
-        const {
-          AutocompleteSuggestion,
-          AutocompleteSessionToken,
-        } = placesLibrary;
-
-        if (!AutocompleteSuggestion) {
-          throw new Error(
-            'Google Places autocomplete is unavailable.'
-          );
-        }
-
-        let token = sessionToken;
-
-        if (!token && AutocompleteSessionToken) {
-          token = new AutocompleteSessionToken();
-          setSessionToken(token);
-        }
-
-        const request = {
-          input: value.trim(),
-          includedRegionCodes: ['us'],
-          language: "en",
-          region: "us",
-          ...(locationBias ? { locationBias } : {}),
-        };
-
-        if (token) {
-          request.sessionToken = token;
-        }
-
-        const response =
-          await AutocompleteSuggestion.fetchAutocompleteSuggestions(
-            request
-          );
-
-        if (id !== requestId.current) return;
-
-        const results = response?.suggestions || [];
-
-        const items = results
-          .map((item) => item.placePrediction)
-          .filter(Boolean)
-          .slice(0, 6)
-          .map((prediction) => ({
-            text: prediction.text?.toString?.() || '',
-            prediction,
-          }))
-          .filter((item) => item.text);
-
-        setSuggestions(items);
-        setOpen(items.length > 0);
-        onPlacesError('');
-      } catch (error) {
-        console.error('Google Places error:', error);
-
-        setSuggestions([]);
-        setOpen(false);
-
-        onPlacesError(
-          locale === "es" ? t("Google address suggestions could not load.") : error?.message || "Google address suggestions could not load."
-        );
-      }
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [value, placesReady, sessionToken, onPlacesError, locale, locationBias]);
-
-  function choose(item) {
-    requestId.current += 1;
-    skipNextSearch.current = true;
-
-    setSuggestions([]);
-    setOpen(false);
-    setSessionToken(null);
-
-    onChange(item.text);
-  }
+  const { inputProps, listProps, onFieldBlur } = useAddressSuggestions({
+    id,
+    value, ready: placesReady, locationBias, onChange, onError: onPlacesError,
+    errorText: t("Google address suggestions could not load."),
+  });
 
   return (
-    <div className="addressField">
-      <label>{label}</label>
+    <div className="addressField" onBlur={onFieldBlur}>
+      <label id={id + '-label'} htmlFor={id}>{label}</label>
 
       <input
+        id={id}
         value={value}
-        onChange={(e) => {
-          onChange(e.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => {
-          onAddressFocus?.();
-          if (suggestions.length > 0) {
-            setOpen(true);
-          }
-        }}
-        onBlur={() => {
-          setTimeout(() => setOpen(false), 150);
-        }}
+        {...inputProps}
+        onFocus={onAddressFocus}
         placeholder={placeholder}
         maxLength={500}
         required
         autoComplete="off"
       />
 
-      {open && suggestions.length > 0 && (
-        <div
-          className="addressSuggestions"
-          role="listbox"
-        >
-          {suggestions.map((item, index) => (
-            <button
-              key={`${item.text}-${index}`}
-              type="button"
-              className="addressSuggestion"
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => choose(item)}
-            >
-              <span>{item.text}</span>
-            </button>
-          ))}
-
-          <div className="googleAttribution">
-            Powered by Google
-          </div>
-        </div>
-      )}
+      <AddressSuggestions {...listProps} />
     </div>
   );
 }
 
-/* MAIN PAGE */
-
-export default function TowBooking({ locale = "en" }) {
-  const isSpanish = locale === "es";
-  const t = (text) => isSpanish ? (SPANISH[text] || text) : text;
-  const [languageHref, setLanguageHref] = useState(isSpanish ? "/" : "/es");
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    setLanguageHref(`${isSpanish ? "/" : "/es"}${window.location.search}`);
-  }, [locale, isSpanish]);
-  const [locationBias, setLocationBias] = useState(null);
-  const locationRequested = useRef(false);
-
-  function requestLocationOnce() {
-    if (locationRequested.current || !navigator.geolocation) return;
-    locationRequested.current = true;
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        setLocationBias({
-          center: { lat: coords.latitude, lng: coords.longitude },
-          radius: 30000,
-        });
-      },
-      () => {
-        // Keep address entry available; Google retains its default IP bias.
-      },
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
-    );
-  }
-
-  const [leadSource, setLeadSource] = useState('Direct');
-  const [pickup, setPickup] = useState('');
-  const [dropoff, setDropoff] = useState('');
-  const [pickupPin, setPickupPin] = useState(null);
-  const [draftPin, setDraftPin] = useState(null);
-  const [pinAccuracy, setPinAccuracy] = useState(null);
-  const [pinBusy, setPinBusy] = useState(false);
-  const [pinError, setPinError] = useState('');
-
-  function locatePickup() {
-    setPinError('');
-    if (!navigator.geolocation) {
-      setPinError(isSpanish ? 'Tu navegador no permite obtener la ubicación. Escribe una dirección o un punto de referencia.' : 'Location is unavailable in this browser. Enter an address or landmark instead.');
-      return;
-    }
-    setPinBusy(true);
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        setDraftPin({ lat: coords.latitude, lng: coords.longitude });
-        setPinAccuracy(Math.round(coords.accuracy));
-        setLocationBias({ center: { lat: coords.latitude, lng: coords.longitude }, radius: 30000 });
-        setRoute(null);
-        setShowQuote(false);
-        setPinBusy(false);
-      },
-      (error) => {
-        setPinBusy(false);
-        setPinError(isSpanish
-          ? (error.code === 1 ? 'Permite el acceso a tu ubicación o escribe una dirección.' : 'No se pudo obtener tu ubicación. Inténtalo de nuevo o escribe una dirección.')
-          : (error.code === 1 ? 'Allow location access or type an address instead.' : 'Could not get your location. Try again or type an address.'));
-      },
-      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
-    );
-  }
-
-  function confirmPickupPin() {
-    setPickupPin(draftPin);
-    setPickup(`GPS: ${draftPin.lat.toFixed(6)}, ${draftPin.lng.toFixed(6)}`);
-    setDraftPin(null);
-    setRoute(null);
-    setShowQuote(false);
-  }
-
-  const [vehicle, setVehicle] = useState('Sedan');
-  const [rolls, setRolls] = useState('Yes');
-
-  const [timing, setTiming] = useState('ASAP');
-  const [scheduledDate, setScheduledDate] = useState('');
-  const [scheduledTime, setScheduledTime] = useState('');
-  const serverClockOffset = useRef(0);
-  const [asapAfterHours, setAsapAfterHours] = useState(() => {
-    const current = centralNow();
-    return isAfterHoursCentral(current.date, current.time);
-  });
-
-  function currentAsapHours() {
-    const current = centralNow(new Date(Date.now() + serverClockOffset.current));
-    return isAfterHoursCentral(current.date, current.time);
-  }
-
-  function priceChangeMessage(total) {
-    return isSpanish
-      ? `Cambió el horario de servicio. Tu precio actualizado es $${total}. Revisa el importe y pulsa SOLICITAR MI GRÚA otra vez para confirmarlo. Todavía no se ha enviado la solicitud.`
-      : `Service hours changed. Your updated price is $${total}. Review it and press REQUEST MY TOW again to confirm. Your request has not been sent yet.`;
-  }
-
-  const [route, setRoute] = useState(null);
-  const [routeError, setRouteError] = useState('');
-  const [loadingRoute, setLoadingRoute] = useState(false);
-
-  const [showQuote, setShowQuote] = useState(false);
-  const [booked, setBooked] = useState(false);
-  const [requestSubmitted, setRequestSubmitted] = useState(false);
-  const [sendingRequest, setSendingRequest] = useState(false);
-  const [requestError, setRequestError] = useState('');
-
-  const [customerName, setCustomerName] = useState('');
-  const [customerPhone, setCustomerPhone] = useState('');
-  const [smsConsent, setSmsConsent] = useState(false);
-  const [vehicleDetails, setVehicleDetails] = useState('');
-
-  const [placesReady, setPlacesReady] = useState(false);
-  const [placesError, setPlacesError] = useState('');
-useEffect(() => {
-  const params = new URLSearchParams(window.location.search);
-  const ref = params.get('ref');
-  const partner = ref && Object.hasOwn(REFERRAL_PARTNERS, ref) ? REFERRAL_PARTNERS[ref] : null;
-  const storageKey = 'towReferralVisit';
-  let source = partner || 'Direct';
-
-  // Retire the old permanent attribution, including previously saved test links.
-  try { window.localStorage.removeItem('towReferralSource'); } catch {}
-
-  try {
-    const now = Date.now();
-    const navigationType = window.performance.getEntriesByType('navigation')[0]?.type;
-    let internalNavigation = false;
-    try { internalNavigation = new URL(document.referrer).origin === window.location.origin; } catch {}
-    const continuingVisit = internalNavigation || navigationType === 'reload' || navigationType === 'back_forward';
-
-    if (partner) {
-      window.sessionStorage.setItem(storageKey, JSON.stringify({ ref, expiresAt: now + 30 * 60 * 1000 }));
-    } else if (!params.has('ref') && continuingVisit) {
-      const saved = JSON.parse(window.sessionStorage.getItem(storageKey) || 'null');
-      if (saved && Object.hasOwn(REFERRAL_PARTNERS, saved.ref) && Number.isFinite(saved.expiresAt) && saved.expiresAt > now) {
-        source = REFERRAL_PARTNERS[saved.ref];
-      } else {
-        window.sessionStorage.removeItem(storageKey);
-      }
-    } else {
-      window.sessionStorage.removeItem(storageKey);
-    }
-  } catch {
-    // Booking still works when browser storage is unavailable or contains invalid data.
-    try { window.sessionStorage.removeItem(storageKey); } catch {}
-  }
-  setLeadSource(source);
-}, []);
-  useEffect(() => {
-    let active = true;
-
-    const key =
-      process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-
-    if (!key) {
-      setPlacesError(
-        t("Address suggestions are not configured yet.")
-      );
-
-      return;
-    }
-
-    async function startGoogle() {
-      try {
-        const google = await loadGoogleMaps(key);
-
-        await google.maps.importLibrary('places');
-
-        if (!active) return;
-
-        setPlacesReady(true);
-        setPlacesError('');
-      } catch (error) {
-        console.error(
-          'Google Maps initialization error:',
-          error
-        );
-
-        if (!active) return;
-
-        setPlacesReady(false);
-
-        setPlacesError(
-          locale === "es" ? t("Google address suggestions could not load.") : error?.message || "Google address suggestions could not load."
-        );
-      }
-    }
-
-    startGoogle();
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  const afterHours = timing === 'Schedule for later'
-    ? isAfterHoursCentral(scheduledDate, scheduledTime)
-    : asapAfterHours;
-
-  const quote = useMemo(() => calculateTowPrice({
-    billedMiles: route?.billedMiles, vehicle, rolls, afterHours,
-  }), [route, vehicle, rolls, afterHours]);
-
-  function bookingInput() {
-    return {
-      locale, customerName, customerPhone, vehicleDetails, pickup,
-      pickupCoordinates: pickupPin, destination: dropoff, total: quote,
-      miles: route?.exactMiles, vehicleType: vehicle, rolls,
-      nonRolling: rolls === 'No', timing, smsConsent, leadSource,
-      quotedAfterHours: afterHours,
-      scheduledDate: timing === 'ASAP' ? '' : scheduledDate,
-      scheduledTime: timing === 'ASAP' ? '' : scheduledTime,
-      timeZone: 'America/Chicago',
-      when: timing === 'ASAP' ? 'ASAP' : `${scheduledDate} ${scheduledTime}`,
-    };
-  }
-
-  function checkBooking(requireContact) {
-    return validateBooking(bookingInput(), { requireContact }).booking;
-  }
-
-  function bookingEvent(name) {
-    trackEvent(name, { language: locale, timing, vehicle, leadSource });
-  }
-
-  async function getQuote(e) {
-    e.preventDefault();
-
-    setRouteError('');
-    setBooked(false);
-    setRequestSubmitted(false);
-    setShowQuote(false);
-
-    try {
-      checkBooking(false);
-    } catch (error) {
-      setRouteError(error instanceof BookingValidationError ? validationMessage(error, locale) : error.message);
-      return;
-    }
-
-    if (draftPin) {
-      setRouteError(isSpanish ? 'Confirma el pin de recogida antes de cotizar.' : 'Confirm your pickup pin before getting a quote.');
-      return;
-    }
-
-    bookingEvent('quote_request');
-    setLoadingRoute(true);
-
-    try {
-      const response = await fetch(
-        '/api/route-distance',
-        {
-          method: 'POST',
-
-          headers: {
-            'Content-Type':
-              'application/json',
-          },
-
-          body: JSON.stringify({
-            locale,
-            origin: pickup,
-            originCoordinates: pickupPin,
-            destination: dropoff,
-          }),
-        }
-      );
-
-      const data =
-        await response.json();
-
-      if (!response.ok) {
-        if (data.errorCode === 'pickup_hours_changed' && typeof data.afterHours === 'boolean') {
-          const serverTime = Date.parse(data.evaluatedAt);
-          if (Number.isFinite(serverTime)) serverClockOffset.current = serverTime - Date.now();
-          setAsapAfterHours(data.afterHours);
-          const updatedTotal = calculateTowPrice({ billedMiles: route?.billedMiles, vehicle, rolls, afterHours: data.afterHours });
-          setRequestError(priceChangeMessage(updatedTotal));
-          return;
-        }
-        if (data.errorCode) {
-          bookingEvent('quote_error');
-          setRouteError(data.error);
-          return;
-        }
-        throw new Error(
-          data.error ||
-            'Could not calculate route.'
-        );
-      }
-
-      setRoute(data);
-      if (timing === 'ASAP') setAsapAfterHours(currentAsapHours());
-      setShowQuote(true);
-      bookingEvent('quote_view');
-    } catch (error) {
-      bookingEvent('quote_error');
-      setRouteError(
-        isSpanish ? t(error?.message) === error?.message ? t("Could not calculate route.") : t(error?.message) : error?.message || "Could not calculate route."
-      );
-    } finally {
-      setLoadingRoute(false);
-    }
-  }
-
-  async function submitTowRequest(e) {
-    e.preventDefault();
-    setRequestError('');
-    let validatedBooking;
-    try {
-      validatedBooking = checkBooking(true);
-    } catch (error) {
-      setRequestError(error instanceof BookingValidationError ? validationMessage(error, locale) : error.message);
-      return;
-    }
-    if (timing === 'ASAP') {
-      const freshAfterHours = currentAsapHours();
-      const review = reviewTowPrice(quote, {
-        billedMiles: route?.billedMiles, vehicle, rolls, afterHours: freshAfterHours,
-      });
-      setAsapAfterHours(freshAfterHours);
-      if (review.needsConfirmation) {
-        setRequestError(priceChangeMessage(review.total));
-        return;
-      }
-      validatedBooking.quotedAfterHours = freshAfterHours;
-    }
-    bookingEvent('booking_attempt');
-    setSendingRequest(true);
-
-    try {
-      const response = await fetch('/api/send-tow-request', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(validatedBooking),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        if (data.errorCode === 'pickup_hours_changed' && typeof data.afterHours === 'boolean') {
-          const serverTime = Date.parse(data.evaluatedAt);
-          if (Number.isFinite(serverTime)) serverClockOffset.current = serverTime - Date.now();
-          setAsapAfterHours(data.afterHours);
-          const updatedTotal = calculateTowPrice({ billedMiles: route?.billedMiles, vehicle, rolls, afterHours: data.afterHours });
-          setRequestError(priceChangeMessage(updatedTotal));
-          return;
-        }
-        if (data.errorCode) {
-          bookingEvent('booking_error');
-          setRequestError(data.error);
-          return;
-        }
-        throw new Error(
-          data.error || 'Could not send your tow request.'
-        );
-      }
-      bookingEvent('generate_lead');
-try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag) {
-  window.gtag('event', 'conversion', {
-    send_to: 'AW-18487849737/r7DCCNP3jY0dEInm2O9E',
-    value: 1.0,
-    currency: 'USD',
-  });
-} } catch { /* Advertising measurement must not interrupt the confirmation. */ }
-      setRequestSubmitted(true);
-    } catch (error) {
-      bookingEvent('booking_error');
-      console.error('Tow request submission error:', error);
-      setRequestError(
-        isSpanish ? t("Could not send your tow request. Please try again.") : error?.message || "Could not send your tow request. Please try again."
-      );
-    } finally {
-      setSendingRequest(false);
-    }
-  }
+export default function TowBooking({ locale, booking, focusProps }) {
+  const {
+    isSpanish, t, languageHref,
+    locationBias, requestLocationOnce, placesReady, placesError, setPlacesError,
+    pickup, changePickup, dropoff, changeDropoff,
+    pickupPin, draftPin, setDraftPin, pinAccuracy, pinBusy, pinError,
+    locatePickup, confirmPickupPin, editPin,
+    vehicle, setVehicle, rolls, setRolls,
+    timing, setTiming, scheduledDate, setScheduledDate, scheduledTime, setScheduledTime,
+    changeSchedule, repeatedHour, occurrence, changeOccurrence, pickupLabel,
+    afterHours, route, routeError, loadingRoute, getQuote, showQuote, quote,
+    booked, setBooked, startBooking, submitTowRequest, startAnother,
+    sendingRequest, requestSubmitted, requestError,
+    customerName, setCustomerName, customerPhone, setCustomerPhone,
+    vehicleDetails, setVehicleDetails, smsConsent, setSmsConsent,
+  } = booking;
 
   return (
     <main lang={locale}>
@@ -664,11 +90,13 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
       <section className="hero">
         <div className="heroCopy">
-<div className="heroFleet heroFleetDesktop">  <img
-    src="/tow-truck-fleet.png"
-    alt="Local Tow Truck On Demand fleet"
-  />
-</div>
+          <div className="heroFleet heroFleetDesktop">
+            <picture>
+              {/* Match the hidden layout even before hydration or after rotation. */}
+              <source media="(max-width: 700px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
+              <img src="/tow-truck-fleet.png" alt="Local Tow Truck On Demand fleet" />
+            </picture>
+          </div>
         <div className="eyebrow">{t("SERVING DFW & SURROUNDING AREAS")}</div>
 
           <h1>{isSpanish ? t("Need a tow?") : "Fort Worth & DFW towing"}</h1>
@@ -682,7 +110,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
           </div>
         </div>
 
-        <div className="bookingCard" id="booking">
+        <div className="bookingCard" id="booking" {...focusProps}>
 
           {!booked ? (
             <form onSubmit={getQuote}>
@@ -690,23 +118,16 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
               <div className="stepTitle">{t("Get your towing price")}</div>
 
               <AddressInput
+                id="tow-pickup"
                 onAddressFocus={requestLocationOnce}
                 locationBias={locationBias}
                 t={t}
-                locale={locale}
                 label={t("Pickup location")}
                 placeholder={t("Start typing the pickup address")}
                 value={pickup}
                 placesReady={placesReady}
                 onPlacesError={setPlacesError}
-                onChange={(value) => {
-                  setPickup(value);
-                  setPickupPin(null);
-                  setDraftPin(null);
-                  setPinError('');
-                  setRoute(null);
-                  setShowQuote(false);
-                }}
+                onChange={changePickup}
               />
 
               <div style={{ margin: '8px 0 18px' }}>
@@ -732,26 +153,22 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 {pickupPin && !draftPin && (
                   <p role="status">
                     {isSpanish ? 'Pin de recogida confirmado.' : 'Pickup pin confirmed.'}{' '}
-                    <button type="button" onClick={() => { setDraftPin(pickupPin); setRoute(null); setShowQuote(false); }} style={{ display: 'inline', padding: 0, margin: 0, border: 0, background: 'transparent', color: '#0759cc', fontSize: 'inherit', fontWeight: 400, textDecoration: 'underline', cursor: 'pointer' }}>{isSpanish ? 'Ajustar pin' : 'Adjust pin'}</button>
+                    <button type="button" onClick={editPin} style={{ display: 'inline', padding: 0, margin: 0, border: 0, background: 'transparent', color: '#0759cc', fontSize: 'inherit', fontWeight: 400, textDecoration: 'underline', cursor: 'pointer' }}>{isSpanish ? 'Ajustar pin' : 'Adjust pin'}</button>
                   </p>
                 )}
               </div>
 
               <AddressInput
+                id="tow-destination"
                 onAddressFocus={requestLocationOnce}
                 locationBias={locationBias}
                 t={t}
-                locale={locale}
                 label={t("Drop-off location")}
                 placeholder={t("Start typing the destination")}
                 value={dropoff}
                 placesReady={placesReady}
                 onPlacesError={setPlacesError}
-                onChange={(value) => {
-                  setDropoff(value);
-                  setRoute(null);
-                  setShowQuote(false);
-                }}
+                onChange={changeDropoff}
               />
 
               {placesError && (
@@ -764,9 +181,10 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
               <div className="twoCol">
 
                 <div>
-                  <label>{t("Vehicle type")}</label>
+                  <label htmlFor="tow-vehicle">{t("Vehicle type")}</label>
 
                   <select
+                    id="tow-vehicle"
                     required
                     value={vehicle}
                     onChange={(e) =>
@@ -782,9 +200,10 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 </div>
 
                 <div>
-                  <label>{t("Does it roll?")}</label>
+                  <label htmlFor="tow-rolls">{t("Does it roll?")}</label>
 
                   <select
+                    id="tow-rolls"
                     value={rolls}
                     onChange={(e) =>
                       setRolls(
@@ -799,15 +218,12 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
               </div>
 
-              <label>{t("When?")}</label>
+              <label htmlFor="tow-timing">{t("When?")}</label>
 
               <select
+                id="tow-timing"
                 value={timing}
-                onChange={(e) =>
-                  setTiming(
-                    e.target.value
-                  )
-                }
+                onChange={e => changeSchedule(setTiming, e.target.value)}
               >
                 <option value="ASAP">{t("ASAP")}</option>
                 <option value="Schedule for later">{t("Schedule for later")}</option>
@@ -818,47 +234,46 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 <div className="twoCol scheduleRow">
 
                   <div>
-                    <label>{t("Pickup date")}</label>
+                    <label htmlFor="tow-date">{t("Pickup date")}</label>
 
                     <input
+                      id="tow-date"
                       type="date"
                       required
                       min={centralNow().date}
                       value={
                         scheduledDate
                       }
-                      onChange={(e) =>
-                        setScheduledDate(
-                          e.target.value
-                        )
-                      }
+                      onChange={e => changeSchedule(setScheduledDate, e.target.value)}
                     />
                   </div>
 
                   <div>
-                    <label>{isSpanish ? "Hora de recogida (hora del centro)" : "Pickup time (Central Time)"}</label>
+                    <label htmlFor="tow-time">{isSpanish ? "Hora de recogida (hora del centro)" : "Pickup time (Central Time)"}</label>
 
                     <input
+                      id="tow-time"
                       type="time"
                       required
                       value={
                         scheduledTime
                       }
-                      onChange={(e) =>
-                        setScheduledTime(
-                          e.target.value
-                        )
-                      }
+                      onChange={e => changeSchedule(setScheduledTime, e.target.value)}
                     />
                   </div>
 
                 </div>
               )}
 
+              {repeatedHour && (
+                <RepeatedPickupTime isSpanish={isSpanish} value={occurrence}
+                  onChange={changeOccurrence} />
+              )}
+
               <button
                 className="primary"
                 type="submit"
-                disabled={loadingRoute}
+                disabled={loadingRoute || pinBusy}
               >
                 {loadingRoute
                   ? t("CALCULATING ROUTE...")
@@ -908,17 +323,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                       <button
                         className="bookButton"
                         type="button"
-                        onClick={() => {
-                          try {
-                            checkBooking(false);
-                          } catch (error) {
-                            setRouteError(error instanceof BookingValidationError ? validationMessage(error, locale) : error.message);
-                            return;
-                          }
-                          setRequestSubmitted(false);
-                          setBooked(true);
-                          bookingEvent('booking_start');
-                        }}
+                        onClick={startBooking}
                       >{t("BOOK THIS TOW")}</button>
 
                     </div>
@@ -1023,7 +428,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
             <form onSubmit={submitTowRequest}>
 
-              <div className="stepTitle">{t("Almost done")}</div>
+              <div className="stepTitle" role="heading" aria-level="2" tabIndex={-1}>{t("Almost done")}</div>
 
               <div className="quoteBox">
                 <div>
@@ -1039,7 +444,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
                 <div>
                   <span>{isSpanish ? 'Recogida solicitada · hora del centro' : 'Requested pickup · Central Time'}</span>
-                  <strong>{timing === 'ASAP' ? t('ASAP') : `${scheduledDate} ${scheduledTime}`}</strong>
+                  <strong>{pickupLabel}</strong>
                 </div>
 
                 <div>
@@ -1058,9 +463,10 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
               </div>
 
-              <label>{t("Name")}</label>
+              <label htmlFor="tow-name">{t("Name")}</label>
 
               <input
+                id="tow-name"
                 type="text"
                 maxLength={100}
                 value={customerName}
@@ -1074,9 +480,10 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 required
               />
 
-              <label>{t("Phone number")}</label>
+              <label htmlFor="tow-phone">{t("Phone number")}</label>
 
               <input
+                id="tow-phone"
                 type="tel"
                 maxLength={40}
                 value={customerPhone}
@@ -1090,9 +497,10 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 required
               />
 
-              <label>{t("Vehicle make & model")}</label>
+              <label htmlFor="tow-model">{t("Vehicle make & model")}</label>
 
               <input
+                id="tow-model"
                 type="text"
                 maxLength={200}
                 value={vehicleDetails}
@@ -1155,7 +563,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                 ✓
               </div>
 
-              <h2>{t("Tow request received")}</h2>
+              <h2 tabIndex={-1}>{t("Tow request received")}</h2>
 
               <p>{t("We’ll contact you to confirm availability and pickup time before dispatch.")}</p>
 
@@ -1165,9 +573,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
                   <span>{isSpanish ? 'Horario · hora del centro' : 'Timing · Central Time'}</span>
 
                   <strong>
-                    {timing === 'ASAP'
-                      ? t("ASAP")
-                      : `${scheduledDate} ${scheduledTime}`}
+                    {pickupLabel}
                   </strong>
                 </div>
 
@@ -1241,24 +647,7 @@ try { if (!isTrackingExcluded() && typeof window !== 'undefined' && window.gtag)
 
               <button
                 className="primary"
-                onClick={() => {
-                  setBooked(false);
-                  setRequestSubmitted(false);
-                  setShowQuote(false);
-                  setRoute(null);
-
-                  setPickup('');
-                  setPickupPin(null);
-                  setDraftPin(null);
-                  setPinAccuracy(null);
-                  setPinError('');
-                  setDropoff('');
-
-                  setCustomerName('');
-                  setCustomerPhone('');
-                  setSmsConsent(false);
-                  setVehicleDetails('');
-                }}
+                onClick={startAnother}
               >{t("START ANOTHER")}</button>
 
             </div>

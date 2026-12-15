@@ -75,7 +75,7 @@ export const SPANISH = {
   "Could not calculate route.": "No se pudo calcular la ruta. Inténtalo de nuevo o llámanos.",
   "Could not send your tow request.": "No se pudo enviar tu solicitud. Inténtalo de nuevo o llámanos.",
   "Could not send your tow request. Please try again.": "No se pudo enviar tu solicitud. Inténtalo de nuevo o llámanos.",
-  "Address suggestions are not configured yet.": "Las sugerencias de direcciones no están disponibles. Puedes escribir la dirección completa.",
+  "Address suggestions are unavailable. You can type the full address.": "Las sugerencias de direcciones no están disponibles. Puedes escribir la dirección completa.",
   "Google address suggestions could not load.": "No se pudieron cargar las sugerencias. Puedes escribir la dirección completa.",
   "We could not verify your pickup address. Please try again or call us.": "No pudimos verificar la dirección de recogida. Inténtalo de nuevo o llámanos.",
   "Sorry, we currently accept towing requests with pickup locations in Texas only.": "Por el momento solo aceptamos solicitudes con recogida en Texas.",

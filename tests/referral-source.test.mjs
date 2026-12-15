@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const component = await readFile(new URL('../app/components/TowBooking.js', import.meta.url), 'utf8');
+const component = await readFile(new URL('../app/components/useTowBooking.js', import.meta.url), 'utf8');
 const partners = component.match(/const REFERRAL_PARTNERS = (\{[\s\S]*?\});/)[1];
 const effect = component.match(/useEffect\(\(\) => \{\n  const params = new URLSearchParams\(window.location.search\);([\s\S]*?)\n\}, \[\]\);/)[0];
 const run = new Function('window', 'document', 'useEffect', 'setLeadSource', `const REFERRAL_PARTNERS = ${partners}; ${effect}`);

@@ -1,3 +1,5 @@
+import { escapeHtml, subjectName } from '../../lib/dispatchText.mjs';
+import { dispatchOnce } from '../../lib/dispatchOnce.mjs';
 import { sendReceipt } from '../../lib/bookingSms.mjs';
 import { BookingValidationError, validateBooking, validationMessage } from '../../lib/bookingValidation';
 import { after, NextResponse } from "next/server";
@@ -57,28 +59,16 @@ export async function POST(request) {
     const nonRolling = body.nonRolling;
     const afterHours = requestedTiming.afterHours;
     const subjectPrefix = requestedTiming.subject;
-    const customerLabel = String(customerName || customerPhone || 'Customer').replace(/[\r\n]/g, ' ').slice(0, 100);
+    const customerLabel = subjectName(customerName || customerPhone || 'Customer');
 
     const hasPin = pickupCoordinates != null;
     const validPin = hasPin && typeof pickupCoordinates.lat === 'number' && typeof pickupCoordinates.lng === 'number' && Number.isFinite(pickupCoordinates.lat) && Number.isFinite(pickupCoordinates.lng) && Math.abs(pickupCoordinates.lat) <= 90 && Math.abs(pickupCoordinates.lng) <= 180;
     if (hasPin && !validPin) return NextResponse.json({ error: 'Invalid pickup coordinates.' }, { status: 400 });
-    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
     const mapsLink = validPin ? `https://www.google.com/maps/search/?api=1&query=${pickupCoordinates.lat},${pickupCoordinates.lng}` : null;
 
-    if (!process.env.RESEND_API_KEY) {
-      console.error("RESEND_API_KEY is missing");
-      return NextResponse.json(
-        { error: "Email service is not configured." },
-        { status: 500 }
-      );
-    }
-
-    if (!process.env.TOW_REQUEST_EMAIL) {
-      console.error("TOW_REQUEST_EMAIL is missing");
-      return NextResponse.json(
-        { error: "Tow request email is not configured." },
-        { status: 500 }
-      );
+    if (!process.env.RESEND_API_KEY || !process.env.TOW_REQUEST_EMAIL) {
+      console.error('Tow request email configuration is missing.');
+      return NextResponse.json({ error: 'Unable to send tow notification.' }, { status: 500 });
     }
 
     const emailHtml = `
@@ -91,7 +81,7 @@ export async function POST(request) {
         </div>
 
         <p style="font-size: 20px; font-weight: bold;">
-          Quote: $${total ?? "N/A"}
+          Quote: $${escapeHtml(total ?? "N/A")}
         </p>
 
         <hr />
@@ -101,24 +91,24 @@ export async function POST(request) {
 
         <p>
           <strong>Name:</strong>
-          ${customerName || "Not provided"}
+          ${escapeHtml(customerName || "Not provided")}
         </p>
 
         <p>
           <strong>Phone:</strong>
-          ${customerPhone || "Not provided"}
+          ${escapeHtml(customerPhone || "Not provided")}
         </p>
 
         <h2>Vehicle</h2>
 
         <p>
           <strong>Vehicle:</strong>
-          ${vehicleDetails || "Not provided"}
+          ${escapeHtml(vehicleDetails || "Not provided")}
         </p>
 
         <p>
           <strong>Vehicle Type:</strong>
-          ${vehicleType || "Not provided"}
+          ${escapeHtml(vehicleType || "Not provided")}
         </p>
 
         <p>
@@ -138,12 +128,12 @@ export async function POST(request) {
 
         <p>
           <strong>Destination:</strong><br />
-          ${destination || "Not provided"}
+          ${escapeHtml(destination || "Not provided")}
         </p>
 
         <p>
           <strong>Distance:</strong>
-          ${miles ?? "N/A"} miles
+          ${escapeHtml(miles ?? "N/A")} miles
         </p>
 
         <h2>Requested Pickup</h2>
@@ -156,7 +146,7 @@ export async function POST(request) {
 
        <p>
   <strong>Lead Source:</strong>
-  ${leadSource || "Direct"}
+  ${escapeHtml(leadSource || "Direct")}
 </p>
 <hr />
 
@@ -166,49 +156,44 @@ export async function POST(request) {
       </div>
     `;
 
-    const resendResponse = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-       from: "TowTruckOnDemand <notifications@towtruckondemand.com>",
-to: [process.env.TOW_REQUEST_EMAIL],
-        subject: `[${subjectPrefix}] New Tow Request - ${customerLabel}`,
-        html: emailHtml,
-      }),
-    });
-
-    const resendData = await resendResponse.json();
-
-    if (!resendResponse.ok) {
-      console.error("Resend error:", resendData);
-
-      return NextResponse.json(
-        {
-          error: "Unable to send tow notification.",
-          details: resendData,
+    return await dispatchOnce(request, 'tow', rawBody, async retryHeaders => {
+      const resendResponse = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          ...retryHeaders,
+          Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+          "Content-Type": "application/json",
         },
-        { status: 500 }
-      );
-    }
+        body: JSON.stringify({
+          from: "TowTruckOnDemand <notifications@towtruckondemand.com>",
+          to: [process.env.TOW_REQUEST_EMAIL],
+          subject: `[${subjectPrefix}] New Tow Request - ${customerLabel}`,
+          html: emailHtml,
+        }),
+      });
 
-    if (body.smsConsent) {
-      try {
-        after(() => sendReceipt(body));
-      } catch {
-        console.warn('Could not schedule booking SMS');
+      if (!resendResponse.ok) {
+        console.error('Tow request email failed:', resendResponse.status);
+        return NextResponse.json({ error: 'Unable to send tow notification.' }, { status: 500 });
       }
-    }
+      const resendData = await resendResponse.json();
 
-    return NextResponse.json({
-      success: true,
-      message: "Tow request sent successfully.",
-      emailId: resendData.id,
+      if (body.smsConsent) {
+        try {
+          after(() => sendReceipt(body));
+        } catch {
+          console.warn('Could not schedule booking SMS');
+        }
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: "Tow request sent successfully.",
+        emailId: resendData.id,
+      });
     });
-  } catch (error) {
-    console.error("Tow request error:", error);
+  } catch {
+    console.error('Tow request processing failed.');
 
     return NextResponse.json(
       { error: "Unable to process tow request." },
