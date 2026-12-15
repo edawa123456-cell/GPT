@@ -513,7 +513,7 @@
     .ttodDesktopRefresh .hero .bookingCard .stepTitle { font-size: 25px; }
   }
   .ttodDesktopRefresh .hero .bookingCard form > .twoCol:not(.scheduleRow) {
-    grid-template-columns: minmax(0,1fr);
+    grid-template-columns: minmax(0,1.12fr) minmax(0,1fr);
     gap: 11px;
   }
   .ttodDesktopRefresh .hero .bookingCard form > .twoCol > div { width: 100%; }

@@ -204,7 +204,6 @@
   .ttodDesktopRefresh .hero .trustRow > span:first-child { padding-left: 0; }
   .ttodDesktopRefresh .hero .trustRow > span:last-child { padding-right: 0; }
   .ttodDesktopRefresh .hero .bookingCard {
-    top: -18px;
     width: 100%;
     max-width: 535px;
     margin: 0;
@@ -225,6 +224,12 @@
     letter-spacing: -1px;
     line-height: 1.18;
     color: #15273E;
+  }
+  .ttodDesktopRefresh .hero .bookingCard:has(#tow-vehicle) {
+    padding-block: 21px;
+  }
+  .ttodDesktopRefresh .hero .bookingCard:has(#tow-vehicle) .stepTitle {
+    margin-bottom: 16px;
   }
   .ttodDesktopRefresh .hero .bookingCard .ttodInputShell > input:focus, .ttodDesktopRefresh .hero .bookingCard .ttodSelectShell > select:focus {
     border-color: #1769E0;
