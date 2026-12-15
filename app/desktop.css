@@ -543,12 +543,12 @@
     justify-content: center;
     gap: 7px;
   }
-  .ttodDesktopRefresh .brand { padding-right: 23px; border-right: 1px solid #d8dfe7; }
+  .ttodDesktopRefresh .brand { padding-right: 24px; }
   .ttodDesktopRefresh .nav .languageLink .ttodHeaderIcon { color: #141a22; }
   .ttodDesktopRefresh .nav .callLink:last-child .ttodHeaderIcon { fill: #fff; }
   .ttodDesktopRefresh .nav .callLink:last-child { white-space: nowrap; }
   @media (max-width:1300px) {
-    .ttodDesktopRefresh .brand { padding-right: 12px; }
+    .ttodDesktopRefresh .brand { padding-right: 13px; }
     .ttodDesktopRefresh .ttodHeaderIcon { width: 14px; height: 14px; }
   }
   .ttodDesktopRefresh .hero {
