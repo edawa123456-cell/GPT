@@ -20,6 +20,15 @@ export default function ResponsiveTowBooking({ initialMobile = false, locale = '
   const booking = useTowBooking(locale);
   const View = mobile ? LegacyMobileTowBooking : TowBooking;
   const { t, requestSubmitted, booked, showQuote, quote } = booking;
+  // Both server-rendered variants use the same narrow-screen copy before hydration.
+  const phoneIntro = {
+    headline: locale === 'es'
+      ? <>¿Necesitas grúa? <span>Conoce tu precio.</span></>
+      : <>Need a Tow? <span>Know Your Price.</span></>,
+    description: locale === 'es'
+      ? 'Cotiza al instante sin dar tu número de teléfono.'
+      : 'Get an instant quote. No phone number required.',
+  };
   const stage = requestSubmitted ? 'receipt' : booking.sendingRequest ? 'sending'
     : booked ? 'checkout' : booking.loadingRoute ? 'calculating'
     : showQuote && quote != null ? 'quoted' : 'initial';
@@ -39,7 +48,7 @@ export default function ResponsiveTowBooking({ initialMobile = false, locale = '
 
   return (
     <>
-      <View locale={locale} booking={booking} focusProps={focusProps} />
+      <View locale={locale} booking={booking} phoneIntro={phoneIntro} focusProps={focusProps} />
       <div className="srOnly" role="status" aria-live="polite" aria-atomic="true" lang={locale}>
         {announcement}
       </div>

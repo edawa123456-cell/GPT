@@ -50,7 +50,7 @@ function AddressInput({
   );
 }
 
-export default function TowBooking({ locale, booking, focusProps }) {
+export default function TowBooking({ locale, booking, phoneIntro, focusProps }) {
   const {
     isSpanish, t, languageHref,
     locationBias, requestLocationOnce, placesReady, placesError, setPlacesError,
@@ -88,7 +88,7 @@ export default function TowBooking({ locale, booking, focusProps }) {
         >{t("Call us")}</a>
       </header>
 
-      <section className="hero">
+      <section className="hero towHero">
         <div className="heroCopy">
           <div className="heroFleet heroFleetDesktop">
             <picture>
@@ -99,9 +99,9 @@ export default function TowBooking({ locale, booking, focusProps }) {
           </div>
         <div className="eyebrow">{t("SERVING DFW & SURROUNDING AREAS")}</div>
 
-          <h1>{isSpanish ? t("Need a tow?") : "Fort Worth & DFW towing"}</h1>
+          <h1><span className="phoneIntro">{phoneIntro.headline}</span><span className="wideIntro">{isSpanish ? t("Need a tow?") : "Fort Worth & DFW towing"}</span></h1>
 
-          <p className="lede">{isSpanish ? t("Enter your pickup and destination, see your price, and request service online.") : "Flatbed towing in Fort Worth, Arlington and surrounding DFW areas. Enter your pickup and destination to see your price instantly, then request your tow online."}</p>
+          <p className="lede"><span className="phoneIntro">{phoneIntro.description}</span><span className="wideIntro">{isSpanish ? t("Enter your pickup and destination, see your price, and request service online.") : "Flatbed towing in Fort Worth, Arlington and surrounding DFW areas. Enter your pickup and destination to see your price instantly, then request your tow online."}</span></p>
 
           <div className="trustRow">
             <span>{t("Upfront pricing")}</span>

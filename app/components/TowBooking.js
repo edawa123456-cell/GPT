@@ -63,7 +63,7 @@ function AddressInput({
   );
 }
 
-export default function TowBooking({ locale, booking, focusProps }) {
+export default function TowBooking({ locale, booking, phoneIntro, focusProps }) {
   const {
     isSpanish, t, languageHref,
     locationBias, placesReady, placesError, setPlacesError,
@@ -108,7 +108,7 @@ export default function TowBooking({ locale, booking, focusProps }) {
         ><svg className="ttodHeaderIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 2.8a2 2 0 0 0-2.4-.4L2.6 3.5A2.5 2.5 0 0 0 1.5 6c.3 4 2.2 8.1 5.4 11.3s7.3 5.1 11.3 5.4a2.5 2.5 0 0 0 2.5-1.1l1.1-1.6a2 2 0 0 0-.4-2.4l-3.6-3.2a2 2 0 0 0-2.3-.2l-1.9 1.1a15 15 0 0 1-5-5l1.1-1.9a2 2 0 0 0-.2-2.3L6.6 2.8Z"/></svg>{t("Call us")}</a>
       </header>
 
-      <section className="hero">
+      <section className="hero towHero">
         <div className="heroCopy">
           <div className="heroFleet heroFleetDesktop">
             <picture>
@@ -122,12 +122,12 @@ export default function TowBooking({ locale, booking, focusProps }) {
           <span className="ttodDesktopEyebrow">{isSpanish ? "SERVICIO EN EL ÁREA METROPOLITANA DE DFW" : "LOCAL TOWING · DALLAS–FORT WORTH"}</span>
         </div>
 
-          <h1>
+          <h1><span className="phoneIntro">{phoneIntro.headline}</span>
             <span className="ttodOriginalHeadline">{isSpanish ? t("Need a tow?") : "Fort Worth & DFW towing"}</span>
             <span className="ttodDesktopHeadline ttodConceptHeadline ttodNeedTowHeadline">{isSpanish ? <>¿Necesitas grúa?<br/><em>Conoce tu precio.</em></> : <>Need a Tow?<br/><em>Know Your Price.</em></>}</span>
           </h1>
 
-          <p className="lede">
+          <p className="lede"><span className="phoneIntro">{phoneIntro.description}</span>
             <span className="ttodOriginalLede">{isSpanish ? t("Enter your pickup and destination, see your price, and request service online.") : "Flatbed towing in Fort Worth, Arlington and surrounding DFW areas. Enter your pickup and destination to see your price instantly, then request your tow online."}</span>
             <span className="ttodDesktopLede">{isSpanish ? "Obtén tu precio al instante, solicita la grúa en línea y paga al recoger tu vehículo." : "Get an instant towing quote online, request service in minutes, and pay at pickup."}</span>
           </p>

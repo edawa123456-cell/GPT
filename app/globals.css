@@ -248,3 +248,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #14
   .trustRow .ttodTrustTextMobile { padding: 0; border: 0; background: none; }
   .ttodInputShell, .ttodSelectShell { display: contents; }
 }
+
+.towHero .phoneIntro { display: none; }
+@media (max-width: 700px) {
+  .hero.towHero { row-gap: 0; }
+  .towHero .heroCopy { display: contents; }
+  .towHero .wideIntro, .towHero .ttodOriginalHeadline, .towHero .ttodOriginalLede { display: none; }
+  .towHero .phoneIntro { display: block; }
+  .towHero .eyebrow { font-size: 11px; letter-spacing: 1.35px; }
+  .towHero h1 {
+    font-size: clamp(30px, 10.4vw, 48px);
+    letter-spacing: -.055em;
+    line-height: 1.04;
+    margin: 9px 0;
+  }
+  .towHero h1 .phoneIntro span { display: block; color: var(--blue); }
+  .towHero .lede { font-size: 16px; line-height: 1.35; margin: 0 0 16px; text-wrap: balance; }
+  .towHero .trustRow { order: 1; margin-top: 16px; gap: 6px; justify-content: center; }
+  .towHero .trustRow > span { padding: 8px 9px; font-size: 12px; }
+}
