@@ -29,7 +29,7 @@ export const SPANISH = {
   "Doesn't roll": "No puede rodar",
   "After-hours": "Fuera de horario",
   "Minimum charge": "Cargo mínimo",
-  "Business hours: Monday–Saturday, 8:00 AM–6:00 PM. Sunday and outside business hours add $60. Mileage is rounded up to the next whole mile.": "Horario: lunes a sábado, de 8:00 a. m. a 6:00 p. m. Los domingos y fuera de horario se agregan $60. Las millas se redondean hacia arriba a la siguiente milla entera.",
+  "Includes applicable mileage and after-hours charges.": "Incluye el kilometraje y el recargo fuera de horario, si corresponde.",
   "Almost done": "Ya casi terminas",
   "Pickup": "Recogida",
   "Destination": "Destino",

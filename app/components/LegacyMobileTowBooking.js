@@ -328,6 +328,8 @@ export default function TowBooking({ locale, booking, phoneIntro, focusProps }) 
 
                     </div>
 
+                    <p className="finePrint">{t("Includes applicable mileage and after-hours charges.")}</p>
+
                     <div className="quoteTrust" aria-label={isSpanish ? "Información del servicio" : "Service information"}>
                       <div className="quoteTrustBadges">
                         <span>{isSpanish ? "Grúas locales en DFW" : "Local DFW towing"}</span>
@@ -420,8 +422,6 @@ export default function TowBooking({ locale, booking, phoneIntro, focusProps }) 
 
                   </div>
                 )}
-
-              <p className="finePrint">{t("Business hours: Monday\u2013Saturday, 8:00 AM\u20136:00 PM. Sunday and outside business hours add $60. Mileage is rounded up to the next whole mile.")}</p>
 
             </form>
           ) : !requestSubmitted ? (
