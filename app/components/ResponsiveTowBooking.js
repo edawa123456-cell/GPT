@@ -24,6 +24,7 @@ export default function ResponsiveTowBooking({ initialMobile = false, locale = '
     : booked ? 'checkout' : booking.loadingRoute ? 'calculating'
     : showQuote && quote != null ? 'quoted' : 'initial';
   const focusProps = useBookingFocus(stage, {
+    scrollSteps: !mobile,
     first: '#tow-pickup', quoted: '.quoteArea .bookButton', retryQuote: 'button[type="submit"]',
   });
   // Keep one live region mounted across layout switches. Checkout already

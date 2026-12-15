@@ -81,7 +81,10 @@ def exercise(page, site, path, after_hours, verify=True, snap=lambda: None, keyb
             page.keyboard.press('Tab')
             expect(page.locator('#tow-name')).to_be_focused()
             page.locator('#booking form > button.bookButton').press('Enter')
-            expect(book).to_be_focused()
+            if page.viewport_size['width'] >= 1100:
+                expect(page.locator('#tow-pickup')).to_be_focused()
+            else:
+                expect(book).to_be_focused()
         activate(book)
         if keyboard:
             expect(page.locator('#booking .stepTitle')).to_be_focused()

@@ -204,6 +204,7 @@
   .ttodDesktopRefresh .hero .trustRow > span:first-child { padding-left: 0; }
   .ttodDesktopRefresh .hero .trustRow > span:last-child { padding-right: 0; }
   .ttodDesktopRefresh .hero .bookingCard {
+    top: -18px;
     width: 100%;
     max-width: 535px;
     margin: 0;
