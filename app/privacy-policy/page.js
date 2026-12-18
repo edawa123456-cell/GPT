@@ -92,8 +92,8 @@ export default function PrivacyPolicy() {
           towtruckondemand.com
         </a>
         <br />
-        Phone: <a href="tel:+12108062061">
-          (210) 806-2061
+        Phone: <a href="tel:+16824753276">
+          (682) 475-3276
         </a>
       </p>
     </main>

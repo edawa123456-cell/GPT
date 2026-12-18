@@ -130,8 +130,8 @@ export default function TermsPage() {
         </a>
         <br />
         Phone:{" "}
-        <a href="tel:+12108062061">
-          (210) 806-2061
+        <a href="tel:+16824753276">
+          (682) 475-3276
         </a>
       </p>
     </main>
