@@ -14,6 +14,7 @@ const REFERRAL_PARTNERS = {
   'xpress-towing': 'Xpress Towing',
   'j-jasmine-towing': 'J-Jasmine Towing',
   'jasmine-towing': 'Jasmine Towing',
+  'wow-towing': 'WOW Towing',
 };
 /* GOOGLE MAPS LOADER */
 

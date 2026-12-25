@@ -29,7 +29,7 @@ export function initializeGoogleTracking() {
 }
 
 const EVENTS = new Set(['quote_start', 'quote_request', 'quote_view', 'quote_error', 'booking_start', 'booking_attempt', 'booking_error', 'generate_lead', 'phone_click', 'social_click', 'content_scroll', 'roadside_request']);
-const PARTNERS = new Set(['Direct', 'Jo Towing', 'Xpress Towing', 'J-Jasmine Towing', 'Jasmine Towing']);
+const PARTNERS = new Set(['Direct', 'Jo Towing', 'Xpress Towing', 'J-Jasmine Towing', 'Jasmine Towing', 'WOW Towing']);
 
 // Never accept form values, arbitrary URLs, error messages or customer identifiers.
 export function analyticsParameters(input = {}) {
