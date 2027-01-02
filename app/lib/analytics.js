@@ -46,6 +46,9 @@ export function analyticsParameters(input = {}) {
 
 export function trackEvent(name, input = {}) {
   if (!EVENTS.has(name) || isTrackingExcluded()) return false;
+  if (name === 'generate_lead' || name === 'quote_view') {
+    try { window.dispatchEvent(new Event('ttod:' + name)); } catch {}
+  }
   try {
     // Queue safely even if the Google script has not loaded yet. Tracking must
     // never prevent a successful booking from reaching its confirmation screen.

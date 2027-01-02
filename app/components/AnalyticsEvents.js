@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { MetaConsent } from './MetaConsent';
 import { trackEvent } from '../lib/analytics';
 
 export default function AnalyticsEvents() {
@@ -44,5 +45,5 @@ export default function AnalyticsEvents() {
       window.removeEventListener('scroll', scroll);
     };
   }, []);
-  return null;
+  return <MetaConsent />;
 }

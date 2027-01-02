@@ -20,7 +20,7 @@ export default function PrivacyPolicy() {
       </a>
 
       <h1>Privacy Policy</h1>
-      <p>Last updated: October 18, 2026</p>
+      <p>Last updated: January 2, 2027</p>
 
       <p>
         TowTruckOnDemand respects your privacy. This Privacy
@@ -63,8 +63,21 @@ export default function PrivacyPolicy() {
         providers and technology vendors when necessary
         to fulfill requests or operate our website.
         We do not sell or share your SMS opt-in data
-        or personal information with third parties
+        or booking details with third parties
         for marketing purposes.
+      </p>
+
+      <h2>Optional Meta advertising</h2>
+      <p>
+        If you allow Meta ads, we use the Meta Pixel to measure visits, quote activity,
+        phone link clicks and successful request submissions and to show relevant ads
+        on Facebook and Instagram. Meta receives these events, a public page path,
+        your IP address, browser information and potentially cookie identifiers.
+        We exclude form entries, contact details and trip information from these events.
+        See <a href="https://www.facebook.com/privacy/policy/">Meta’s privacy policy</a>.
+        You can decline or withdraw permission using “Ad privacy” at the bottom of
+        public pages. Your choice is saved on this browser. Global Privacy Control
+        and Do Not Track disable this pixel. Booking works either way.
       </p>
 
       <h2>Data Security and Retention</h2>
